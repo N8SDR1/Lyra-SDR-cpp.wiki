@@ -1,4 +1,4 @@
-Welcome # Lyra — Hermes Lite 2 / 2+ SDR Transceiver
+# Lyra — Hermes Lite 2 / 2+ SDR Transceiver
 
 A native **C++23 / Qt 6** SDR transceiver for the **Hermes Lite 2 / 2+** over
 HPSDR Protocol 1. Full receive **and transmit** — SSB, AM, DSB, SAM, FM, CW,
@@ -71,4 +71,3 @@ On the roadmap: dual receiver (RX2) and PureSignal.
 ---
 
 *Lyra is built by Rick Langford (N8SDR) for the Hermes Lite 2 community.*
-to the Lyra-SDR-cpp wiki!
