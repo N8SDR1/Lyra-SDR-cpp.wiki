@@ -19,6 +19,7 @@ current release on the **Hermes Lite 2 / 2+**.
 - ✅ **Captured-noise profile** — grab your band noise and subtract it
 - ✅ **Centre-tune (CTUN)** — drag the marker onto a signal while the LO stays put
 - ✅ **RIT** (receiver incremental tuning)
+- ✅ **Zero-beat markers** — Kenwood-style ± needle to dead-tune a CW / AM / SAM / FM carrier by eye
 - ✅ Audio out the **HL2 codec jack (AK4951)** or a **PC sound device**
 
 ## Transmit (TX)
