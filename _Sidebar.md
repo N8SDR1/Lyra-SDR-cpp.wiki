@@ -1,13 +1,23 @@
-### Lyra
+### 📻 Lyra
 
 - **[Home](Home)**
-- **[User Guide](User-Guide)**
-- **[Installing &amp; first connection](Installing-and-first-connection)**
-- **[FAQ &amp; Troubleshooting](FAQ-and-Troubleshooting)**
+
+**Get started**
+- 🚀 [Quick Start](Quick-Start)
+- 🎙️ [First Voice Setup](First-Voice-Setup)
+- 🔌 [Installing &amp; First Connection](Installing-and-first-connection)
+
+**Reference**
+- 💻 [PC Requirements](PC-Requirements)
+- 📻 [Supported Radios](Supported-Radios)
+- ✅ [Feature Status](Feature-Status)
+- 🗺️ [Roadmap](Roadmap)
+- 📖 [User Guide](User-Guide)
+- ❓ [FAQ &amp; Troubleshooting](FAQ-and-Troubleshooting)
 
 ---
 
 - ⬇️ [Download (latest)](https://github.com/N8SDR1/Lyra-SDR-cpp/releases/latest)
 - 🐞 [Report a bug](https://github.com/N8SDR1/Lyra-SDR-cpp/issues)
 - 📦 [Source / README](https://github.com/N8SDR1/Lyra-SDR-cpp)
-- 📜 [License (GPL v3+)](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/main/NOTICE.md)
+- 📜 [License (GPL-3.0+)](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/main/NOTICE.md)
