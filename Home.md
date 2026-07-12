@@ -95,7 +95,18 @@ Details, ordering, and status on the **[Roadmap](Roadmap)**.
 - 🎙️ **[First Voice Setup](First-Voice-Setup)** — your first phone contact (SSB / AM / FM).
 - 💻 **[PC Requirements](PC-Requirements)** — CPU / GPU / video spec, in detail.
 - 📖 **[User Guide](User-Guide)** — the full operator's manual (also built into the app: **Help → User Guide**).
+- 🔗 **[SDRLogger+ Combo](SDRLogger-Plus-Combo)** — the two-way link with the companion logger.
 - ❓ **[FAQ &amp; Troubleshooting](FAQ-and-Troubleshooting)**
+
+## Companion app — SDRLogger+
+
+**[SDRLogger+](https://n8sdr1.github.io/SDRLoggerPlus/)** is Lyra's sister
+application — a modern contest/DX logger by the same developer. Connect it to
+Lyra over TCI and flip on the **[Combo link](SDRLogger-Plus-Combo)** and the two
+work as one: copy a call once in Lyra's CW console and it lands in the log with a
+callbook lookup, the operator's name comes back to your `{NAME}` macro, RST-Rcvd
+auto-fills from Lyra's calibrated S-meter, and a `{LOG}` macro logs the QSO as you
+send 73. → **[Get SDRLogger+](https://n8sdr1.github.io/SDRLoggerPlus/)**
 
 ## Links
 

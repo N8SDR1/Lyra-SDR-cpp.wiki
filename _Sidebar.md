@@ -17,6 +17,7 @@
 - ✅ [Feature Status](Feature-Status)
 - 🗺️ [Roadmap](Roadmap)
 - 📖 [User Guide](User-Guide)
+- 🔗 [SDRLogger+ Combo](SDRLogger-Plus-Combo)
 - ❓ [FAQ &amp; Troubleshooting](FAQ-and-Troubleshooting)
 
 ---

@@ -63,7 +63,7 @@ current release on the **Hermes Lite 2 / 2+**.
 - ✅ **Frequency calibration** against WWV / time stations
 - ✅ **Session recorder** — RX audio + timed panadapter snapshots → a synced **MP4**
 - ✅ **CAT / Serial** — Kenwood TS-480/2000 CAT over COM/TCP, serial PTT input, Winkeyer
-- ✅ **TCI server** — logger / cluster integration, incl. the SDRLogger+ **Combo** link
+- ✅ **TCI server** — logger / cluster integration, incl. the **[SDRLogger+ Combo](SDRLogger-Plus-Combo)** link (call/name/RST sharing + one-click log)
 - ✅ **USB-BCD** band data for linear-amp band switching
 - ✅ **Backup &amp; Restore** — export config, dated snapshots (survive reinstall), selective restore
 - ✅ Solar / propagation panel, weather alerts, auto-launch companion apps at startup
