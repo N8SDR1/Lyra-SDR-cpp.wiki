@@ -1,3 +1,7 @@
+<p align="center">
+<a href="Home"><img src="https://n8sdr1.github.io/Lyra-SDR-cpp/logo.png" width="72" alt="Lyra"></a>
+</p>
+
 ### 📻 Lyra
 
 - **[Home](Home)**

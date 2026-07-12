@@ -1,16 +1,22 @@
+<div align="center">
+
+<img src="https://n8sdr1.github.io/Lyra-SDR-cpp/logo.png" width="120" alt="Lyra logo">
+
 # Lyra — Hermes Lite 2 / 2+ SDR Transceiver
 
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6?logo=windows&logoColor=white)
-![Latest release](https://img.shields.io/github/v/release/N8SDR1/Lyra-SDR-cpp?label=latest&color=2f81f7)
-![Downloads](https://img.shields.io/github/downloads/N8SDR1/Lyra-SDR-cpp/total?color=success)
+**A native C++23 / Qt 6 SDR transceiver for the Hermes Lite 2 / 2+ — full receive *and* transmit, a GPU-accelerated panadapter, and a studio-grade TX audio rack. No Python, no GIL, nothing in the signal path but native code.**
+
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6?logo=windows&logoColor=white)](PC-Requirements)
+[![Latest release](https://img.shields.io/github/v/release/N8SDR1/Lyra-SDR-cpp?label=latest&color=2f81f7)](https://github.com/N8SDR1/Lyra-SDR-cpp/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/N8SDR1/Lyra-SDR-cpp/total?color=success)](https://github.com/N8SDR1/Lyra-SDR-cpp/releases)
 ![Built with](https://img.shields.io/badge/C%2B%2B23-Qt%206%20%C2%B7%20Vulkan-41CD52?logo=qt&logoColor=white)
 ![License](https://img.shields.io/badge/license-GPL--3.0--or--later-blue)
 
-A native **C++23 / Qt 6** SDR transceiver for the **Hermes Lite 2 / 2+** over
-HPSDR Protocol 1. Full receive **and transmit** — SSB, AM, DSB, SAM, FM, CW,
-and digital (TCI / virtual audio cable) — with a studio-grade native TX audio
-rack, a **Vulkan-accelerated** panadapter, and no Python or GIL anywhere in
-the signal path.
+<a href="https://n8sdr1.github.io/Lyra-SDR-cpp/"><img src="https://n8sdr1.github.io/Lyra-SDR-cpp/app-hero.jpg" width="920" alt="Lyra running live — panadapter, waterfall, tuning cluster, CW console and meters"></a>
+
+<sub>Lyra running live — panadapter, waterfall, tuning cluster, CW console and meters. **[See the full tour →](https://n8sdr1.github.io/Lyra-SDR-cpp/)**</sub>
+
+</div>
 
 > ### ⬇️ [**Download the latest installer →**](https://github.com/N8SDR1/Lyra-SDR-cpp/releases/latest)
 > Grab **`Lyra-Setup-X.Y.Z.exe`**, run it, click **▶ Start**, pick your radio.
@@ -60,6 +66,18 @@ keyer, VOX, TX profiles) · ✅ **CW** send + on-screen **CW decode** · ✅
 VAC**, a **session recorder**, backup & restore, and a **dockable** Vulkan UI.
 
 See the full checklist on **[Feature Status](Feature-Status)**.
+
+## A studio rack, inside the radio
+
+Lyra ships the kind of transmit audio chain you'd normally wire up as outboard
+gear — all native, all in front of the WDSP transmitter:
+
+| 8-band parametric EQ | 5-band Combinator | Speech processing |
+|:---:|:---:|:---:|
+| [![TX EQ](https://n8sdr1.github.io/Lyra-SDR-cpp/feat-eq.jpg)](https://n8sdr1.github.io/Lyra-SDR-cpp/) | [![TX Combinator](https://n8sdr1.github.io/Lyra-SDR-cpp/feat-combinator.jpg)](https://n8sdr1.github.io/Lyra-SDR-cpp/) | [![TX Speech rack](https://n8sdr1.github.io/Lyra-SDR-cpp/feat-speech.jpg)](https://n8sdr1.github.io/Lyra-SDR-cpp/) |
+| Draggable response curve over a live analyzer | Multiband compression, X-Air-style | Noise gate, auto-AGC, de-esser, DX cut-through |
+
+<sub>Screens from the [feature tour](https://n8sdr1.github.io/Lyra-SDR-cpp/). Plus plate reverb, voice keyer, VOX, and save/recall TX profiles — see **[Feature Status](Feature-Status)**.</sub>
 
 ## On the roadmap
 
