@@ -4,7 +4,7 @@ Where Lyra is headed. This is a **direction, not a dated schedule** — items la
 when they're solid. Everything shipped today is on the [Feature Status](Feature-Status)
 page.
 
-> **Legend:** ✅ done · 🚧 in progress · 🗺️ planned
+> **Legend:** ✅ done · 🚧 in progress · 🗺️ planned · 💡 exploring (early idea, not scheduled)
 
 ## Major features
 
@@ -43,6 +43,20 @@ these are real roadmap items, not "maybe someday."
 - 🗺️ **2-tone test generator** — the PureSignal / linearity tune-up tool
 - 🗺️ Per-profile independent RX/TX filter lows
 - 🗺️ Continued polish across the DSP, UI, and metering as testers report back
+
+## Exploring — further out 💡
+
+Ideas we're interested in but haven't scheduled. They sit behind the major
+features above and may change shape or timing.
+
+### 💡 Remote operation
+
+Run a radio at one location from a Lyra somewhere else, over the internet — a
+purpose-built **Lyra-to-Lyra** link that carries the DSP, compressed audio, and
+spectrum, with the operating position's controls driving the remote radio. This
+is an early idea, not a dated feature: it sits **behind RX2 and PureSignal**,
+and would only ship with **mandatory authentication, encryption, and fail-safe
+transmit** — a dropped or degraded link must never leave the transmitter keyed.
 
 ## Want to influence it?
 
