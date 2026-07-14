@@ -20,7 +20,44 @@ typical desktop app — but Lyra runs comfortably on modest hardware, and
 | **Memory** | 4 GB (8 GB comfortable) | 16 GB | 32 GB |
 | **Storage** | ~300 MB free (SSD recommended) | SSD, ~500 MB free | NVMe Gen4 SSD |
 | **Network** | 100 Mbit **wired** Ethernet to the radio | Gigabit Ethernet, ideally a dedicated NIC | Dedicated Gigabit / 2.5 GbE NIC, wired straight to the radio |
-| **Display** | 1366 × 768 | 1920 × 1080 | Dual / triple monitor; 1440p or 4K |
+| **Display** | 1600 × 900 | 1920 × 1080 | Dual / triple monitor; 1440p or 4K |
+
+## Display — what the minimum actually buys you
+
+Lyra's front panel is a set of dockable panels, and they need real estate. So
+rather than just quote a number, here is exactly what you get at each size.
+
+At **1600 × 900**, Lyra ships arranged with the panels you need to operate —
+all of them fully reachable, nothing cut off:
+
+| Panel | What it's for |
+|---|---|
+| **Panadapter + waterfall** | See the band, click to tune |
+| **Tuning** | VFO, step, mode, RIT / XIT, split |
+| **Band** | Band switching |
+| **Filters** | Sample rate, RX and TX bandwidth |
+| **Audio** | LNA, volume, AF gain, mute, and the RX DSP row (NB / NR / ANF / LMS / SQ …) |
+| **Meter** | S-meter on receive; power / SWR / ALC on transmit |
+| **TX** | Drive, mic gain, ATT, PROT, VOX, Tune, MOX |
+
+The remaining panels are **closed by default** at that size and available any
+time from the **View** menu — but each wants screen space you don't have spare
+at 1600 × 900, so opening one means giving something else up:
+
+| Optional panel | Note |
+|---|---|
+| **Solar / Propagation** | A wide strip — needs ~780 px of width on its own |
+| **Display** | Panadapter zoom, frame rate, waterfall rate, peak hold |
+| **Profiles** | TX/RX profile picker and Save |
+
+At **1920 × 1080** you can have all of them open at once with room to spare.
+That's why it's the Recommended tier.
+
+**Why not 1366 × 768?** It's height, not width, that binds. Below about 900 px
+there isn't room for a usable panadapter *and* the operating panels without
+something being clipped off the bottom — so 1366 × 768 doesn't work even for
+the minimal set. Lyra will still start on a smaller display, but the window
+won't be able to shrink to fit it.
 
 ## Graphics / video — in detail
 
