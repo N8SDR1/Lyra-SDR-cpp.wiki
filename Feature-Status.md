@@ -55,6 +55,8 @@ current release on the **Hermes Lite 2 / 2+**.
 - ✅ **Dockable UI** — snap to edge / split / tab / float, four named layout slots + factory default, lock panels
 - ✅ **Crash-safe graphics** — auto-steps down to a safer backend if a launch ever fails
 - ✅ Band switching + **per-band memory**; GEN / time-station / 20-slot memory bank; **EiBi** shortwave overlay
+- ✅ **Band-plan overlay** (US / IARU R1 / R3 + country) — sub-band segments, landmarks, NCDXF beacons, band edges, optional US license-class edges
+- ✅ **Transmit out-of-band warning** — emission-aware (occupied bandwidth, not just dial), live while keyed, 60 m channel + width checks; advisory only
 
 ## Tools &amp; extras
 
