@@ -30,6 +30,17 @@ only today. See
 
 ## Connecting
 
+**Lyra won't start — it just spins and never shows a window.**
+Almost always a **wedged audio device** (often a virtual audio cable like
+VoiceMeeter/VB‑Cable that Windows left in a bad state), because Lyra scans
+audio devices before the window appears. Launch with **`--safe`** (or set
+`LYRA_SAFE=1`) — **Safe Boot** skips the audio scan, uses software
+graphics, and doesn't auto‑connect, so you come up in a working window to
+fix the setting. Still stuck? The log at
+`…/N8SDR/Lyra-cpp/logs/lyra-log.txt` shows how far it got; last resort,
+`reg delete "HKCU\Software\N8SDR\Lyra-cpp" /f` clears saved state. See
+**[User Guide → Safe Boot](User-Guide#lyra-wont-start--hangs-at-launch--safe-boot)**.
+
 **Lyra doesn't find my radio.**
 - Make sure you pressed **▶ Start**, and the PC + HL2 are on the same LAN.
 - Use **Settings → Hardware → Radio → Add by IP** and type the radio's
