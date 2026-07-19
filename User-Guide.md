@@ -3777,6 +3777,13 @@ no host-side sound card needed.
   chain (with your **TX mic gain**, **ALC**, **leveler**, **TX bandpass**,
   and any EQ active), and onto the HL2 wire. At keyup the client sends
   TRX-off; Lyra returns to RX.
+
+> Lyra's TCI keying follows the Expert Electronics TCI protocol exactly:
+> the transmit/receive state is confirmed to the client on the **real key
+> edge** (not before it). A client therefore cycles cleanly between
+> transmit and receive on every over — no getting stuck in transmit and
+> no lag returning to receive, even for clients that gate their own keying
+> tightly on the reported state (MSHV, etc.). Tune buttons key the same way.
 * The **Mic gain** slider on the TX panel still applies to TCI audio —
   the same chain handles voice and digital. [Profiles](#profiles-txrx-chain-presets)
   now save mic gain (and the TCI gains), so you can keep an SSB-voice
@@ -4299,9 +4306,12 @@ in C++.
   conventions (`hermes/quisk_hardware.py`).
 - **linHPSDR** — additional cross-reference for the Protocol-1
   HL2 wire path (`protocol1.c`).
-- **EESDR V3** — UI convention reference and the public **TCI**
-  (Transceiver Control Interface) protocol specification that Lyra
-  implements against.
+- **Expert Electronics EESDR V3** — the public **TCI** (Transceiver
+  Control Interface) protocol specification, the authoritative reference
+  Lyra's TCI server implements against — including the on-the-key-edge
+  TX/RX state-notification model that lets digital-mode clients (MSHV,
+  WSJT-X, JTDX, …) cycle cleanly between transmit and receive. Also a
+  UI convention reference.
 - **Behringer X-Air mixer series** — operator-supplied screenshots
   drive the upcoming Lyra-native **Combinator** + 5-band parametric
   EQ design (lands in v0.2.1). The X-Air's multiband compressor +
