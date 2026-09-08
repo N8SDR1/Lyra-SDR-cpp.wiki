@@ -1,7 +1,8 @@
 # Feature Status
 
 Where Lyra stands today. Everything marked ✅ is shipped and working in the
-current release on the **Hermes Lite 2 / 2+**.
+current release on the **Hermes Lite 2 / 2+** (Protocol 1) and the
+**BrickSDR2** (Protocol 2).
 
 > **Legend:** ✅ working now · 🚧 in progress · 🗺️ planned (see [Roadmap](Roadmap))
 
@@ -75,7 +76,7 @@ current release on the **Hermes Lite 2 / 2+**.
 
 - 🗺️ **RX2** dual receiver (stereo split, focus model, SPLIT)
 - 🗺️ **PureSignal** adaptive predistortion
-- 🗺️ **HPSDR Protocol 2 + ANAN** hardware
+- 🗺️ **ANAN** (HPSDR Protocol 2 — the P2 layer is live on the BrickSDR2; per-model ANAN support is next)
 - 🗺️ **VAC2** (second virtual-audio channel) · 2-tone test generator
 - 🗺️ **Linux, then macOS**
 

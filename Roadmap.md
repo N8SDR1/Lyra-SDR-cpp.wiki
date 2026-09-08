@@ -21,12 +21,13 @@ for a cleaner, stronger signal with less IMD. Requires the HL2 PureSignal
 hardware mod. (A **2-tone test generator** ships alongside it as the tune-up
 companion.)
 
-### 🗺️ HPSDR Protocol 2 + ANAN family
+### 🗺️ ANAN family (HPSDR Protocol 2)
 
-Add HPSDR **Protocol 2** so the **ANAN** family (G2, G2-1K, 7000DLE, 8000, …)
-becomes first-class, alongside the existing HL2 Protocol-1 path. Other HPSDR
-Protocol-1 boards are planned too — those mostly need a **tester with the
-hardware** to bring live.
+HPSDR **Protocol 2** is now live — the **BrickSDR2** runs on it with full
+RX + TX. Next is making the **ANAN** family (G2, G2-1K, 7000DLE, 8000, …)
+first-class on that same P2 path, alongside the existing HL2 Protocol-1
+support. Other HPSDR Protocol-1 boards are planned too — those mostly need a
+**tester with the hardware** to bring live.
 
 ## Platforms
 

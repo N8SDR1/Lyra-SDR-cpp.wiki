@@ -2,9 +2,9 @@
 
 <img src="https://n8sdr1.github.io/Lyra-SDR-cpp/logo.png" width="120" alt="Lyra logo">
 
-# Lyra — Hermes Lite 2 / 2+ SDR Transceiver
+# Lyra — HPSDR SDR Transceiver (Hermes Lite 2 / 2+ · BrickSDR2)
 
-**A native C++23 / Qt 6 SDR transceiver for the Hermes Lite 2 / 2+ — full receive *and* transmit, a GPU-accelerated panadapter, and a studio-grade TX audio rack. No Python, no GIL, nothing in the signal path but native code.**
+**A native C++23 / Qt 6 SDR transceiver for HPSDR radios — the Hermes Lite 2 / 2+ (Protocol 1) and the BrickSDR2 (Protocol 2) — full receive *and* transmit, a GPU-accelerated panadapter, and a studio-grade TX audio rack. No Python, no GIL, nothing in the signal path but native code.**
 
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6?logo=windows&logoColor=white)](PC-Requirements)
 [![Latest release](https://img.shields.io/github/v/release/N8SDR1/Lyra-SDR-cpp?label=latest&color=2f81f7)](https://github.com/N8SDR1/Lyra-SDR-cpp/releases/latest)
@@ -40,12 +40,13 @@ wired Ethernet link to the radio.
 
 ## Radio support at a glance
 
-| Radio | Status |
-|---|---|
-| **Hermes Lite 2** | ✅ Supported |
-| **Hermes Lite 2+ (AK4951)** | ✅ Supported |
-| ANAN family (HPSDR Protocol 2) | 🗺️ Planned |
-| Other HPSDR Protocol-1 boards | 🗺️ Planned *(needs a tester with the hardware)* |
+| Radio | Protocol | Status |
+|---|---|---|
+| **Hermes Lite 2** | P1 | ✅ Supported |
+| **Hermes Lite 2+ (AK4951)** | P1 | ✅ Supported |
+| **BrickSDR2** | P2 | ✅ Supported |
+| ANAN family | P2 | 🗺️ Planned *(needs a tester with the hardware)* |
+| Other HPSDR Protocol-1 boards | P1 | 🗺️ Planned *(needs a tester with the hardware)* |
 
 Full detail on the **[Supported Radios](Supported-Radios)** page.
 
