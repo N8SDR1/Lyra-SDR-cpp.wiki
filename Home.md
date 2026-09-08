@@ -120,4 +120,4 @@ send 73. → **[Get SDRLogger+](https://n8sdr1.github.io/SDRLoggerPlus/)**
 
 ---
 
-*Lyra is built by Rick Langford (N8SDR) for the Hermes Lite 2 community. 73.*
+*Lyra is built by Rick Langford (N8SDR) for the HPSDR community. 73.*

@@ -6,7 +6,8 @@ listening — and talking — fast. This same guide is built into the app
 
 > **Currently supported:** Windows 10 (64-bit, v1809+) or Windows 11, a
 > DirectX 11 / OpenGL 3.3 GPU (built-in graphics are fine), and a **wired
-> Ethernet** link to a Hermes Lite 2 / 2+. Full detail on
+> Ethernet** link to your HPSDR radio — a Hermes Lite 2 / 2+ or a BrickSDR2.
+> Full detail on
 > [PC Requirements](PC-Requirements). *(Not on Windows? Linux and macOS are on
 > the [Roadmap](Roadmap).)*
 

@@ -114,7 +114,8 @@ in the sections that follow.
 
 **Currently supported:** Lyra is a native **Windows** app — Windows 10
 (64-bit, v1809+) or Windows 11, a DirectX 11 / OpenGL 3.3 GPU (built-in
-graphics are fine), and a **wired Ethernet** link to a Hermes Lite 2 / 2+.
+graphics are fine), and a **wired Ethernet** link to your HPSDR radio — a
+Hermes Lite 2 / 2+ or a BrickSDR2.
 (See [System requirements](#system-requirements) for the full picture.)
 
 1. **Wire it up 🔌** — connect the radio to your PC with an **Ethernet cable**
