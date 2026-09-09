@@ -64,7 +64,8 @@ Full detail on the **[Supported Radios](Supported-Radios)** page.
 captured-noise reduction, CTUN, RIT) · ✅ Full **transmit** — SSB / AM / SAM /
 DSB / FM / CW plus digital over TCI & VAC · ✅ a **native TX audio rack**
 (8-band EQ, multiband Combinator, plate reverb, speech processing, voice
-keyer, VOX, TX profiles) · ✅ **CW** send + on-screen **CW decode** · ✅
+keyer, VOX, TX profiles) · ✅ **CW** send + dual-engine **CW decode** (classic
+fldigi + **DeepFist** neural) · ✅
 **DX spots**, **frequency calibration**, **tuner memory**, **CAT / TCI /
 VAC**, a **session recorder**, backup & restore, and a **dockable** Vulkan UI.
 
@@ -81,6 +82,28 @@ gear — all native, all in front of the WDSP transmitter:
 | Draggable response curve over a live analyzer | Multiband compression, X-Air-style | Noise gate, auto-AGC, de-esser, DX cut-through |
 
 <sub>Screens from the [feature tour](https://n8sdr1.github.io/Lyra-SDR-cpp/). Plus plate reverb, voice keyer, VOX, and save/recall TX profiles — see **[Feature Status](Feature-Status)**.</sub>
+
+## DeepFist — a neural ear for CW
+
+<div align="center">
+
+<img src="https://n8sdr1.github.io/Lyra-SDR-cpp/deepfist.jpg" width="360" alt="DeepFist — neural CW decoder">
+
+</div>
+
+**DeepFist** is an optional **neural CW receive engine**, selectable right beside
+the classic decoder in the CW panel. A spectrogram feeds a CNN + CTC network
+running natively through **ONNX Runtime** (CPU) — so it copies hand-sent,
+drifting and weak-signal Morse where a threshold decoder struggles, with a
+callsign rescorer that pulls real calls out of the noise. Pick your engine per panel:
+
+| 🎯 Classic | 🧠 Neural | ⚖️ Auto |
+|:---:|:---:|:---:|
+| The faithful fldigi reader — fast, predictable, the default | DeepFist's CNN + CTC model — trained to read the fist | A hybrid arbiter that picks the better copy, signal by signal |
+
+It's opt-in and loads its model on first use, so it costs nothing when you don't
+reach for it. DeepFist model &amp; training by **Brent Crier (N9BC)** — MIT; the C++
+front-end is native. See the **[User Guide](User-Guide#reading-cw--the-rx-decoder)**.
 
 ## On the roadmap
 

@@ -61,7 +61,7 @@ current release on the **Hermes Lite 2 / 2+** (Protocol 1) and the
 
 ## Tools &amp; extras
 
-- ✅ **RX CW decoder** — prints what it hears on-screen
+- ✅ **RX CW decoder** — prints what it hears on-screen, with a choice of engine per panel: **Classic** (fldigi port), **DeepFist** neural (CNN + CTC via ONNX Runtime), or **Auto** (hybrid arbiter)
 - ✅ **DX spots** — cluster / RBN / TCI sources, filters, panadapter overlay, click-to-tune
 - ✅ **Tuner memory** — manual-ATU settings per band and per antenna
 - ✅ **Frequency calibration** against WWV / time stations

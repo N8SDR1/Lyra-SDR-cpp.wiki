@@ -1943,8 +1943,12 @@ to pop open the floating **CW Decoder** (it floats and remembers where you
 put it). It reads **only in CWU/CWL** — outside CW the detector controls
 dim and a "switch to CW to decode" note shows.
 
-The decoder is a faithful port of **fldigi's** CW receiver (the W1HKJ
-open-source Morse engine), so if you know fldigi's CW behaviour, this is it.
+Lyra gives you a **choice of decode engine**, picked in the panel — **Classic**,
+**DeepFist** (neural), or **Auto**. **Classic** is the default and is a faithful
+port of **fldigi's** CW receiver (the W1HKJ open-source Morse engine), so if you
+know fldigi's CW behaviour, this is it. The detector knobs described below are
+Classic's; the neural engine is covered under
+[DeepFist — the neural decoder](#deepfist--the-neural-decoder).
 
 > **Quick copy — the 60-second recipe.** The one thing that matters is
 > putting the signal *on your pitch*; the rest is defaults.
@@ -2044,6 +2048,45 @@ copy well on typical signals; reach for the rest only when copy is rough:
 > **Tip.** There's no AFC — tune the signal onto your CW pitch on the
 > panadapter and leave it there; **Tracking** handles fist and speed, and
 > **Bandwidth** gives you the tolerance for small drift.
+
+### DeepFist — the neural decoder
+
+**DeepFist** is an optional **neural** CW reader you can switch to right in the
+CW Decoder panel, beside Classic. Instead of a threshold detector, it runs a
+self-trained neural network — a spectrogram into a CNN + CTC model, executed
+natively through **ONNX Runtime** on the CPU — so it's built to copy the things
+that trip a classic decoder: an uneven hand-sent fist, a drifting note, and
+weak signals down in the noise. A callsign rescorer leans on a master call list
+to pull real calls out of marginal copy.
+
+**Pick the engine** in the panel:
+
+- **Classic** — the fldigi reader above. Fast, predictable, the default.
+- **Neural** — DeepFist. Loads its model the *first* time you select it (a brief
+  one-time pause), then decodes live; it costs nothing until you reach for it.
+- **Auto** — a hybrid arbiter that runs both and settles on the better copy,
+  signal by signal.
+
+**No tuning gymnastics.** DeepFist listens across the normal CW pitch range, so
+you don't have to park the note on an exact pitch the way Classic does — just
+get the signal in the passband. A built-in **keying gate** keeps it quiet on
+dead air, so it doesn't hallucinate characters out of the noise between stations.
+
+**Sensitivity** (the panel slider) trades stray characters against faint copy:
+pull it **negative** to suppress doubled / stray characters on strong signals,
+**positive** to drag fainter code out of the noise. The centre default suits
+most work.
+
+**Learn calls** (on by default): when DeepFist decodes a callsign that a live
+RBN / cluster spot confirms at the same moment, Lyra remembers that call locally
+so it highlights and rescores better next time. It stores **callsign text only —
+never audio**, the list ages out after a year, and you can opt out.
+
+> **Under the hood.** DeepFist — the model, its synthetic-data training, and the
+> reference decoder — is by **Brent Crier (N9BC)**, MIT-licensed; the C++
+> front-end in Lyra is a native re-implementation, and it ships as part of
+> Lyra's GPLv3 whole. The model runs on the CPU (no GPU required) and is
+> **RX-only** — it never keys the radio.
 
 ---
 
