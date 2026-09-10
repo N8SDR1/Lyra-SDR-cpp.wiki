@@ -30,22 +30,18 @@ only today. See
 
 ## Connecting
 
-**Lyra won't start — it just spins and never shows a window.**
-Almost always a **wedged audio device** (often a virtual audio cable like
-VoiceMeeter/VB‑Cable that Windows left in a bad state), because Lyra scans
-audio devices before the window appears. Launch with **`--safe`** (or set
-`LYRA_SAFE=1`) — **Safe Boot** skips the audio scan, uses software
-graphics, and doesn't auto‑connect, so you come up in a working window to
-fix the setting. Still stuck? The log at
-`…/N8SDR/Lyra-cpp/logs/lyra-log.txt` shows how far it got; last resort,
-`reg delete "HKCU\Software\N8SDR\Lyra-cpp" /f` clears saved state. See
-**[User Guide → Safe Boot](User-Guide#lyra-wont-start--hangs-at-launch--safe-boot)**.
-
 **Lyra doesn't find my radio.**
 - Make sure you pressed **▶ Start**, and the PC + HL2 are on the same LAN.
+- You don't need an "Any Subnet" or "Via all NICs" option — Lyra **always**
+  scans every adapter (including direct‑connect `169.254.x.x`) with both a
+  limited ("any subnet") and subnet‑directed broadcast, for P1 and P2. So a
+  no‑show usually means the radio's **reply** can't route back (different
+  subnets, no IP assigned yet, or a firewall), not that a broadcast mode is
+  off.
 - Use **Settings → Hardware → Radio → Add by IP** and type the radio's
   address — this sends a directed probe and works across subnets or where
-  broadcast is blocked.
+  broadcast is blocked. On a direct cable with no router, give the radio a
+  static IP in the **same subnet** as the PC's NIC so its reply can get home.
 - Check the radio is powered and its link LED is up; a direct NIC‑to‑radio
   cable is the most reliable setup.
 
