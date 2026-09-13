@@ -2,9 +2,9 @@
 
 <img src="https://n8sdr1.github.io/Lyra-SDR-cpp/logo.png" width="120" alt="Lyra logo">
 
-# Lyra — HPSDR SDR Transceiver (Hermes Lite 2 / 2+ · BrickSDR2)
+# Lyra — Hermes Lite 2 / 2+ and BrickSDR2 SDR Transceiver
 
-**A native C++23 / Qt 6 SDR transceiver for HPSDR radios — the Hermes Lite 2 / 2+ (Protocol 1) and the BrickSDR2 (Protocol 2) — full receive *and* transmit, a GPU-accelerated panadapter, and a studio-grade TX audio rack. No Python, no GIL, nothing in the signal path but native code.**
+**A native C++23 / Qt 6 SDR transceiver for the Hermes Lite 2 / 2+ (Protocol 1) and BrickSDR2 (Protocol 2) — full receive *and* transmit, a GPU-accelerated panadapter, and a studio-grade TX audio rack. No Python, no GIL, nothing in the signal path but native code.**
 
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011-0078D6?logo=windows&logoColor=white)](PC-Requirements)
 [![Latest release](https://img.shields.io/github/v/release/N8SDR1/Lyra-SDR-cpp?label=latest&color=2f81f7)](https://github.com/N8SDR1/Lyra-SDR-cpp/releases/latest)
@@ -40,13 +40,13 @@ wired Ethernet link to the radio.
 
 ## Radio support at a glance
 
-| Radio | Protocol | Status |
-|---|---|---|
-| **Hermes Lite 2** | P1 | ✅ Supported |
-| **Hermes Lite 2+ (AK4951)** | P1 | ✅ Supported |
-| **BrickSDR2** | P2 | ✅ Supported |
-| ANAN family | P2 | 🗺️ Planned *(needs a tester with the hardware)* |
-| Other HPSDR Protocol-1 boards | P1 | 🗺️ Planned *(needs a tester with the hardware)* |
+| Radio | Status |
+|---|---|
+| **Hermes Lite 2** | ✅ Supported (Protocol 1) |
+| **Hermes Lite 2+ (AK4951)** | ✅ Supported (Protocol 1) |
+| **BrickSDR2** | ✅ Supported (Protocol 2) |
+| ANAN family (HPSDR Protocol 2) | 🗺️ Planned *(P2 wire is live on Brick; ANAN models still need bring-up)* |
+| Other HPSDR Protocol-1 boards | 🗺️ Planned *(needs a tester with the hardware)* |
 
 Full detail on the **[Supported Radios](Supported-Radios)** page.
 
@@ -64,8 +64,7 @@ Full detail on the **[Supported Radios](Supported-Radios)** page.
 captured-noise reduction, CTUN, RIT) · ✅ Full **transmit** — SSB / AM / SAM /
 DSB / FM / CW plus digital over TCI & VAC · ✅ a **native TX audio rack**
 (8-band EQ, multiband Combinator, plate reverb, speech processing, voice
-keyer, VOX, TX profiles) · ✅ **CW** send + dual-engine **CW decode** (classic
-fldigi + **DeepFist** neural) · ✅
+keyer, VOX, TX profiles) · ✅ **CW** send + on-screen **CW decode** · ✅
 **DX spots**, **frequency calibration**, **tuner memory**, **CAT / TCI /
 VAC**, a **session recorder**, backup & restore, and a **dockable** Vulkan UI.
 
@@ -83,33 +82,11 @@ gear — all native, all in front of the WDSP transmitter:
 
 <sub>Screens from the [feature tour](https://n8sdr1.github.io/Lyra-SDR-cpp/). Plus plate reverb, voice keyer, VOX, and save/recall TX profiles — see **[Feature Status](Feature-Status)**.</sub>
 
-## DeepFist — a neural ear for CW
-
-<div align="center">
-
-<img src="https://n8sdr1.github.io/Lyra-SDR-cpp/deepfist.jpg" width="360" alt="DeepFist — neural CW decoder">
-
-</div>
-
-**DeepFist** is an optional **neural CW receive engine**, selectable right beside
-the classic decoder in the CW panel. A spectrogram feeds a CNN + CTC network
-running natively through **ONNX Runtime** (CPU) — so it copies hand-sent,
-drifting and weak-signal Morse where a threshold decoder struggles, with a
-callsign rescorer that pulls real calls out of the noise. Pick your engine per panel:
-
-| 🎯 Classic | 🧠 Neural | ⚖️ Auto |
-|:---:|:---:|:---:|
-| The faithful fldigi reader — fast, predictable, the default | DeepFist's CNN + CTC model — trained to read the fist | A hybrid arbiter that picks the better copy, signal by signal |
-
-It's opt-in and loads its model on first use, so it costs nothing when you don't
-reach for it. DeepFist model &amp; training by **Brent Crier (N9BC)** — MIT; the C++
-front-end is native. See the **[User Guide](User-Guide#reading-cw--the-rx-decoder)**.
-
 ## On the roadmap
 
 🗺️ **RX2** dual receiver · 🗺️ **PureSignal** adaptive predistortion · 🗺️
-**HPSDR Protocol 2 + ANAN** · 🗺️ **Linux, then macOS** · plus a 2-tone test
-generator and a second virtual-audio channel (VAC2).
+**ANAN family** as first-class Protocol 2 radios · 🗺️ **Linux, then macOS** ·
+plus a second virtual-audio channel (VAC2).
 
 Details, ordering, and status on the **[Roadmap](Roadmap)**.
 
@@ -143,4 +120,4 @@ send 73. → **[Get SDRLogger+](https://n8sdr1.github.io/SDRLoggerPlus/)**
 
 ---
 
-*Lyra is built by Rick Langford (N8SDR) for the HPSDR community. 73.*
+*Lyra is built by Rick Langford (N8SDR) for the Hermes Lite 2 community. 73.*
