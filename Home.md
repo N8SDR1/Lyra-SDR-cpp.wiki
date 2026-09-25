@@ -45,8 +45,9 @@ wired Ethernet link to the radio.
 | **Hermes Lite 2** | ✅ Supported (Protocol 1) |
 | **Hermes Lite 2+ (AK4951)** | ✅ Supported (Protocol 1) |
 | **BrickSDR2** | ✅ Supported (Protocol 2) |
-| ANAN family (HPSDR Protocol 2) | 🗺️ Planned *(P2 wire is live on Brick; ANAN models still need bring-up)* |
-| Other HPSDR Protocol-1 boards | 🗺️ Planned *(needs a tester with the hardware)* |
+| **ANAN-10 / 10E / 100 / 100B / 100D / 200D** (P2) | 🚧 Dummy-load TX arm (classic Alex; pick model in Settings) |
+| ANAN-G2 / G2-1K | 🚧 Dummy-load TX arm (Saturn BPF) |
+| ANAN-7000DLE / 8000 | 🗺️ Locked (OrionMkII BPF not in this pass) |
 
 Full detail on the **[Supported Radios](Supported-Radios)** page.
 
@@ -86,7 +87,7 @@ gear — all native, all in front of the WDSP transmitter:
 ## On the roadmap
 
 🗺️ **PureSignal** adaptive predistortion · 🗺️
-**ANAN family** as first-class Protocol 2 radios · 🗺️ **Linux, then macOS** ·
+**ANAN-7000DLE / 8000** · 🗺️ **Linux, then macOS** ·
 plus a second virtual-audio channel (VAC2).
 
 Details, ordering, and status on the **[Roadmap](Roadmap)**.
@@ -114,6 +115,20 @@ send 73. BrickSDR2 **SUB / RX2** and **SPLIT** are on the same TCI socket —
 see **[Combo](SDRLogger-Plus-Combo)** and **[User Guide → Second receiver](User-Guide#second-receiver-sub--rx2--how-it-works)**.
 → **[Get SDRLogger+](https://n8sdr1.github.io/SDRLoggerPlus/)**
 
+## Contributors
+
+- **Rick Langford (N8SDR)** — project author, architecture, bench operator.
+- **Brent Crier (N9BC)** — co-contributor and tester.
+- **Timmy Davis (KC8TYK)** — tester (v0.1 tester flight).
+- **W5UDX** — DSP2024P Plate Reverb presets and verification.
+- **Cursor Grok 4.6** (SpaceXAI / Cursor) — coding assistant for
+  implementation and debug pairing on the native C++ rebuild.
+  Rick remains the project author; this is pairing help, not a
+  licensed-operator co-author credit.
+
+Full attribution (WDSP, Thetis, fldigi, testers):
+[CREDITS.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/main/CREDITS.md).
+
 ## Links
 
 - **[Releases](https://github.com/N8SDR1/Lyra-SDR-cpp/releases)** — installers + release notes
@@ -123,4 +138,4 @@ see **[Combo](SDRLogger-Plus-Combo)** and **[User Guide → Second receiver](Use
 
 ---
 
-*Lyra is built by Rick Langford (N8SDR) for the Hermes Lite 2 community. 73.*
+*Lyra is built by Rick Langford (N8SDR) for the Hermes Lite 2 community, with development assistance from Cursor Grok 4.6. 73.*

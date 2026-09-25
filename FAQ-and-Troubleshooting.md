@@ -12,9 +12,14 @@ Quick answers to common questions and fixes. For full detail see the
 Hermes Lite 2 and 2+ over HPSDR Protocol 1, and **BrickSDR2** over Protocol 2.
 BrickSDR2 has **SUB / RX2** (second DDC) and **SPLIT** (TX on VFO B,
 independent of SUB). Colours: orange **TUNE A** / cyan RX1 vs lime **TUNE B**
-/ green RX2; **◀ RX2** / **RX2 ▶** when SUB is off-span. PureSignal and ANAN
-family radios are still on the
-roadmap. Dual RX on Hermes Lite 2 Protocol 1 is not this release.
+/ green RX2; **◀ RX2** / **RX2 ▶** when SUB is off-span. **ANAN-10 / 10E /
+100 / 100B / 100D / 200D** and **G2 / G2-1K** have Protocol 2 profiles;
+TX is dummy-load until that box is on-air validated. Discovery **Hermes**
+still defaults to BrickSDR2 — pick the marketed ANAN model in Settings →
+Hardware. If an older ANAN still answers as Protocol 1, flash P2 firmware
+when the hardware allows — leftover P1 rows are refused (not an HL2).
+7000DLE / 8000 stay locked. Dual RX on Hermes Lite 2 Protocol 1 is not
+this release.
 
 **Is it free? What's the license?**
 Yes — GPL v3+ (compatible with the WDSP DSP engine it uses). See

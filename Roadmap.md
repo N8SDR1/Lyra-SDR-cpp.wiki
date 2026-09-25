@@ -25,13 +25,15 @@ for a cleaner, stronger signal with less IMD. Requires the HL2 PureSignal
 hardware mod. (A **2-tone test generator** ships alongside it as the tune-up
 companion.)
 
-### ✅ Protocol 2 on BrickSDR2 · 🗺️ ANAN family still planned
+### ✅ Protocol 2 on BrickSDR2 · 🚧 Classic ANAN P2 dummy-load · 🗺️ 7000/8000
 
 HPSDR **Protocol 2** is live on the **BrickSDR2** (RX + TX, including radio
-mic → modulator, analog drive, watts-cap, ATT-on-TX). Making the **ANAN**
-family (G2, G2-1K, 7000DLE, 8000, …) first-class is still roadmap work —
-same protocol family, different DDC/PA/filter models, and it needs a tester
-with the hardware. Other HPSDR Protocol-1 boards are planned the same way.
+mic → modulator, analog drive, watts-cap, ATT-on-TX). **ANAN-10 / 10E / 100 /
+100B / 100D / 200D** now have classic-Alex P2 profiles (deskHPSDR HPF edges);
+TX stays dummy-load until a tester validates RF. Boxes that shipped as
+Protocol 1 should run the **P2 FPGA** when they can — Lyra will not grow a
+separate P1 ANAN TX driver. **G2 / G2-1K** already had Saturn profiles.
+**7000DLE / 8000** (OrionMkII BPF) stay locked.
 
 ## Platforms
 
