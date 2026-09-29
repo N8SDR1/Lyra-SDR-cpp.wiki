@@ -1,4 +1,4 @@
-> **Lyra User Guide** — a mirror of the in-app guide (**Help → User Guide**).
+﻿> **Lyra User Guide** — a mirror of the in-app guide (**Help → User Guide**).
 > Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/lyra-p2/docs/help/USER_GUIDE.md).
 
 # Lyra â€” User Guide
@@ -23,6 +23,27 @@ not programmers â€” if you can click a menu, you can use this.
 > section, **Settingsâ€¦** opens the matching Settings tab. Quick way to
 > learn or adjust any panel.
 
+## What's new in 0.25.3
+
+- **Xvtr VFO cap** â€” the frequency LED used to stop at **55.999.999 Hz**.
+  It now has **ten digits** so 2 m / 70 cm / 23 cm **RF** can sit on the
+  dial (signed-int ceiling ~2.147 GHz). TCI `vfo_limits` match. See
+  [Xvtr (transverters)](#xvtr-transverters).
+- Slot **RF low/high/LO** were already MHz in the editor â€” that was not
+  the 55 MHz stop. **Settings â†’ Hardware region** does **not** rewrite
+  Xvtr slots; set 144â€“146 vs 144â€“148 yourself.
+
+## What's new in 0.25.2
+
+- **NR-C restore** â€” the last saved profile loads on restart. NR-C itself
+  starts **on** only if it was on when you quit. See [Captured noise
+  profile (NR-C)](#captured-noise-profile-nr-c--lyras-signature-noise-reduction).
+- **TUNE and 2-tone** sit on the **dial** (USB/LSB/DIG). **CW TUNE** is on
+  the RX marker, same as keyed CW. MOX was already correct.
+- **TX span matches RX** â€” Zoom no longer jumps when you key (sip1 is
+  96 kHz; RX may be 192 kHz). At Zoom 1Ã— / 192 kHz RX, TX cannot show
+  more than 96 kHz.
+
 ## What's new in 0.25.1
 
 - **NR-C** leaves occupied bins (signals) at full scale so the RX passband
@@ -36,6 +57,8 @@ not programmers â€” if you can click a menu, you can use this.
 
 ## Contents
 
+- [What's new in 0.25.3](#whats-new-in-0253)
+- [What's new in 0.25.2](#whats-new-in-0252)
 - [What's new in 0.25.1](#whats-new-in-0251)
 - [Start here â€” Quick Basics](#start-here--quick-basics)
 - [Supported radios](#supported-radios)
@@ -53,6 +76,7 @@ not programmers â€” if you can click a menu, you can use this.
 - [Second receiver (SUB / RX2) â€” how it works](#second-receiver-sub--rx2--how-it-works)
 - [Filters panel](#filters-panel)
 - [Band panel](#band-panel)
+  - [Xvtr (transverters)](#xvtr-transverters)
 - [Audio panel](#audio-panel)
 - [Setting up audio output](#setting-up-audio-output)
 - [Setting up your mic input](#setting-up-your-mic-input)
@@ -712,7 +736,9 @@ FM (repeaters); leave RPT alone if you are not on FM.
   / 1 kHz / 5 kHz / 10 kHz** (default **1 kHz**).
 - **Mode** â€” under the VFO: **LSB, USB, CWL, CWU, DSB, AM, FM, DIGU,
   DIGL**. (Mode lives with the VFO it applies to â€” moved here from the
-  old Mode + Filter panel.)
+  old Mode + Filter panel.) **PureSignal** only runs in phone/AM-class
+  modes; **DIGU / DIGL / DRM / CWL / CWU / FM** force it off â€” see
+  [Modes that force PureSignal off](#modes-that-force-puresignal-off).
 - **CW Pitch** â€” on the centred row beneath the VFO, only in CW modes
   (CWU/CWL): your preferred sidetone / beat-note pitch, **200â€“1500 Hz**.
   The receive filter centers on this pitch and the tuned-carrier marker
@@ -991,14 +1017,8 @@ Quick band switching, in four rows:
   the first time). The active band lights the same way.
 - **Gen** â€” the GEN1/2/3 general-coverage slots (below).
 - **Xvtr** â€” four transverter chips (defaults **2m / 70cm / 23cm** plus a
-  spare). The VFO, panadapter, TCI, and memory stay in **RF**; Lyra
-  subtracts the slot LO (+ error) only when writing the radio NCO. Click
-  a chip to tune RX1 to that slotâ€™s last RF. **Shift+click** parks **SUB**
-  on the slot. **Right-click** opens the slot editor (on/off, name, RF
-  low/high, LO, error Hz, Disable PA, RX-only). Disable PA defaults **on**
-  so the Hermes Lite onboard PA stays off while the transverter is in
-  circuit. Filter-board / USB-BCD / OC / PA-gain follow the **IF**, not
-  the displayed RF.
+  spare). Click a chip to tune RX1 to that slotâ€™s last RF. Full detail:
+  [Xvtr (transverters)](#xvtr-transverters).
 
 **SUB hops (HL2 / BrickSDR2).** **Shift+click** or **right-click** a Ham / BC /
 11m chip to park **SUB** on that band (turns SUB on if it was off, keeps
@@ -1007,6 +1027,34 @@ band â€” independent of RX1. A SUB hop does **not** apply RX1's band
 memory (LNA, TX drive, panadapter range). **GEN / TIME / Mem** stay
 RX1-only (not SUB hops). **Xvtr** Shift+click is a SUB hop; right-click
 opens the slot editor.
+
+### Xvtr (transverters)
+
+Use the **Xvtr** row when an external transverter sits in front of the
+radio. Lyra shows **RF** on the VFO LED, panadapter, TCI, and memories.
+The radio NCO still runs at **IF** = RF âˆ’ LO âˆ’ error (Hz).
+
+**VFO LED.** Ten digits, **MMMM.kkk.hhh**, so 144 MHz / 432 MHz /
+1296 MHz fit. The old eight-digit ceiling (**55.999.999 Hz**) was the
+display cap, not the slot editor. ~2.147 GHz is the signed-int ceiling
+(13 cm / 2.3 GHz is above that).
+
+**Slot editor (right-click a chip).** On/off, name, **RF** low/high
+(MHz), LO (MHz), error (Hz), Disable PA, RX-only. Disable PA defaults
+**on** so the Hermes Lite onboard PA stays off with a transverter in
+circuit. Filter-board / USB-BCD / OC / PA-gain follow the **IF**, not
+the displayed RF.
+
+**IF window.** The HL2 ADC/NCO is HF (~DCâ€“30.72 MHz). Example: RF
+144â€“146 MHz with LO 116 MHz â†’ IF 28â€“30 MHz (inside). RF **148** MHz at
+the same LO â†’ IF **32** MHz (outside that window). Tighten RF high or
+raise LO so IF stays in the radioâ€™s native range.
+
+**Region.** **Settings â†’ Hardware** band-plan region (US / IARU R1 /
+IARU R3 / none) does **not** rewrite Xvtr slots. Factory defaults are US-style
+(2 m 144â€“148). IARU R1 2 m is often 144â€“146 â€” type that in the editor.
+
+**SUB.** **Shift+click** an Xvtr chip parks **SUB** on that slot.
 
 **GEN1 / GEN2 / GEN3** (to the right of the band buttons) are
 **general-coverage slots** for listening outside the ham bands â€”
@@ -1876,10 +1924,33 @@ PC dies.
 | Header **Options â†’ Amp View** | Opens the **AMP VIEW** plot (last two chips on the Options row) |
 | TX panel **2-tone** | Two-tone generator that **keys MOX** â€” the usual PS tune-up carrier |
 
+### Modes that force PureSignal off
+
+The **ON / Arm** chip follows the **focused** Mode combo (the VFO you
+last clicked), not only RX1. SUB on RX2 in DIGU with RX1 still USB
+still turns PS off.
+
+Your **Arm** tick is remembered. Lyra just **holds the calibrator off**
+in the modes below; leave those modes and Arm comes back if it was on.
+
+| Mode | PureSignal |
+|---|---|
+| **USB, LSB** | Available â€” this is the usual phone / ESSB path |
+| **AM, SAM, DSB** | Available |
+| **DIGU, DIGL, DRM** | **Forced off** â€” data / AFSK (PS can raise IMD) |
+| **CWL, CWU** | **Forced off** â€” keyed CW; HL2 also uses CW state bits, not a voice envelope |
+| **FM** | **Forced off** â€” constant-envelope; nothing for the coupler to linearize |
+
+**FM RPT** is still FM â€” PS stays off. This list is **not** the same as
+TX-rack auto-bypass: the rack greys out in **DIGU / DIGL / CW**; **FM**
+still uses the mic rack, but PureSignal stays off.
+
 ### Compact PureSignal dock
 
 - **ON / Arm** â€” arms the calibrator. The coupler path is live only
-  while **MOX is also on**.
+  while **MOX is also on** and the focused mode is **not** on the
+  lock-out list above. The chip goes **off** in those modes even if
+  Arm is still ticked in Settings.
 - **SUB** â€” if Dual-RX was on, Lyra **pauses SUB for the keyed PS
   window** so DDC0/DDC1 can carry TX + feedback. Your saved SUB
   preference is **not** flipped off in Settings; SUB comes back when
@@ -1929,7 +2000,8 @@ plot (live `GetPSDisp` curve).
 2. Dummy load, PA on, drive low, then raise until the wattmeter is in
    the **5â€“8 W** class on a bare HL2 (Brick often wants similar or a
    bit more until ADC0 auto-att settles).
-3. Open **PureSignal**, Arm **ON**.
+3. Stay in **USB / LSB / AM / SAM / DSB**. Open **PureSignal**, Arm **ON**.
+   (FM, CW, and DIG force Arm off â€” you will not see a live coupler.)
 4. Key **2-tone** (or TUN / MOX + speech). Watch **FB** go teal â†’
    green. **ATT** may step a few times, then hold.
 5. Open **Amp View** if you want the curve. Snap / Hold as needed.
@@ -4202,7 +4274,8 @@ With Combo on, four things happen automatically as you work a station:
 - **One-click log with `{LOG}`.** Add the **`{LOG}`** action token to a CW
   macro â€” e.g. `TU 73 {MYCALL} ee {LOG}` â€” and sending that macro sends
   the sign-off *and* logs the QSO in SDRLogger+ (call, RST, mode and
-  frequency all stamped from the shared state). A macro that is **only**
+  frequency all stamped from the shared state). A macro
+  that is **only**
   `{LOG}` is a log-only button that keys nothing. See
   [CW operating](#cw-operating-paddle-keyboard-tci) for how `{LOG}` sits in
   the token palette (it's the **yellow** action chip).
