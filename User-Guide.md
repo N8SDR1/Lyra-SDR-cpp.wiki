@@ -1,5 +1,5 @@
 > **Lyra User Guide** — a mirror of the in-app guide (**Help → User Guide**).
-> Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/main/docs/help/USER_GUIDE.md).
+> Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/lyra-p2/docs/help/USER_GUIDE.md).
 
 # Lyra â€” User Guide
 
@@ -22,6 +22,23 @@ not programmers â€” if you can click a menu, you can use this.
 > it for a tiny menu: **Help guide** jumps this guide to that panel's
 > section, **Settingsâ€¦** opens the matching Settings tab. Quick way to
 > learn or adjust any panel.
+
+## What's new in 0.25.5
+
+- **USB encoder** â€” **Settings â†’ Hardware â†’ Navigation**: a HID mouse-wheel
+  knob (the usual 1-knob USB encoder) tunes the focused VFO by the Tuning
+  **Step**. Windows only. See
+  [Navigation (USB encoder / HID wheel)](#navigation-usb-encoder--hid-wheel).
+- **FM 1750 Hz burst** â€” hold MOX / PTT, tap **1750**: ~0.5 s of 1750 Hz is
+  mixed into FM TX audio. Chip is shown for **IARU Region 1** (Hardware
+  override for other regions). See [Tuning panel](#tuning-panel).
+- Extra VFO **Step** values **6.25 / 8.33 / 12.5 kHz**. FM **RPT** offset
+  can be typed in kHz; **7.6 MHz** preset for 70 cm (âˆ’7600 kHz typical).
+- RX EQ dock title no longer shows as TX EQ.
+- **MIDI** is **not** native. Run a **MIDIâ†’TCI sidecar** from
+  [Settings â†’ Apps](#settings--apps) (Browse to the `.exe`, point it at
+  Lyra's TCI port **40001**). See
+  [MIDI controllers (sidecar)](#midi-controllers-sidecar).
 
 ## What's new in 0.25.4
 
@@ -70,6 +87,7 @@ not programmers â€” if you can click a menu, you can use this.
 
 ## Contents
 
+- [What's new in 0.25.5](#whats-new-in-0255)
 - [What's new in 0.25.4](#whats-new-in-0254)
 - [What's new in 0.25.3](#whats-new-in-0253)
 - [What's new in 0.25.2](#whats-new-in-0252)
@@ -122,6 +140,7 @@ not programmers â€” if you can click a menu, you can use this.
 - [Settings â†’ Hardware](#settings--hardware)
   - [Operator / Station](#operator--station)
   - [Band plan (Region)](#band-plan-region)
+  - [Navigation (USB encoder / HID wheel)](#navigation-usb-encoder--hid-wheel)
   - [Diagnostics (debug log)](#diagnostics-debug-log)
   - [Getting help / reporting a bug](#getting-help--reporting-a-bug)
   - [Radio](#radio)
@@ -145,6 +164,7 @@ not programmers â€” if you can click a menu, you can use this.
   - [Digital modes over VAC](#digital-modes-over-vac-virtual-audio-cable)
   - [DX-cluster spots](#dx-cluster-spots)
 - [Settings â†’ Apps](#settings--apps)
+  - [MIDI controllers (sidecar)](#midi-controllers-sidecar)
 - [Settings â†’ Visuals](#settings--visuals)
   - [Trace color](#trace-color)
   - [Spectrum fill](#spectrum-fill)
@@ -748,8 +768,11 @@ while you are on the air.
 are not a three-way cycle. FM **RPT** still replaces the SPLIT button in
 FM (repeaters); leave RPT alone if you are not on FM.
 
-- **Step** â€” under the VFO, the wheel tune step: **1 Hz / 10 Hz / 100 Hz
-  / 1 kHz / 5 kHz / 10 kHz** (default **1 kHz**).
+- **Step** â€” under each VFO, the click/wheel tune step: **1 Hz / 10 Hz /
+  100 Hz / 500 Hz / 1 kHz / 5 kHz / 6.25 kHz / 8.33 kHz / 10 kHz /
+  12.5 kHz** (default **1 kHz**). The last step is remembered **per
+  mode** (FM vs USB vs â€¦) and separately for RX2. **6.25 / 8.33 / 12.5 kHz**
+  are land-mobile and airband channel spacings.
 - **Mode** â€” under the VFO: **LSB, USB, CWL, CWU, DSB, AM, FM, DIGU,
   DIGL**. (Mode lives with the VFO it applies to â€” moved here from the
   old Mode + Filter panel.) **PureSignal** only runs in phone/AM-class
@@ -804,12 +827,19 @@ front-end (FM repeaters are the common split case):
 - **Emph** â€” FM pre-emphasis, **Comm** (6 dB/oct voice) / **Off** (flat,
   for data). Same control as Settings â†’ TX â†’ FM; leave it on Comm for voice.
 - **RPT** â€” the FM split toggle. Turn it on, then pick **Offset** direction
-  (**âˆ’** / **+**) and amount (100 kHz / 500 kHz / 600 kHz / 1 MHz / 5 MHz)
-  â†’ VFO B = VFO A Â± offset, split armed. As you tune VFO A, VFO B **tracks**
-  the offset (duplex). **CTCSS** is a lit button â†’ enable it and pick **UL**
-  (TX encode). A **DL** combo appears only when a memory used a different
-  RX tone. **1750** is a momentary chip for a ~0.5 s burst window (recipe
-  also stores in Memory).
+  (**âˆ’** / **+**) and the shift in **kHz** (type any value, or pick a
+  preset: 100 kHz / 500 kHz / 600 kHz / 1 MHz / 5 MHz / **7.6 MHz**).
+  **70 cm** IARU Region 1 repeaters are typically **âˆ’7600 kHz**. Band
+  defaults when you first arm RPT: 10 m 100 kHz, 2 m 600 kHz, 6 m 1 MHz,
+  70 cm 7.6 MHz (all shift down). VFO B = VFO A Â± offset, split armed.
+  As you tune VFO A, VFO B **tracks** the offset (duplex). **CTCSS** is a
+  lit button â†’ enable it and pick **UL** (TX encode). A **DL** combo
+  appears only when a memory used a different RX tone. Hold FM
+  **MOX / PTT**, then tap **1750**: a 1750 Hz tone is mixed into TX audio
+  for ~0.5 s (the chip lights for that window). Memory Burst=1750 stores
+  the recipe. Shown by default only for **IARU Region 1**; Region 2/3 hide
+  it (CTCSS is the usual access). Toggle it under **Settings â†’ Hardware â†’
+  Band plan â†’ Show 1750 Hz tone burst**.
 
 On the panadapter (centred on your RX, VFO A) the **RX** carrier is a
 solid orange line at centre and the **TX (VFO B)** freq is a solid
@@ -1123,7 +1153,7 @@ Show memory recall on the Tuning panel**.
   Notes, Offset_Hz, CTCSS_Hz, CTCSS_DL_Hz, Burst_Hz) to back up or share
   your list. Older 7-column CSVs still import.
 - **Repeaters:** set **Offset** (TX shift in kHz â€” e.g. âˆ’100 for 10 m,
-  âˆ’1000 = âˆ’1 MHz for 6 m), **UL** (TX CTCSS Hz), optional **DL** (RX
+  âˆ’1000 = âˆ’1 MHz for 6 m, **âˆ’7600** for 70 cm IARU R1), **UL** (TX CTCSS Hz), optional **DL** (RX
   tone if different from UL), and **Burst** (`1750` for a 1750 Hz burst
   recipe). Store the **output** frequency in Freq, Mode = FM. Recall
   tunes the output, **arms SPLIT** to the input, and sets UL. **DL**
@@ -3298,6 +3328,29 @@ you touch between QSOs.
 The external filter board (OC) and the USB-BCD amp band-code output now
 live on their own tab â€” see [Settings â†’ Filters / BCD](#settings--filters--bcd).
 
+### Navigation (USB encoder / HID wheel)
+
+Windows only. For a USB knob that shows up as a **HID mouse** (the same
+class as Setup â†’ Navigation Raw Input in other HPSDR apps). This is **not**
+MIDI â€” a MIDI surface uses a [sidecar](#midi-controllers-sidecar).
+
+- **USB encoder / HID mouse wheel tunes the VFO** â€” master enable (off
+  until you pick a device).
+- Device list â€” every attached HID mouse. Pick the knob, not your
+  pointing mouse. **Refresh** re-scans if you plugged it in after opening
+  Settings.
+- **Wheel test** â€” the idle box flashes red on each notch from the
+  *selected* device even if the master enable is still off, so you can
+  identify the right row first.
+- **Listen when Lyra is not focused** â€” keep the encoder live while you
+  work in a logger. Only that HID device; the desktop mouse is unchanged.
+- **Wheel only adjusts VFO** (default on) â€” the encoder does not also
+  scroll the panadapter.
+
+Each notch moves the **focused** VFO by the Tuning-panel **Step** (CW
+carrier convention matches the LED). It does **not** use the panadapter
+scroll step.
+
 ### Diagnostics (debug log)
 
 Lyra runs without a console window, so if something misbehaves there's no
@@ -3822,7 +3875,7 @@ only bite when you key FM. All persist across sessions.
 |---|---|---|
 | **Deviation** | 5.0 kHz | Peak FM deviation. The spin box flags the two standard presets â€” **5.0 kHz â€” Wide (US)** and **2.5 kHz â€” Narrow (US/EU)** â€” and reads plain `kHz` at any other value. Too much deviation splatters into adjacent channels; too little sounds weak and quiet. Changing it also re-sizes the RX filter and the TX occupied-width readout to match (see below). |
 | **Pre-emphasis** | Comm | The treble-boost curve applied before the modulator. **Comm** is the standard 6 dB/oct (300â€“3000 Hz) communications curve every FM rig and repeater expects â€” leave it here for **voice**. **Off** is flat (no boost) â€” use it for **FM data** (packet, 1200/9600 baud, VARA FM), where the treble tilt would distort the data tones, or for a deliberately flat/warm sound. (A true *Off* is a Lyra edge â€” most rigs force pre-emphasis on.) |
-| **CTCSS sub-tone** | Off | Transmit a sub-audible **UL** CTCSS tone to open a tone-protected FM repeater. On the Tuning dock, **CTCSS** is available in FM even without RPT. Enable it and pick **UL** (67.0â€“254.1 Hz). Leave it off for simplex. **DL** (a different RX tone) lives mainly in **Settings â†’ Bands â†’ Memory** and only shows on Tuning when DL â‰  UL. RX CTCSS decode is not wired yet. **1750** is a ~0.5 s burst chip (TX audio for the burst is not wired yet; store `1750` in Memory Burst). |
+| **CTCSS sub-tone** | Off | Transmit a sub-audible **UL** CTCSS tone to open a tone-protected FM repeater. On the Tuning dock, **CTCSS** is available in FM even without RPT. Enable it and pick **UL** (67.0â€“254.1 Hz). Leave it off for simplex. **DL** (a different RX tone) lives mainly in **Settings â†’ Bands â†’ Memory** and only shows on Tuning when DL â‰  UL. RX CTCSS decode is not wired yet. **1750** (Region 1 burst chip) is hidden unless **Settings â†’ Hardware â†’ Band plan â†’ Show 1750 Hz tone burst** is on. |
 
 > **Why pre-emphasis exists:** FM brings high audio frequencies out of the
 > receiver noisier than low ones. Every FM radio boosts the highs on
@@ -4229,8 +4282,9 @@ Lyra runs a TCI **server**; the other program connects to it as a client.
 - **Bind address** â€” which network interface to listen on. Leave blank /
   `0.0.0.0` to accept connections from any interface (e.g. another PC on
   your LAN); use `127.0.0.1` to allow only programs on this same PC.
-- **Port** â€” the TCI listening port (default **50001**, the Expert
-  default). Match this in your logger's TCI settings.
+- **Port** â€” the TCI listening port (Lyra default **40001**, same as
+  ExpertSDR3). Older Expert gear and some logger templates still use
+  **50001** â€” match whatever is in this box, not a guess.
 - **Rate limit** â€” minimum gap between repeated broadcasts of the same
   value, to avoid flooding a client during fast tuning.
 - **Send full state to clients on connect** â€” push the current
@@ -4290,7 +4344,8 @@ logger start acting as one desk.
    that's remembered.
 2. Make sure **TCI server running** is on (Combo rides the TCI link), and
    that **SDRLogger+ is connected to Lyra as a TCI client** (point its
-   radio/TCI connection at Lyra's IP + port, the same **50001** above).
+   radio/TCI connection at Lyra's IP + port, the same **40001** default
+   above unless you changed it).
 3. When the two are linked, SDRLogger+ shows a **`â— Lyra Combo`** badge in
    its Log-Entry header â€” that badge is your confirmation the link is live.
 
@@ -4360,15 +4415,15 @@ cables, no host-side sound card needed.
 **One-time setup:**
 
 1. **Settings â†’ Network (TCI)** â€” make sure the server is running and
-   the port matches what your digital-modes client expects (default
-   **50001**).
+   the port matches what your digital-modes client expects (Lyra default
+   **40001**).
 2. **Settings â†’ TX â†’ Mic + ALC â†’ Mic source** â€” pick **TCI**. This
    routes the digital-mode client's audio into Lyra's TX chain in
    place of the hand-mic. (The client can also auto-select TCI by
    sending a `TRX:0,true,tci` command â€” supported, but having the
    picker on TCI means manual TUNE buttons in the client also work.)
 3. In the client (MSHV / WSJT-X / JTDX) configure: TCI server
-   `127.0.0.1:50001`, sample rate **48 kHz**, block size **2048**,
+   `127.0.0.1:40001`, sample rate **48 kHz**, block size **2048**,
    buffering **50 ms**. Most clients set these defaults out of the box;
    just confirm.
 
@@ -4709,6 +4764,41 @@ Lyra does not ship an in-radio RTTY decoder. **CW** paddle / keyboard /
 TCI send and the **CW Dec** reader stay native â€” do not look for Morse
 decode under Apps.
 
+### MIDI controllers (sidecar)
+
+Lyra has **no native MIDI stack**. A USB encoder that looks like a **mouse
+wheel** is [Navigation](#navigation-usb-encoder--hid-wheel). Everything
+else â€” Mackie, Launchpad, MIDI fighter, a dedicated SDR MIDI surface â€”
+talks to Lyra the same way a logger does: **TCI**.
+
+**What you run** is a small **MIDIâ†’TCI sidecar** (a separate program).
+Lyra does **not** ship one, and **Settings â†’ Apps** does **not** offer a
+one-click download. You install the sidecar yourself, then add it here
+like FLDigi: a **name**, **Browse** to the `.exe`, optional arguments,
+**Launch** or **Auto-start** if you want it after Hardware Startup.
+
+**Wire it once:**
+
+1. **Settings â†’ Network** â€” **TCI server running** on, port **40001**
+   unless you changed it. Bind `127.0.0.1` if the sidecar lives on this PC.
+2. Point the sidecar at **`127.0.0.1`** and that **same port**.
+3. Map knobs in the sidecar to TCI commands Lyra actually implements:
+   **VFO / DDS**, **mode**, **filter**, **volume / mute**, **SPLIT**,
+   **MOX / TUNE**, **RX enable (SUB)**. Skip **RIT / XIT** and mixer /
+   balance maps for now â€” Lyra's TCI server does not apply those yet
+   (RIT enable is refused; offsets are ignored).
+4. Put the sidecar on **Settings â†’ Apps** if you want it on the header
+   **Apps** chip.
+
+A well-known open-source sidecar is **midi2tci** (Go, **MIT**): the
+original is [ftl/midi2tci](https://github.com/ftl/midi2tci) (JSON config,
+`--trace`). Later Windows-installer builds exist as community forks;
+Lyra does not promote a download URL from inside the app.
+
+**Lyra does not yet ship a branded midi2tci.** A MIT fork under the Lyra
+org is allowed if copyright notices stay in the source â€” that is a
+separate project, not this radio binary.
+
 ---
 
 ## Settings â†’ Visuals
@@ -5002,7 +5092,9 @@ the GPL-licensed components it depends on:
   specification from **Expert Electronics** (EESDR). Lyra
   implements a TCI server compatible with the v1.9 / v2.0 spec so
   external logging / cluster / digital-modes software (SDRLogger+,
-  any TCI-aware client) can drive Lyra.
+  any TCI-aware client) can drive Lyra. Optional **MIDIâ†’TCI** programs
+  (e.g. midi2tci, MIT) are **not** bundled; see
+  [MIDI controllers (sidecar)](#midi-controllers-sidecar).
 - **WDSP FFTW** (Fastest Fourier Transform in the West) â€” GPL.
   Used by WDSP internally; bundled as `libfftw3-3.dll` /
   `libfftw3f-3.dll`. Lyra's first-launch FFTW WISDOM build optimises
