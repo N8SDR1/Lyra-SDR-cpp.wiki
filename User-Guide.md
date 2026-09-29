@@ -1,5 +1,5 @@
-﻿> **Lyra User Guide** — a mirror of the in-app guide (**Help → User Guide**).
-> Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/lyra-p2/docs/help/USER_GUIDE.md).
+> **Lyra User Guide** — a mirror of the in-app guide (**Help → User Guide**).
+> Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/main/docs/help/USER_GUIDE.md).
 
 # Lyra â€” User Guide
 
@@ -22,6 +22,19 @@ not programmers â€” if you can click a menu, you can use this.
 > it for a tiny menu: **Help guide** jumps this guide to that panel's
 > section, **Settingsâ€¦** opens the matching Settings tab. Quick way to
 > learn or adjust any panel.
+
+## What's new in 0.25.4
+
+- **Apps** â€” **Settings â†’ Apps** plus the header **Apps** chip launch named
+  companion programs (WSJT-X, fldigi, SSTV, â€¦). Auto-start is **off** unless
+  you tick it; those launches still wait until after Hardware Startup.
+- **No in-radio RTTY modem** â€” RTTY / FT8 / SSTV belong in those programs
+  (TCI or VAC). **CW send and CW decode stay in Lyra** (paddle, keyboard,
+  TCI keyer, **CW Dec** chip). DX-cluster **RTTY** labels are unchanged.
+- **Memory** â€” click a cell in **Settings â†’ Bands â†’ Memory** to edit (no
+  Save button). Repeater Offset / UL / DL / Burst columns as before.
+- Xvtr **out-of-band IF** clamp on the VFO was removed; keep IF inside the
+  radio's native window yourself. Ten-digit RF from 0.25.3 still applies.
 
 ## What's new in 0.25.3
 
@@ -57,6 +70,7 @@ not programmers â€” if you can click a menu, you can use this.
 
 ## Contents
 
+- [What's new in 0.25.4](#whats-new-in-0254)
 - [What's new in 0.25.3](#whats-new-in-0253)
 - [What's new in 0.25.2](#whats-new-in-0252)
 - [What's new in 0.25.1](#whats-new-in-0251)
@@ -130,6 +144,7 @@ not programmers â€” if you can click a menu, you can use this.
   - [Digital modes over TCI](#digital-modes-over-tci-ft8--ft4--msk144--q65--etc)
   - [Digital modes over VAC](#digital-modes-over-vac-virtual-audio-cable)
   - [DX-cluster spots](#dx-cluster-spots)
+- [Settings â†’ Apps](#settings--apps)
 - [Settings â†’ Visuals](#settings--visuals)
   - [Trace color](#trace-color)
   - [Spectrum fill](#spectrum-fill)
@@ -478,7 +493,8 @@ The strip across the top, between the menu bar and the panels:
   callsign ID), **PureSignal** (the compact PS dock), and **Amp View**
   (the PS transfer-curve plot). A lit chip means that panel is open, or
   that toggle is on. **PureSignal** and **Amp View** sit at the **end**
-  of the Options row.
+  of the Options row. **Apps** sits after Amp View â€” named companion
+  programs (not CW; CW uses **CW** / **CW Dec**).
 - **â— TCI** â€” the TCI-server indicator, just after the connection status.
   Green **â— TCI: N** when one or more programs (logger, cluster, etc.) are
   connected, showing the client count; amber **â— TCI** when the server is
@@ -790,8 +806,10 @@ front-end (FM repeaters are the common split case):
 - **RPT** â€” the FM split toggle. Turn it on, then pick **Offset** direction
   (**âˆ’** / **+**) and amount (100 kHz / 500 kHz / 600 kHz / 1 MHz / 5 MHz)
   â†’ VFO B = VFO A Â± offset, split armed. As you tune VFO A, VFO B **tracks**
-  the offset (duplex). **CTCSS** is a lit button â†’ enable it and pick the
-  **Tone** for tone-protected repeaters.
+  the offset (duplex). **CTCSS** is a lit button â†’ enable it and pick **UL**
+  (TX encode). A **DL** combo appears only when a memory used a different
+  RX tone. **1750** is a momentary chip for a ~0.5 s burst window (recipe
+  also stores in Memory).
 
 On the panadapter (centred on your RX, VFO A) the **RX** carrier is a
 solid orange line at centre and the **TX (VFO B)** freq is a solid
@@ -1042,8 +1060,11 @@ display cap, not the slot editor. ~2.147 GHz is the signed-int ceiling
 **Slot editor (right-click a chip).** On/off, name, **RF** low/high
 (MHz), LO (MHz), error (Hz), Disable PA, RX-only. Disable PA defaults
 **on** so the Hermes Lite onboard PA stays off with a transverter in
-circuit. Filter-board / USB-BCD / OC / PA-gain follow the **IF**, not
-the displayed RF.
+circuit. PA-gain and USB-BCD follow **displayed RF**. The N2ADR / OC
+filter map uses the **IF of that slotâ€™s RF-low** (not the live IF as
+you QSY). Otherwise a 2 m hop such as 145.675 â†” 145.775 with a 116 MHz
+LO would cross the 10 m amateur edge at **29.7 MHz IF** and chatter the
+HL2 filter-board relays. USB-BCD does not do that (it keys on RF).
 
 **IF window.** The HL2 ADC/NCO is HF (~DCâ€“30.72 MHz). Example: RF
 144â€“146 MHz with LO 116 MHz â†’ IF 28â€“30 MHz (inside). RF **148** MHz at
@@ -1055,6 +1076,11 @@ IARU R3 / none) does **not** rewrite Xvtr slots. Factory defaults are US-style
 (2 m 144â€“148). IARU R1 2 m is often 144â€“146 â€” type that in the editor.
 
 **SUB.** **Shift+click** an Xvtr chip parks **SUB** on that slot.
+
+**Out-of-band TX banner.** The HF amateur table does not include VHF/UHF,
+so Lyra does **not** flash â€œtransmitting out of bandâ€ merely because you
+are on an enabled Xvtr slot. It still warns if your occupied bandwidth
+walks past that slotâ€™s **RF low / RF high**.
 
 **GEN1 / GEN2 / GEN3** (to the right of the band buttons) are
 **general-coverage slots** for listening outside the ham bands â€”
@@ -1081,23 +1107,29 @@ checking propagation or setting your clock by ear:
 
 **Mem â€” frequency memory bank.** At the end of the GEN row, the **Mem**
 button holds up to **20 saved frequencies**, each remembering its name,
-frequency, mode, and (optionally) RX filter bandwidth:
+frequency, mode, and (optionally) RX filter bandwidth. Optionally put
+the same chip on the **Tuning** dock: **Settings â†’ Bands â†’ Band panel â†’
+Show memory recall on the Tuning panel**.
 
 - **Left-click Mem** to open the recall list â€” pick a preset and Lyra
   tunes straight to it (mode first, then frequency).
 - **Right-click Mem** to **Save current frequency** (the VFO is stored with
   an auto-name like "14.074 USB") or open **Manage presetsâ€¦**.
-- Full editing lives in **Settings â†’ Bands â†’ Memory**: a table where you
-  can rename, retype the frequency/mode/bandwidth, add notes, delete, clear
-  all, and **import/export CSV** (columns: Name, Freq_Hz, Mode, RX_BW_Hz,
-  Notes, Offset_Hz, CTCSS_Hz) to back up or share your list.
-- **Repeaters:** set **Offset** (the TX shift in kHz â€” e.g. âˆ’100 for 10 m,
-  âˆ’1000 = âˆ’1 MHz for 6 m) and **CTCSS** (access tone in Hz) on a row, store
-  the **output** frequency in Freq, and Mode = FM. Recall it and Lyra tunes
-  to the output, **arms SPLIT** to the input (output + offset), and sends
-  the tone â€” one click onto the repeater. Blank Offset/CTCSS = a simplex
-  preset (recall clears any split + tone). "Store current" while you're set
-  up on a repeater captures its offset + tone too.
+- Full editing lives in **Settings â†’ Bands â†’ Memory**: **click a cell**
+  to type (or **Edit cell** / F2). There is no Save button â€” leave the
+  cell or press Enter to keep the change. You can rename, retype the
+  frequency/mode/bandwidth, add notes, delete, clear all, and
+  **import/export CSV** (columns: Name, Freq_Hz, Mode, RX_BW_Hz,
+  Notes, Offset_Hz, CTCSS_Hz, CTCSS_DL_Hz, Burst_Hz) to back up or share
+  your list. Older 7-column CSVs still import.
+- **Repeaters:** set **Offset** (TX shift in kHz â€” e.g. âˆ’100 for 10 m,
+  âˆ’1000 = âˆ’1 MHz for 6 m), **UL** (TX CTCSS Hz), optional **DL** (RX
+  tone if different from UL), and **Burst** (`1750` for a 1750 Hz burst
+  recipe). Store the **output** frequency in Freq, Mode = FM. Recall
+  tunes the output, **arms SPLIT** to the input, and sets UL. **DL**
+  appears on Tuning only when it differs from UL (RX decode is stored,
+  not yet squelched). Blank Offset/UL = simplex (recall clears split +
+  tone). "Store current" captures offset, UL, DL, and Burst.
 
 Pick the **mode** under the VFO (Tuning panel) and the **filter width**
 in the **Filters** panel.
@@ -1357,7 +1389,9 @@ try one; pick another only if you hit dropouts.
 ### Digital modes â€” getting RX audio to another program
 
 A digital program (WSJT-X, JTDX, MSHV, FLDigiâ€¦) needs to *hear* the
-receiver. Lyra offers **two routes** â€” pick the one your program supports:
+receiver. Add the program under **[Settings â†’ Apps](#settings--apps)** so
+you can launch it from the header chip. Lyra offers **two audio routes** â€”
+pick the one your program supports:
 
 - **TCI** â€” if your program speaks TCI (e.g. **MSHV**, **SDRLogger+**), it
   connects over the network and the RX audio rides that link directly. No
@@ -2421,7 +2455,8 @@ used for SSB.
 
 ### Reading CW â€” the RX decoder
 
-Lyra has a built-in CW reader. Click the **CW Dec** chip on the top toolbar
+Lyra has a built-in CW reader â€” this stays in Lyra (it is **not** an Apps
+companion). Click the **CW Dec** chip on the top toolbar
 to pop open the floating **CW Decoder** (it floats and remembers where you
 put it). It reads **only in CWU/CWL** â€” outside CW the detector controls
 dim and a "switch to CW to decode" note shows.
@@ -2779,7 +2814,9 @@ have companion programs open automatically a few seconds after Lyra starts
 These are **per-PC** settings, kept on your machine and never written into
 an exported profile. Launches are fire-and-forget â€” closing Lyra never
 closes the apps; close them yourself. (This is separate from the per-profile
-**Companion app** above, which fires only when you *select* that profile.)
+**Companion app** above, which fires only when you *select* that profile,
+and from **Settings â†’ Apps**, which is the named list behind the header
+**Apps** chip.)
 
 ---
 
@@ -3110,6 +3147,10 @@ Lyra shows a large, pulsing warning banner across the panadapter:
 - If you enable the **11 m / CB band** and tune within it, the banner stays
   silent there â€” you're deliberately on a non-amateur band, so Lyra doesn't
   nag you about the amateur allocations.
+- On an enabled **Xvtr** slot (2 m / 70 cm / 23 cm, â€¦) the HF amateur table
+  is skipped â€” that table never listed VHF/UHF, so it used to false-alarm
+  on every transverter key-up. The banner still fires if your signal walks
+  past the slotâ€™s RF low/high.
 
 > The band plan is **advisory only** â€” the HL2 is unlocked and Lyra will
 > transmit anywhere you tune; **nothing here inhibits transmit**. Sub-band
@@ -3781,7 +3822,7 @@ only bite when you key FM. All persist across sessions.
 |---|---|---|
 | **Deviation** | 5.0 kHz | Peak FM deviation. The spin box flags the two standard presets â€” **5.0 kHz â€” Wide (US)** and **2.5 kHz â€” Narrow (US/EU)** â€” and reads plain `kHz` at any other value. Too much deviation splatters into adjacent channels; too little sounds weak and quiet. Changing it also re-sizes the RX filter and the TX occupied-width readout to match (see below). |
 | **Pre-emphasis** | Comm | The treble-boost curve applied before the modulator. **Comm** is the standard 6 dB/oct (300â€“3000 Hz) communications curve every FM rig and repeater expects â€” leave it here for **voice**. **Off** is flat (no boost) â€” use it for **FM data** (packet, 1200/9600 baud, VARA FM), where the treble tilt would distort the data tones, or for a deliberately flat/warm sound. (A true *Off* is a Lyra edge â€” most rigs force pre-emphasis on.) |
-| **CTCSS sub-tone** | Off | Transmit a sub-audible **CTCSS** tone to open a tone-protected FM repeater. Tick **enable** and pick your repeater's tone from the standard list (67.0â€“254.1 Hz). Leave it off for simplex. |
+| **CTCSS sub-tone** | Off | Transmit a sub-audible **UL** CTCSS tone to open a tone-protected FM repeater. On the Tuning dock, **CTCSS** is available in FM even without RPT. Enable it and pick **UL** (67.0â€“254.1 Hz). Leave it off for simplex. **DL** (a different RX tone) lives mainly in **Settings â†’ Bands â†’ Memory** and only shows on Tuning when DL â‰  UL. RX CTCSS decode is not wired yet. **1750** is a ~0.5 s burst chip (TX audio for the burst is not wired yet; store `1750` in Memory Burst). |
 
 > **Why pre-emphasis exists:** FM brings high audio frequencies out of the
 > receiver noisier than low ones. Every FM radio boosts the highs on
@@ -3819,10 +3860,12 @@ When in doubt, match what the repeater or local band plan specifies â€” run
 wide into a narrow channel splatters your neighbours; running narrow where
 everyone else is wide makes you sound quiet and distant.
 
-CTCSS is a *transmit* sub-tone only (Lyra sends the access tone; it doesn't
-decode incoming tones). If you can hear a repeater but can't bring it up,
-the tone is the usual culprit â€” set it to the repeater's published CTCSS /
-"PL" frequency.
+CTCSS **UL** is a *transmit* sub-tone (Lyra encodes it). **DL** is stored
+for the repeater recipe; RX tone squelch is not decoded yet. If you can
+hear a repeater but can't bring it up, UL is the usual culprit â€” set it
+to the published CTCSS / "PL" frequency. Use **1750** (or Memory Burst)
+for older European relais that want a burst instead of (or as well as)
+CTCSS.
 
 > **HL2 FM is 10 m / 6 m.** On a bare Hermes Lite 2/2+ (no transverter),
 > FM lives on 29.5â€“29.7 MHz (10 m) and the 6 m FM segment. CTCSS only
@@ -4308,10 +4351,11 @@ through. SDRLogger+, N1MM and similar work this way.
 ### Digital modes over TCI (FT8 / FT4 / MSK144 / Q65 / etc.)
 
 Lyra is a fully bidirectional TCI partner for the digital-modes clients
-operators already use â€” MSHV, JTDX, WSJT-X and similar. The client
-both **receives** Lyra's RX audio over TCI and **sends** its modulator
-audio back over TCI for Lyra to transmit; no VAC, no virtual cables,
-no host-side sound card needed.
+operators already use â€” MSHV, JTDX, WSJT-X and similar. There is **no**
+in-radio RTTY (or FT8) decoder; run those programs from **Apps**. The
+client both **receives** Lyra's RX audio over TCI and **sends** its
+modulator audio back over TCI for Lyra to transmit; no VAC, no virtual
+cables, no host-side sound card needed.
 
 **One-time setup:**
 
@@ -4638,6 +4682,32 @@ The app can then read and set **VFO frequency** and **mode**, and key TX
 > turnaround is **Settings â†’ TX â†’ TR Sequencing** (RF delay etc.) â€” safe to
 > shorten into a dummy load / barefoot; mind the hot-switch note if a linear
 > is in line.
+
+---
+
+## Settings â†’ Apps
+
+**Settings â†’ Apps** (between **CAT / Serial** and **Profiles**) is the named
+list of programs you run *with* Lyra â€” FLDigi, Open-SSTV, WSJT-X, and so on.
+They show up on the header **Apps** chip (after Amp View): click a name to
+launch it. A second click does nothing if that program is already running.
+
+Each row has a **name**, a **Browse** path to the `.exe`, optional arguments,
+an **Auto-start with Lyra** tick (default **off**), and **Launch** to try it
+now.
+
+Hardware â†’ [Startup](#auto-starting-apps-at-launch) (SDRLogger+ plus two
+generic path slots) still runs at boot and is **not** replaced by this list.
+Use Apps when you want a named chip menu; tick Auto-start on an Apps row only
+if you also want that one to open after Lyra starts.
+
+These entries stay on this PC â€” they are not written into an exported
+profile.
+
+RTTY, FT8, SSTV, and other digital programs live here (plus TCI / VAC).
+Lyra does not ship an in-radio RTTY decoder. **CW** paddle / keyboard /
+TCI send and the **CW Dec** reader stay native â€” do not look for Morse
+decode under Apps.
 
 ---
 
