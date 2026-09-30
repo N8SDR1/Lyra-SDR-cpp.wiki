@@ -1,6 +1,5 @@
-> **Lyra User Guide** — a mirror of the in-app guide (**Help → User Guide**).
+﻿> **Lyra User Guide** — a mirror of the in-app guide (**Help → User Guide**).
 > Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/lyra-p2/docs/help/USER_GUIDE.md).
-
 # Lyra â€” User Guide
 
 A friendly, plain-language guide to operating Lyra. Written for hams,
@@ -23,14 +22,23 @@ not programmers â€” if you can click a menu, you can use this.
 > section, **Settingsâ€¦** opens the matching Settings tab. Quick way to
 > learn or adjust any panel.
 
+## What's new in 0.25.6
+
+- **HL2 analog band-follow** â€” with **Enable N2ADR / IO board** on (the
+  default), stock IO-board analog voltage now tracks **TX frequency** the
+  same way Thetis / Quisk / SparkSDR do. Start the radio after enabling it.
+  Protocol 2 Brick/ANAN is unchanged. See
+  [Settings â†’ Filters / BCD](#settings--filters--bcd).
+
 ## What's new in 0.25.5
 
 - **USB encoder** â€” **Settings â†’ Hardware â†’ Navigation**: a HID mouse-wheel
   knob (the usual 1-knob USB encoder) tunes the focused VFO by the Tuning
   **Step**. Windows only. See
   [Navigation (USB encoder / HID wheel)](#navigation-usb-encoder--hid-wheel).
-- **FM 1750 Hz burst** â€” hold MOX / PTT, tap **1750**: ~0.5 s of 1750 Hz is
-  mixed into FM TX audio. Chip is shown for **IARU Region 1** (Hardware
+- **FM 1750 Hz burst** â€” hold MOX / PTT, tap **1750**. Default length is
+  **2 s** (was 0.5 s). Pick **0.5 / 2 / 3 / 4 s** under **Settings â†’
+  Hardware â†’ Band plan**. Chip is shown for **IARU Region 1** (Hardware
   override for other regions). See [Tuning panel](#tuning-panel).
 - Extra VFO **Step** values **6.25 / 8.33 / 12.5 kHz**. FM **RPT** offset
   can be typed in kHz; **7.6 MHz** preset for 70 cm (âˆ’7600 kHz typical).
@@ -87,6 +95,7 @@ not programmers â€” if you can click a menu, you can use this.
 
 ## Contents
 
+- [What's new in 0.25.6](#whats-new-in-0256)
 - [What's new in 0.25.5](#whats-new-in-0255)
 - [What's new in 0.25.4](#whats-new-in-0254)
 - [What's new in 0.25.3](#whats-new-in-0253)
@@ -818,28 +827,30 @@ band, a pile-up offset). The action row beneath the VFOs has:
   on this copies full RX2 state; with SUB off it is frequency (VFO B
   shadow).
 
-**In FM**, the raw SPLIT button is replaced by a friendlier repeater
-front-end (FM repeaters are the common split case):
+**In FM**, **Dev / Emph / RPT / Offset / CTCSS / 1750** stay on the **same
+action row** as SPLIT / SUB / Mem (fields are compact so a second row is
+not needed):
 
-- **Dev** â€” FM deviation, right there in the row (same control as
-  Settings â†’ TX â†’ FM). Changing it auto-sizes the RX bandwidth to the
-  matching FM channel width (Â±2.5 kHz â†’ 12 kHz, Â±5 kHz â†’ 16 kHz).
+- **Dev** â€” FM deviation (same control as Settings â†’ TX â†’ FM). Changing it
+  auto-sizes the RX bandwidth to the matching FM channel width
+  (Â±2.5 kHz â†’ 12 kHz, Â±5 kHz â†’ 16 kHz).
 - **Emph** â€” FM pre-emphasis, **Comm** (6 dB/oct voice) / **Off** (flat,
   for data). Same control as Settings â†’ TX â†’ FM; leave it on Comm for voice.
 - **RPT** â€” the FM split toggle. Turn it on, then pick **Offset** direction
-  (**âˆ’** / **+**) and the shift in **kHz** (type any value, or pick a
-  preset: 100 kHz / 500 kHz / 600 kHz / 1 MHz / 5 MHz / **7.6 MHz**).
+  (**âˆ’** / **+**) and the shift in **one** field (type kHz / MHz, or pick
+  100 kHz / 500 kHz / 600 kHz / 1 MHz / 5 MHz / **7.6 MHz**).
   **70 cm** IARU Region 1 repeaters are typically **âˆ’7600 kHz**. Band
   defaults when you first arm RPT: 10 m 100 kHz, 2 m 600 kHz, 6 m 1 MHz,
   70 cm 7.6 MHz (all shift down). VFO B = VFO A Â± offset, split armed.
   As you tune VFO A, VFO B **tracks** the offset (duplex). **CTCSS** is a
-  lit button â†’ enable it and pick **UL** (TX encode). A **DL** combo
-  appears only when a memory used a different RX tone. Hold FM
+  lit button â†’ enable it and pick **UL** (TX encode) and **DL** (RX recipe).
+  Either combo may be **â€”** (no tone). Hold FM
   **MOX / PTT**, then tap **1750**: a 1750 Hz tone is mixed into TX audio
-  for ~0.5 s (the chip lights for that window). Memory Burst=1750 stores
+  for the duration set in **Settings â†’ Hardware â†’ Band plan** (default
+  **2 s**; the chip lights for that window). Memory Burst=1750 stores
   the recipe. Shown by default only for **IARU Region 1**; Region 2/3 hide
-  it (CTCSS is the usual access). Toggle it under **Settings â†’ Hardware â†’
-  Band plan â†’ Show 1750 Hz tone burst**.
+  it (CTCSS is the usual access). Toggle visibility under **Settings â†’
+  Hardware â†’ Band plan â†’ Show 1750 Hz tone burst**.
 
 On the panadapter (centred on your RX, VFO A) the **RX** carrier is a
 solid orange line at centre and the **TX (VFO B)** freq is a solid
@@ -1157,9 +1168,11 @@ Show memory recall on the Tuning panel**.
   tone if different from UL), and **Burst** (`1750` for a 1750 Hz burst
   recipe). Store the **output** frequency in Freq, Mode = FM. Recall
   tunes the output, **arms SPLIT** to the input, and sets UL. **DL**
-  appears on Tuning only when it differs from UL (RX decode is stored,
-  not yet squelched). Blank Offset/UL = simplex (recall clears split +
-  tone). "Store current" captures offset, UL, DL, and Burst.
+  appears on Tuning whenever CTCSS is on (pick **â€”** if unused; RX decode is
+  stored, not yet squelched). Blank Offset/UL/DL = simplex (recall clears split +
+  tone). "Store current" captures offset, UL, DL, and Burst. The **Mem**
+  recall list and the Settings table both **scroll** when you have more
+  than a handful of presets.
 
 Pick the **mode** under the VFO (Tuning panel) and the **filter width**
 in the **Filters** panel.
@@ -3449,13 +3462,15 @@ To make a report actionable, please include:
 ## Settings â†’ Filters / BCD
 
 Everything that makes an **external band-following accessory follow your
-tuning** lives here. There are **two analog-voltage paths** on an HL2
-with an N2ADR / IO board â€” they are not the same pin:
+tuning** lives here. On an **HL2 / HL2+** there are **two analog-voltage
+paths** plus OC filters â€” they are not the same pin. Protocol 2 radios
+(Brick SDR, ANAN) do not use the Pico I2C analog path.
 
 | Path | Pin | How Lyra turns it on | Same as |
 |------|-----|----------------------|---------|
 | Gateware Band Volts | **J3** (fan PWM / GPIO04_Fan) | **HL2 Band Volts on J3** checkbox | DeskHPSDR RX â†’ *HL2 Band Volts / Dither Bit*; MI0BOT Thetis *HL2 Band Volts* |
-| OC â†’ I2C â†’ Pico PWM | stock firmware **J4 pin 8** | **Enable N2ADR / IO board** (default on) | DeskHPSDR `filter_board = N2ADR`; Thetis/Quisk OC with no extra box |
+| Pico analog (stock `n2adr_basic`) | **J4 pin 8** | **Enable N2ADR / IO board** (default on) â€” Lyra writes TX Hz over I2C **0x1D** | Thetis / Quisk / SparkSDR (same Pico TX-freq writes; OC is filters only) |
+| N2ADR LPF relays | J16 â†’ I2C **0x20** | same checkbox | DeskHPSDR `filter_board = N2ADR` |
 
 USB-BCD stays off until you pick a cable. Turn N2ADR off if you have no board.
 
@@ -3465,13 +3480,14 @@ The HL2's **J16 open-collector (OC) pins** drive an external band-pass
 filter board (N2ADR or compatible) so its filters follow the band
 you're on â€” front-end protection against strong out-of-band signals (a
 nearby AM broadcaster, say). Gateware relays those bits over I2C
-(addr 0x20). Pico firmware can PWM analog from the same bits; **stock
-N2ADR analog is J4 pin 8**, not J3.
+(addr **0x20**). Stock Jim Ahlstrom Pico firmware (`n2adr_basic`) PWM
+on **J4 pin 8** follows **TX frequency** written over I2C **0x1D** â€” not
+the OC bits. Analog on **J3** is the separate Band Volts checkbox.
 
 - **Enable N2ADR / IO board (filters + Pico analog, not J3)** â€”
-  turns OC band-switching on (default, matching DeskHPSDR). Off = the
-  OC pins drive nothing (harmless with no board). Analog on **J3** is
-  the Band Volts checkbox further down.
+  turns OC band-switching on **and** Pico TX-Hz writes (HL2 / HL2+ only;
+  default on). Off = OC idle and no Pico analog updates. Harmless with
+  no board. **J3** analog is Band Volts, further down.
 - **Live pins** (top-right) â€” the seven cells light to show which J16
   pins are being driven **right now**, on the wire. They follow the band
   as you tune and flip to the transmit pattern while you're keyed.
@@ -3529,12 +3545,15 @@ option to borrow the adjacent band's filter:
 (If the FTDI driver, `ftd2xx.dll`, isn't installed, this section says so
 instead â€” install the FTDI D2XX driver to use USB-BCD.)
 
-### Band Volts on J3 (fan PWM)
+### Band Volts on J3 (fan PWM) â€” leave off for Pico / J4
 
-If your amp or tuner (Xiegu GP100, HardRock-50 in analog-voltage mode,
-etc.) is jumpered to **IO-board J3**, that header is the fan PWM, not
-the Pico analog output. Tick **HL2 Band Volts on J3 / fan-PWM pin
-(dither bit)**. That is Protocol-1 C0=0x00 C3 bit 3 â€” the same bit
+**Do not tick this** for stock Pico analog, M0AWS DB9 BAND, or a
+GP100/GPA100 on **J4 pin 8**. That path is **Enable N2ADR / IO board**
+(I2C **0x1D**) â€” no extra Hardware box, matching Thetis/Quisk.
+
+Use this checkbox **only** if the amp is jumpered to **IO-board J3**
+(the fan header / GPIO04_Fan). Tick **HL2 Band Volts on J3 / fan-PWM
+pin (dither bit)**. That is Protocol-1 C0=0x00 C3 bit 3 â€” the same bit
 DeskHPSDR and MI0BOT Thetis use. Off (default) leaves J3 as a cooling
 fan.
 
@@ -3875,7 +3894,7 @@ only bite when you key FM. All persist across sessions.
 |---|---|---|
 | **Deviation** | 5.0 kHz | Peak FM deviation. The spin box flags the two standard presets â€” **5.0 kHz â€” Wide (US)** and **2.5 kHz â€” Narrow (US/EU)** â€” and reads plain `kHz` at any other value. Too much deviation splatters into adjacent channels; too little sounds weak and quiet. Changing it also re-sizes the RX filter and the TX occupied-width readout to match (see below). |
 | **Pre-emphasis** | Comm | The treble-boost curve applied before the modulator. **Comm** is the standard 6 dB/oct (300â€“3000 Hz) communications curve every FM rig and repeater expects â€” leave it here for **voice**. **Off** is flat (no boost) â€” use it for **FM data** (packet, 1200/9600 baud, VARA FM), where the treble tilt would distort the data tones, or for a deliberately flat/warm sound. (A true *Off* is a Lyra edge â€” most rigs force pre-emphasis on.) |
-| **CTCSS sub-tone** | Off | Transmit a sub-audible **UL** CTCSS tone to open a tone-protected FM repeater. On the Tuning dock, **CTCSS** is available in FM even without RPT. Enable it and pick **UL** (67.0â€“254.1 Hz). Leave it off for simplex. **DL** (a different RX tone) lives mainly in **Settings â†’ Bands â†’ Memory** and only shows on Tuning when DL â‰  UL. RX CTCSS decode is not wired yet. **1750** (Region 1 burst chip) is hidden unless **Settings â†’ Hardware â†’ Band plan â†’ Show 1750 Hz tone burst** is on. |
+| **CTCSS sub-tone** | Off | Transmit a sub-audible **UL** CTCSS tone to open a tone-protected FM repeater. On the Tuning dock, **CTCSS** is available in FM even without RPT. Enable it and pick **UL** and **DL** (67.0â€“254.1 Hz, or **â€”** for none). Leave CTCSS off for simplex. RX CTCSS decode is not wired yet. **1750** (Region 1 burst chip) is hidden unless **Settings â†’ Hardware â†’ Band plan â†’ Show 1750 Hz tone burst** is on; burst length is 0.5 / 2 / 3 / 4 s next to that checkbox (default 2 s). |
 
 > **Why pre-emphasis exists:** FM brings high audio frequencies out of the
 > receiver noisier than low ones. Every FM radio boosts the highs on
@@ -3891,11 +3910,12 @@ compressor / reverb into FM's pre-emphasis just over-drives into "mush", so
 FM audio is shaped only by its band-limit and the pre-emphasis curve above.
 Nothing to switch off by hand.
 
-**Quick access on the Tuning panel.** In FM the Tuning panel's front row
-mirrors these controls â€” a **Dev** spin box and an **Emph** (Comm / Off)
-chip sit right next to the **RPT** repeater button, two-way-synced with
-Settings â†’ TX â†’ FM. And **choosing a Deviation auto-sizes the RX bandwidth**
-to the matching FM channel width (Â±2.5 kHz â†’ 12 kHz, Â±5 kHz â†’ 16 kHz); the
+**Quick access on the Tuning panel.** In FM the same action row as
+SPLIT / SUB / Mem / RIT shows **Dev**, **Emph** (Comm / Off), **RPT**, a
+single **Offset** field (preset or type kHz), **CTCSS** with **UL** /
+**DL** (either may be **â€”**), and **1750**.
+Choosing a Deviation auto-sizes the RX bandwidth to the matching FM
+channel width (Â±2.5 kHz â†’ 12 kHz, Â±5 kHz â†’ 16 kHz); the
 TX bandwidth in FM is always shown as the auto-derived occupied width
 (`2 Ã— (deviation + 3 kHz)`), so you never set a TX filter by hand in FM.
 You can still override the RX bandwidth in the Filters panel afterward.
