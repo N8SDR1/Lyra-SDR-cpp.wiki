@@ -1,5 +1,5 @@
 ﻿> **Lyra User Guide** — a mirror of the in-app guide (**Help → User Guide**).
-> Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/main/docs/help/USER_GUIDE.md).
+> Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/feature/wdsp-2.10/docs/help/USER_GUIDE.md).
 # Lyra â€” User Guide
 
 A friendly, plain-language guide to operating Lyra. Written for hams,
@@ -21,6 +21,14 @@ not programmers â€” if you can click a menu, you can use this.
 > it for a tiny menu: **Help guide** jumps this guide to that panel's
 > section, **Settingsâ€¦** opens the matching Settings tab. Quick way to
 > learn or adjust any panel.
+
+## What's new in 0.25.13
+
+- **TCI STOP no longer drops MOX.** WSJT-X / JTDX send STOP when TCI RX
+  audio goes silent during TX. 0.25.11 stopped closing the radio on that
+  command, but still unkeyed. STOP echoes `start` while the session is
+  running. TUNE/TRX still need **â–¶ Start**. Dropped TCI TX-audio owner
+  still unkeys.
 
 ## What's new in 0.25.12
 
@@ -181,6 +189,7 @@ not programmers â€” if you can click a menu, you can use this.
 
 ## Contents
 
+- [What's new in 0.25.13](#whats-new-in-02513)
 - [What's new in 0.25.12](#whats-new-in-02512)
 - [What's new in 0.25.11](#whats-new-in-02511)
 - [What's new in 0.25.10](#whats-new-in-02510)
