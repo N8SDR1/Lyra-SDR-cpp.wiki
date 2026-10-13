@@ -1,5 +1,6 @@
 ﻿> **Lyra User Guide** — a mirror of the in-app guide (**Help → User Guide**).
 > Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/main/docs/help/USER_GUIDE.md).
+
 # Lyra â€” User Guide
 
 A friendly, plain-language guide to operating Lyra. Written for hams,
