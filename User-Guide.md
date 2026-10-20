@@ -29,7 +29,7 @@ not programmers — if you can click a menu, you can use this.
 
 ## What's new in 0.25.23
 
-- **Lyra to Lyra (beta).** One Lyra on the shack, one Lyra on the laptop,
+- **Lyra to Lyra (beta).** Operator page: **[Lyra to Lyra](Lyra-to-Lyra)**. One Lyra on the shack, one Lyra on the laptop,
   over Tailscale. The shack is the host and stays on the radio. The
   laptop is the desk and does not open a local radio. Install this same
   version on both PCs. See [Lyra to Lyra](#lyra-to-lyra).
@@ -5425,6 +5425,8 @@ copy of Lyra on the laptop. The
 **[browser desk](#the-browser-desk)** is the separate page.
 
 ### Lyra to Lyra
+
+Operator steps for this beta are also on **[Lyra to Lyra](Lyra-to-Lyra)**.
 
 Both computers run this same version of Lyra. This 0.25.23 build is
 a beta of that link. The shack PC is the **host** and stays on the

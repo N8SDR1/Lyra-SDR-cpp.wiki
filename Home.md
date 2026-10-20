@@ -92,7 +92,7 @@ gear — all native, all in front of the WDSP transmitter:
 
 ## Shipped highlights
 
-✅ **v0.25.22 Sheliak** (return point) · 🚧 **v0.25.23 Lyra-to-Lyra beta** ([guide](User-Guide#lyra-to-lyra)) · ✅ **Helios / Sonar / Cluster** meters · ✅ **Lyra Remote** (separate browser desk) · ✅ **PureSignal** (HL2 coupler / Brick ADC0 /
+✅ **v0.25.22 Sheliak** (return point) · 🚧 **v0.25.23 Lyra-to-Lyra beta** ([Lyra to Lyra](Lyra-to-Lyra)) · ✅ **Helios / Sonar / Cluster** meters · ✅ **Lyra Remote** (separate browser desk) · ✅ **PureSignal** (HL2 coupler / Brick ADC0 /
 Brick3 PS jack) · ✅ **VAC2** · ✅ **SUB / SPLIT** (second pan on Brick3 /
 100D; RX2 jack isolate on TX) · ✅ **Diversity** (Brick3 / 100D / 200D —
 RX2 jack / Ext1, not ANT2; not a second VFO) · ✅ **Band stack** (three
@@ -112,6 +112,7 @@ Details, ordering, and status on the **[Roadmap](Roadmap)**.
 - 📖 **[User Guide](User-Guide)** — the full operator's manual (also built into the app: **Help → User Guide**), including **[second receiver / SUB](User-Guide#second-receiver-sub--rx2--how-it-works)** on HL2, BrickSDR2, and Brick3SDR.
 - 🙏 **[Credits](Credits)** — DeskHPSDR, Heiko, Anton, testers, upstream.
 - 🔗 **[SDRLogger+ Combo](SDRLogger-Plus-Combo)** — the two-way link with the companion logger (RST from RX1).
+- 🧪 **[Lyra to Lyra](Lyra-to-Lyra)** — 0.25.23 beta: operate the shack radio from a second Lyra over Tailscale.
 - 🌐 **[Lyra Remote](Lyra-Remote)** — the browser desk (separate download).
 - ❓ **[FAQ &amp; Troubleshooting](FAQ-and-Troubleshooting)**
 
