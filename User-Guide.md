@@ -1,5 +1,6 @@
-> **Lyra User Guide** � a mirror of the in-app guide (**Help ? User Guide**).
+> **Lyra User Guide** — a mirror of the in-app guide (**Help → User Guide**).
 > Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/feature/wdsp-2.10/docs/help/USER_GUIDE.md).
+
 # Lyra — User Guide
 
 A friendly, plain-language guide to operating Lyra. Written for hams,
@@ -24,7 +25,16 @@ not programmers — if you can click a menu, you can use this.
 
 ## Current build
 
-**v0.25.22 Sheliak.** See [What's new in 0.25.22](#whats-new-in-02522).
+**v0.25.23 Sheliak (Lyra-to-Lyra beta).** See [What's new in 0.25.23](#whats-new-in-02523).
+
+## What's new in 0.25.23
+
+- **Lyra to Lyra (beta).** One Lyra on the shack, one Lyra on the laptop,
+  over Tailscale. The shack is the host and stays on the radio. The
+  laptop is the desk and does not open a local radio. Install this same
+  version on both PCs. See [Lyra to Lyra](#lyra-to-lyra).
+- If this beta misbehaves, reinstall the GitHub **v0.25.22** installer.
+  Settings stay. That build has no Lyra to Lyra.
 
 ## What's new in 0.25.22
 
@@ -36,7 +46,9 @@ not programmers — if you can click a menu, you can use this.
 - **Band change while transmitting.** A jump that would leave the
   amateur band is ignored. You stay keyed. Status bar:
   *Frequency change ignored while transmitting.*
-- **Xvtr.** Each transverter chip remembers its LNA (HL2) or ATT (P2).
+- **Xvtr.** Each transverter chip remembers its LNA (HL2) or ATT (P2),
+  last mode, and Auto on/off (Auto defaults **off** on the chip). HF
+  Auto-LNA is per amateur band.
 - **Password required to listen** is disabled until a listen lock can
   run without breaking a receiver page or a digital program on another
   computer. **Start voice** still uses the password.
@@ -369,6 +381,7 @@ Dummy load first.
 
 ## Contents
 
+- [What's new in 0.25.23](#whats-new-in-02523)
 - [What's new in 0.25.22](#whats-new-in-02522)
 - [What's new in 0.25.21](#whats-new-in-02521)
 - [What's new in 0.25.20](#whats-new-in-02520)
@@ -463,6 +476,8 @@ Dummy load first.
   - [SDRLogger+ Combo link](#sdrlogger-combo-link)
   - [CW keying over TCI](#cw-keying-over-tci)
 - [Settings → Remote](#settings--remote)
+  - [Lyra to Lyra](#lyra-to-lyra)
+  - [The browser desk](#the-browser-desk)
   - [A direct connection](#a-direct-connection)
   - [Who may connect](#who-may-connect)
   - [Password and the voice session](#password-and-the-voice-session)
@@ -1557,10 +1572,12 @@ display cap, not the slot editor. ~2.147 GHz is the signed-int ceiling
 (MHz), LO (MHz), error (Hz), Disable PA, RX-only. Disable PA defaults
 **on** so the Hermes Lite onboard PA stays off with a transverter in
 circuit. Clicking a chip (or QSYing into its RF range) also recalls that
-slot’s last **LNA** (Hermes Lite PGA) or **ATT** (Protocol 2 pad). Auto-LNA /
-Auto Step stay the global switch; the **number** they last left on that
-chip is what comes back. 20 m vs **2m** vs **70cm** are separate. First
-visit to a slot keeps the live value until you move the slider. PA-gain and USB-BCD follow **displayed RF**. The N2ADR / OC
+slot’s last **mode**, **LNA** (Hermes Lite PGA) or **ATT** (Protocol 2 pad),
+and whether **Auto** was on. Auto-LNA is **per HF band and per Xvtr chip**,
+not one switch for the whole radio. Xvtr chips default Auto **off**, so a
+20 m Auto-on hop onto **2m** keeps the stored 2 m LNA instead of walking
+it. Turn Auto on on 2 m if you want it there. First visit to a slot keeps
+the live mode until you change it; LNA stays live until you move the slider. PA-gain and USB-BCD follow **displayed RF**. The N2ADR / OC
 filter map uses the **IF of that slot’s RF-low** (not the live IF as
 you QSY). Otherwise a 2 m hop such as 145.675 ↔ 145.775 with a 116 MHz
 LO would cross the 10 m amateur edge at **29.7 MHz IF** and chatter the
@@ -1571,9 +1588,10 @@ an automatic TX/RX switch). The split RX/TX ports are **on that box**, not
 an extra HL2 antenna. Right-click the **2m** (or matching) chip: uncheck
 **Disable radio PA**, set **Error** about **−200…−300 Hz** (re-trim if the
 LO drifts). Turn **Enable PA** on in Settings when you want the HL2 PA into
-the pad. **Auto** on the DSP+Audio strip is Auto-LNA (lit = on, the default).
-Click Auto off for a fixed LNA, then use the LNA slider. Each Xvtr chip
-remembers its last LNA number; Auto stays one global switch.
+the pad. **Auto** on the DSP+Audio strip is Auto-LNA (lit = on). It is
+remembered **per band / per Xvtr chip**. HF bands default on; Xvtr chips
+default off. Click Auto off for a fixed LNA, then use the LNA slider.
+Each chip remembers its last LNA **and** last mode.
 
 **IF window.** The HL2 ADC/NCO is HF (~DC–30.72 MHz). Example: RF
 144–146 MHz with LO 116 MHz → IF 28–30 MHz (inside). RF **148** MHz at
@@ -1703,12 +1721,17 @@ laid out in old Lyra's three-row arrangement:
   goes — the **HL2 jack or selected output device** (the **Out** picker), and,
   when enabled, a **VAC** PC device **and** your **TCI** clients — all from the
   single MON TX toggle (matching the reference's monitor routing).
-- **Auto / Step · Out** — on Hermes Lite 2, **Auto** is Auto-LNA (PGA).
-  On Protocol 2 the same slot is **Step** (Auto Step 0–31): confirmed
-  ADC clip → ATT **+3 dB** (cap 31); when the band clears, ATT **−1 dB**
-  toward 0, frozen while transmitting. Turning it off leaves the pad
-  where it settled. Hold / Undo knobs in **Settings → Hardware** are
-  shared. **Out** is a live output-device quick switch: click it for a
+- **Auto / Step · Out** — on Hermes Lite 2, **Auto** is Auto-LNA (PGA),
+  remembered per amateur band and per Xvtr chip (lit = on). HF defaults
+  on; a transverter chip defaults off so 20 m Auto does not follow you
+  onto 2 m and overwrite that chip’s LNA. Manual: click Auto off, then
+  the LNA slider or mouse-wheel (−12…+48 dB). The S-meter compensates,
+  so moving LNA should not jump the S-reading (extremes can differ a
+  little). On Protocol 2 the same slot is **Step** (Auto Step 0–31):
+  confirmed ADC clip → ATT **+3 dB** (cap 31); when the band clears, ATT
+  **−1 dB** toward 0, frozen while transmitting. Turning it off leaves
+  the pad where it settled. Hold / Undo knobs in **Settings → Hardware**
+  are shared. **Out** is a live output-device quick switch: click it for a
   pop-up list of the **HL2 audio jack** + your **PC output devices** (the
   current one marked), and pick one to move RX audio — and the monitor — there
   live. The full audio setup (host API, exclusive mode, VAC) still lives in
@@ -5396,6 +5419,192 @@ of whichever colour mode you choose.
 ---
 
 ## Settings → Remote
+
+This tab holds two desks. **[Lyra to Lyra](#lyra-to-lyra)** is a second
+copy of Lyra on the laptop. The
+**[browser desk](#the-browser-desk)** is the separate page.
+
+### Lyra to Lyra
+
+Both computers run this same version of Lyra. This 0.25.23 build is
+a beta of that link. The shack PC is the **host** and stays on the
+radio. The laptop is the **desk** and does not open a local radio.
+The host stays **Open**. HPSDR UDP stays on the shack LAN. The shack
+panel stays live. Host unkey, TX inhibit, and TX timeout win. The
+host can **Drop desk**.
+
+On the laptop, the header reads **Host rig**, the MagicDNS name, and
+the rig label. Toolbar **Start** stays disabled while this computer
+is attached as the desk. The laptop leaves **Discover** and
+**Add-by-IP** alone, and it sends no UDP to the radio.
+
+#### Tailscale
+
+Reachability is Tailscale Personal. Create an account and install it
+on both PCs from
+[tailscale.com/download](https://tailscale.com/download). The account
+step is also at
+[login.tailscale.com/start](https://login.tailscale.com/start). Sign
+both computers in to the same personal account (a personal email such
+as Gmail). An address on your own domain starts an Enterprise trial.
+Leave Tailscale running. Both machines should show in the Tailscale
+machines list. Lyra leaves the Tailscale Windows service alone.
+
+On the shack, the read-only name on **Settings → Remote** is the
+MagicDNS name. Use **Copy**, then paste that name on the laptop. A
+public IP is refused. A blank name is refused. Lyra listens only on
+the Tailscale IPv4 address (100.64.0.0/10). Leave Tailscale Funnel
+off. Do not port-forward. Lyra does not listen on the open internet.
+
+#### Where to click
+
+Open **Settings → Remote**, group **Lyra to Lyra**. **Rig → Remote…**
+opens that page.
+
+On the shack: the read-only Tailscale name, **Copy**, **Allow desk**,
+and **Drop desk**. Turn **Allow desk** on after you copy the name.
+Until then, Lyra is waiting with the name ready to copy.
+
+On the laptop: paste the shack name into the box whose placeholder is
+*Paste the shack Tailscale name*, then **Attach to host**. **Detach**
+is the way off. The name in the two boxes is the shack's name.
+
+The password is shared with the browser Lyra Remote. Save it once on
+the shack: **Settings → Remote → Password**, then **Password**,
+**Confirm**, and **Save password**. The phrase rules are in
+[Password and the voice session](#password-and-the-voice-session).
+
+On the laptop, type that phrase only after **Attach to host**, in the
+box whose placeholder is **Remote password**, on the same row as
+**Start voice** and **End voice**. Lyra clears that box when voice
+starts. The phrase is not kept on the laptop. The password stays off
+the wire.
+
+**Start voice** stays grey until the laptop is attached. On the shack,
+**Start voice** stays grey.
+
+#### The three connections
+
+Three connections, all on the Tailscale address:
+
+- **Control**, port **40111**. This is the path that unkeys.
+- **Receiver and microphone audio**, port **40112**.
+- **Spectrum**, port **40113**.
+
+One desk at a time. A second laptop is told the shack is busy.
+
+Windows may ask to allow Lyra on private networks for the audio and
+spectrum ports. Allow private. Do not port-forward.
+
+#### From the shack to the laptop
+
+On attach the host sends its current radio state, and the laptop
+follows it. Frequency, band, antenna, and drive stay the shack's at
+connect.
+
+Receiver audio is a mono tap taken before the shack volume and before
+binaural, so the shack **Vol** and **MUTE** leave the laptop level
+alone. The laptop's own volume sets the laptop level.
+
+The spectrum is the host picture, full span. The laptop zooms on its
+own screen. **60 Hz** is the supported picture. A 120 Hz picture and
+the RX2 spectrum come later.
+
+S-meter, forward power, and SWR come from the host.
+
+#### From the laptop, while you listen
+
+While attached, these follow the laptop onto the host: band,
+frequency, mode, filter, RIT, Split, AGC, NR, squelch, drive, NB,
+BIN, ANF, NNR, LMS, APF, TX bandwidth, antenna, and SUB.
+
+**BIN** affects the shack speakers only.
+
+#### Voice
+
+Choose the laptop microphone on **Settings → Remote → Laptop
+microphone**: **Windows default**, or a named input such as
+Microphone High Definition. While this computer is attached as the
+desk, the TX panel **Mic** control sets the laptop microphone level.
+Type the password, then **Start voice**.
+Microphone audio goes to the host and passes through the host TX rack
+(EQ, leveler, speech, combinator, plate). The TX panel **Mic** control
+is the laptop microphone level. PureSignal math stays on the shack.
+The laptop **PureSignal** and **Amp View** panels show the shack
+correction. From the desk, **PureSignal ON** and **2-tone** ask the
+host. Start voice before **2-tone**. Voice-cal noise and the coupler
+attestation stay on the shack (**Settings → TX**).
+
+During transmit, the laptop panadapter is that host transmit picture,
+after the rack and before the **Drive** slider. The **Drive** slider
+sets voice power. **Tune** uses the host Tune setting: **Use TX Drive
+slider**, **Use Tune slider**, or **Use fixed drive**.
+
+A silent link unkeys in about 300 ms. The number on the status line
+is the worst ping, held about 3 seconds. Listening stays up past the
+transmit gates.
+
+**RX**, **CW**, and **Voice** sit beside that number. **RX** stays lit
+while the desk is attached. **CW** lights when the latest ping is under
+150 ms. **Voice** lights when the latest ping is under 200 ms. Dim
+means out of range.
+
+*The path is too slow to transmit.* means a ping crossed that gate.
+*The link went quiet.* means the session dropped.
+
+#### Digital apps on the desk
+
+JTDX, MSHV, and Open SSTV on the laptop connect to TCI on this desk,
+at `127.0.0.1` port `40001`. Receiver audio flows while the desk is
+attached. Start voice before the app transmits. The host keys the
+radio. The TX panel **Mic** slider is not applied to that app audio.
+WSJT-X is not this path, and a virtual audio cable is not required.
+The port stays on this computer. It is not opened to the internet,
+and Tailscale Funnel stays off.
+
+#### The path you need
+
+The picture and the receiver audio travel shack to laptop, so the
+number that matters is the shack's **upload** and the laptop's
+**download**.
+
+- **Preferred:** 100 Mbps in that direction, and a round trip under
+  40 ms.
+- **Supported for listening:** 25 Mbps in that direction, and a round
+  trip under 100 ms. That holds the 60 Hz picture and the receiver
+  audio.
+- **Under 25 Mbps** is not supported. A phone tether sits under
+  that floor. CW transmit wants a round trip under 150 ms. Other
+  transmit wants under 200 ms. Listening continues above that. A
+  silent link unkeys in about 300 ms. The desk shows a short
+  peak-held ping and **RX**, **CW**, and **Voice** lamps for the
+  latest ping.
+
+Lyra watches the round trip and whether the picture is arriving
+whole.
+
+#### Desk profile
+
+**Save desk profile** and **Recall on host** sit on this tab. They
+work while you are attached as the desk.
+
+**Save desk profile** keeps the laptop's filters and transmit rack on
+the laptop. **Recall on host** applies that set on the shack for this
+session, and also applies AGC, NR, NNR, NB, ANF, LMS, APF, squelch,
+RIT on/off, and CW pitch for the session. The shack's saved profile
+stays as it was. **End voice**, **Detach**, or **Drop desk** puts the
+shack's own filters, rack, and those receiver settings back. The
+**Mic** slider level is part of the laptop profile and is applied on
+the laptop.
+
+Browser Lyra Remote (TCI) is a separate path, in
+[The browser desk](#the-browser-desk). One transmit owner: a browser
+voice session and this link take the microphone one at a time.
+
+If this beta misbehaves, reinstall the GitHub **v0.25.22** installer.
+Settings stay. That build has no Lyra to Lyra.
+
+### The browser desk
 
 The browser desk is a separate package, [Lyra Remote](https://github.com/N8SDR1/Lyra-Remote). Download it from [Lyra Remote releases](https://github.com/N8SDR1/Lyra-Remote/releases). How the page works is in the [Lyra Remote wiki](https://github.com/N8SDR1/Lyra-Remote/wiki). Lyra does not host the page. On the computer you are sitting at, double-click **Open Lyra Remote.cmd**. The browser opens `http://127.0.0.1:4173/`. That address is the page. The box at the top of the page is Lyra, `ws://` plus the radio computer and the TCI port from **Settings → Network** (default `40001`).
 
