@@ -104,8 +104,6 @@ On a Protocol 2 Brick, **Send** holds transmit for the whole message and puts a 
 
 The decoder prints from the host audio the laptop is already playing. Focus on the second receiver and it reads that receiver.
 
-The away desk picture stays at about **60 Hz** so the connection can carry the receiver audio, the microphone, keying, and the controls. A faster panadapter on that link is not used.
-
 ## Laptop microphone
 
 Choose the laptop microphone on **Settings → Remote → Laptop microphone**: **Windows default**, or a named input.
