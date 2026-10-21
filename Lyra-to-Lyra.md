@@ -92,6 +92,8 @@ On attach, the host sends its current radio state and the laptop follows it. **F
 
 Receiver audio is a mono tap taken before the shack volume and before binaural, so the shack **Vol** and **MUTE** leave the laptop level alone. The laptop's own volume sets the laptop level.
 
+The away desk picture stays at about **60 Hz** so the connection can carry the receiver audio, the microphone, keying, and the controls. A faster panadapter on that link is not used.
+
 ## Laptop microphone
 
 Choose the laptop microphone on **Settings → Remote → Laptop microphone**: **Windows default**, or a named input.

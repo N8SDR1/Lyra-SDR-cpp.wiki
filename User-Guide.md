@@ -5570,8 +5570,11 @@ binaural, so the shack **Vol** and **MUTE** leave the laptop level
 alone. The laptop's own volume sets the laptop level.
 
 The spectrum is the host picture, full span. The laptop zooms on its
-own screen. **60 Hz** is the supported picture. A 120 Hz picture and
-the RX2 spectrum come later.
+own screen. The away desk picture stays at about **60 Hz** so the
+connection can carry the receiver audio, the microphone, keying, and
+the controls. A faster panadapter on that link is not used. A
+second-receiver picture and CW from the desk can come later; a faster
+spectrum on the away desk will not.
 
 S-meter, forward power, and SWR come from the host.
 
