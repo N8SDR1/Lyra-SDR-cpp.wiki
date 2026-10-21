@@ -1,8 +1,8 @@
 # Lyra to Lyra
 
-**Beta, v0.25.23.** One Lyra on the shack PC runs the radio. A second copy of the same Lyra, on the computer you are sitting at, operates that radio over Tailscale. The away computer does not open a local radio.
+**v0.25.25.** One Lyra on the shack PC runs the radio. A second copy of the same Lyra, on the computer you are sitting at, operates that radio over Tailscale. The away computer does not open a local radio. This build is on top of the v0.25.24 Sheliak release.
 
-Installer: **[v0.25.23](https://github.com/N8SDR1/Lyra-SDR-cpp/releases/tag/v0.25.23)**. Install that build on **both** PCs. This is a test build. The feature may be removed after the test. If it misbehaves, reinstall the GitHub **[v0.25.22](https://github.com/N8SDR1/Lyra-SDR-cpp/releases/tag/v0.25.22)** installer. Your settings stay. That build has no Lyra to Lyra.
+Installer: **[v0.25.25](https://github.com/N8SDR1/Lyra-SDR-cpp/releases/tag/v0.25.25)**. Install that build on **both** PCs. If this beta misbehaves, reinstall the GitHub **[v0.25.22](https://github.com/N8SDR1/Lyra-SDR-cpp/releases/tag/v0.25.22)** installer. Your settings stay. That build has no Lyra to Lyra. **v0.25.24 Sheliak** remains the previous public build.
 
 This page is the operator steps for the beta. The browser page (Lyra Remote) is a different path and is not this link.
 
@@ -130,10 +130,10 @@ Voice-cal noise (the **Voice** button on the PureSignal dock) and the coupler at
 
 JTDX, MSHV, and Open SSTV on the laptop connect to TCI on **this** computer: `127.0.0.1` port `40001` (Lyra's TCI port; 40001 is the default). While the desk is attached, that listener stays on this computer only. It is not opened on Tailscale or on every interface.
 
-Receiver audio flows to the app while the desk is attached. Press **Start voice** before the app transmits. The host keys the radio. The TX panel **Mic** slider is not applied to that app's audio.
+Receiver audio flows to the app while the desk is attached. Press **Start voice** before the app transmits. The host keys the radio. The TX panel **Mic** slider is not applied to that app's audio. MSHV left running holds RF.
 
 WSJT-X is not this path. A virtual audio cable is not required. Leave Tailscale Funnel off, and do not forward the port.
 
 ## If the beta misbehaves
 
-Reinstall **[Lyra v0.25.22](https://github.com/N8SDR1/Lyra-SDR-cpp/releases/tag/v0.25.22)** from GitHub on the computers that are misbehaving. Settings stay. That build has no Lyra to Lyra. This 0.25.23 link is a beta and may be removed after the test.
+Reinstall **[Lyra v0.25.22](https://github.com/N8SDR1/Lyra-SDR-cpp/releases/tag/v0.25.22)** from GitHub on the computers that are misbehaving. Settings stay. That build has no Lyra to Lyra. **v0.25.24 Sheliak** remains the previous public build.
