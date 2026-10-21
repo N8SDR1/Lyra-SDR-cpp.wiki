@@ -11,7 +11,7 @@ This page is the operator steps for the beta. The browser page (Lyra Remote) is 
 Both machines run the same Lyra binary.
 
 - **Host** is the shack PC. The rig is connected there, and Lyra on that PC stays running on the radio. HPSDR stays on the shack network. The shack panel stays live. Host unkey, TX inhibit, and TX timeout still win. The host can **Drop desk**.
-- **Desk** is the away PC (the laptop). It does not open a local radio. While it is attached, the header reads **Host rig**, the Tailscale name, and the rig label. Toolbar **▶ Start** stays disabled. A connect attempt says *This desk uses the shack radio.* Detach before you start a radio on that computer.
+- **Desk** is the away PC (the laptop). It does not open a local radio. While it is attached, the header reads **Host rig**, the Tailscale name, and the rig label. Local **Start** is hidden. **Rig → Remote** is the checked radio. A connect attempt says *This desk uses the shack radio.* Detach before you start a radio on that computer.
 
 ## Tailscale
 
@@ -75,8 +75,8 @@ The picture and the receiver audio travel from the shack to the laptop, so the s
 
 What turns the key off is the round trip, from the latest ping:
 
-- **CW, CWU, and CWL:** transmit needs that ping under **150 ms**. In those modes, tune and 2-tone use the same 150 ms gate.
-- **Other modes:** voice, tune, and 2-tone need the latest ping under **200 ms**.
+- While the host is in **CW, CWU, or CWL**, **Start voice**, the key, **MOX**, **Tune**, and **2-tone** stay off at **150 ms** or more.
+- Outside CW, voice, **MOX**, **Tune**, and **2-tone** stay off at **200 ms** or more. Voice is not left on until 200 ms while the radio is in CW.
 - Listening stays up past those gates.
 - A silent link unkeys at about **300 ms**. If the control link stays quiet past about 350 ms, the session drops. The status line says *The link went quiet.*
 - *The path is too slow to transmit.* means a ping crossed the gate above.
@@ -85,12 +85,24 @@ On the desk, the number on the status line is the worst ping, held about 3 secon
 
 - **RX** stays lit while the desk is attached and a ping has arrived.
 - **CW** lights when the latest ping is under 150 ms.
-- **Voice** lights when the latest ping is under 200 ms.
+- **Voice** lights when the latest ping is under 200 ms. A lit Voice lamp does not allow transmit while the host is in CW and the ping is 150 ms or more.
 - Dim means out of range.
 
 On attach, the host sends its current radio state and the laptop follows it. **Frequency, band, antenna, and drive stay the shack's** at connect. After that, band, frequency, mode, filter, RIT, Split, AGC, NR, squelch, drive, NB, BIN, ANF, NNR, LMS, APF, TX bandwidth, antenna, and SUB on the laptop follow onto the host. **BIN** affects the shack speakers only.
 
-Receiver audio is a mono tap taken before the shack volume and before binaural, so the shack **Vol** and **MUTE** leave the laptop level alone. The laptop's own volume sets the laptop level.
+Receiver audio is a mono tap taken before the shack volume and before binaural, so the shack **Vol** and **MUTE** leave the laptop level alone. The laptop's own volume sets the laptop level. When the host has **SUB** on, the second receiver is its own mono tap, and the laptop mixes it with **Vol RX2**.
+
+The spectrum is the host picture, full span. The laptop zooms on its own screen. The away desk picture stays at about **60 Hz** so the connection can carry the receiver audio, the microphone, keying, and the controls. A faster panadapter on that link is not used.
+
+When the host has **SUB** on and that radio has its own second receiver, the host sends that picture on the same ~60 Hz tick as the main picture, and it sends the second receiver's audio. The main picture stays at 60 Hz. When SUB is off, no second picture is sent. A single-converter SUB still sends the second receiver's audio and does not send a second picture.
+
+While attached, the desk follows the host mode. The key stays off unless the host is in CW. The host sends its CW pitch. The desk applies that pitch to the VFO, the marker, and the passband, so both show the same carrier.
+
+A straight key, the serial key line, CW chip **Send**, and the CW macros tell the host to key. **Start voice** is required first. Without it the desk says *Start voice before the key.*
+
+On a Protocol 2 Brick, **Send** holds transmit for the whole message and puts a carrier on the air for each element. Power is the **Drive** slider. The **Tune** button stays off.
+
+The decoder prints from the host audio the laptop is already playing. Focus on the second receiver and it reads that receiver.
 
 ## Laptop microphone
 
