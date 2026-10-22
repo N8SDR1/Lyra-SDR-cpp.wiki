@@ -278,6 +278,15 @@ has four save‑able slots plus the factory default. **View → Lock panels**
 (Ctrl+L) freezes move *and* resize. See
 **[User Guide → Getting around the window](User-Guide#getting-around-the-window)**.
 
+**Factory layout looks fine, then restart is scrambled (GitHub #20).**
+Uninstall does **not** wipe the layout. It lives in
+`%APPDATA%\N8SDR\Lyra-cpp` and the registry
+`HKCU\Software\N8SDR\Lyra-cpp`. **View → Layouts → Recall → Lyra default
+(factory)** then close: the next start rebuilds factory (it no longer
+saves a broken photograph of it). **Settings → Backup & Restore → Reset
+to factory defaults** clears everything. **`--safe`** starts factory
+without touching the saved slot.
+
 **Back up or move my settings to another PC.**
 Settings export/import writes a single profile file you can copy. See
 **[User Guide → Backing up &amp; sharing your settings](User-Guide#backing-up--sharing-your-settings)**.
