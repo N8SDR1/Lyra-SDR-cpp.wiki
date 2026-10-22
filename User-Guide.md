@@ -25,7 +25,22 @@ not programmers — if you can click a menu, you can use this.
 
 ## Current build
 
-**v0.25.24 Sheliak.** See [What's new in 0.25.24](#whats-new-in-02524).
+**v0.25.25 Sheliak.** See [What's new in 0.25.25](#whats-new-in-02525).
+
+## What's new in 0.25.25
+
+- **Lyra to Lyra: desk RX2 and CW**, on top of the v0.25.24 Sheliak
+  release. The desk shows the host second-receiver picture and plays
+  that audio when **SUB** is on and the radio has its own second
+  converter. A single-converter **SUB** sends the audio and no second
+  picture. CW from the desk follows the host pitch, and CW chip
+  **Send** on a Protocol 2 Brick puts a carrier on the air. While the
+  host is in CW, **Start voice**, the key, **MOX**, **Tune**, and
+  **2-tone** stay off at 150 ms or more. Outside CW, voice, **MOX**,
+  **Tune**, and **2-tone** stay off at 200 ms or more. The away
+  picture stays about **60 Hz**. See [Lyra to Lyra](#lyra-to-lyra).
+- **v0.25.24 Sheliak** remains the previous public build. If this beta
+  misbehaves, reinstall **v0.25.22**. Settings stay.
 
 ## What's new in 0.25.24
 
@@ -39,8 +54,16 @@ not programmers — if you can click a menu, you can use this.
   writer, not the radio session thread. Aimed at the occasional
   “keyed, relay clicks, no RF” stall after a long digital session.
   Dummy-load first key on Brick after install.
-- **Lyra to Lyra** from 0.25.23 is still in this build. Both PCs need
-  the same version. If that beta is not for you, reinstall **v0.25.22**.
+- **Lyra to Lyra.** The desk shows the host's second-receiver picture
+  and plays that audio when **SUB** is on and the radio has its own
+  second converter. A single-converter **SUB** sends the audio and no
+  second picture. CW from the desk follows the host pitch. On a
+  Protocol 2 Brick, **Send** holds transmit for the message and puts
+  a carrier on the air for each element. While the host is in CW,
+  **Start voice**, the key, **MOX**, **Tune**, and **2-tone** stay off
+  at 150 ms or more. Outside CW, voice, **MOX**, **Tune**, and
+  **2-tone** stay off at 200 ms or more. Both PCs need this version.
+  If that beta is not for you, reinstall **v0.25.22**.
 
 ## What's new in 0.25.23
 
@@ -397,6 +420,7 @@ Dummy load first.
 
 ## Contents
 
+- [What's new in 0.25.25](#whats-new-in-02525)
 - [What's new in 0.25.24](#whats-new-in-02524)
 - [What's new in 0.25.23](#whats-new-in-02523)
 - [What's new in 0.25.22](#whats-new-in-02522)
@@ -1042,7 +1066,10 @@ second receiver while **SUB** is on and that VFO is focused.
   exact), in **100 Hz** it rounds to the nearest 100 Hz.
 - **Click + drag** left/right to pan across the band.
 - **Mouse wheel** steps the frequency by the **Panafall step** (set on the
-  Display panel). **Ctrl + wheel** zooms instead.
+  Display panel). With **Snap VFO wheel to Step** on (**Settings →
+  Hardware → Navigation**), the first notch lands on that grid —
+  `14.228.200` at 500 Hz goes to `14.228.500` or `14.228.000`, not
+  `14.228.700`. **Ctrl + wheel** zooms instead.
 - **Middle-click** — while SPLIT or SUB is on: from **TUNE A**, parks VFO B
   (or SUB) on the click and focuses it (**TUNE B**); from **TUNE B**,
   returns focus to VFO A. Left/right/wheel stay for tuning, notches, and
@@ -1149,6 +1176,13 @@ FM (repeaters); leave RPT alone if you are not on FM.
   12.5 kHz** (default **1 kHz**). The last step is remembered **per
   mode** (FM vs USB vs …) and separately for RX2. **6.25 / 8.33 / 12.5 kHz**
   are land-mobile and airband channel spacings.
+- **Snap VFO wheel to Step (sticky)** — **Settings → Hardware →
+  Navigation** (default off). Wheel on the LED (not over a digit), the
+  panadapter, or a USB encoder **snaps to the Step grid** in the wheel
+  direction, then steps. `14.228.200` at 500 Hz → `14.228.500` (up) or
+  `14.228.000` (down). Off = add the step from wherever you are
+  (`14.228.700`). Wheel over a **digit** always steps that place.
+  Panadapter **click** still uses **Exact / 100 Hz** on the Display panel.
 - **Mode** — under the VFO: **LSB, USB, CWL, CWU, DSB, AM, FM, DIGU,
   DIGL**. (Mode lives with the VFO it applies to — moved here from the
   old Mode + Filter panel.) **PureSignal** only runs in phone/AM-class
@@ -2268,11 +2302,24 @@ Works on any HL2 or HL2+.
    manufacturer app or a hardware volume/mute — check it. Speak and confirm
    the Windows input bar moves.
 4. Point Lyra at it — **Settings → TX → Mic source = "PC Soundcard (VAC1)"**,
-   then **Settings → Audio → VAC1** and set the **Input device** to that same
-   Windows microphone.
-5. Pick your mode and frequency (as in Path A step 5), hold **MOX** (or your
-   PTT), and talk — watch Lyra's **MIC** meter move. No movement → go back to
-   step 3 (Windows).
+   then **Settings → Audio → VAC1**:
+   - tick **Enable VAC1**
+   - **Auto-enable for digital** **off** (if that is on, USB/LSB **stops**
+     VAC and you get no PC mic)
+   - **Input device** = that same Windows microphone (the headset **mic**,
+     not the speakers, not `(none)`)
+   - **Output device** = **`(none)`** for a USB headset used as a mic
+     (RX already goes through **Out**; do not pick the headset twice)
+   - tick **Combine input (mono)** if the headset is stereo
+5. Dummy load. **Enable PA** / Drive above 0. USB or LSB. Click **MOX**
+   and talk — watch the **MIC** meter (not watts) move. No movement →
+   Windows mic (step 3) or the VAC Input device. **MON TX** on, raise
+   **Monitor**; you should hear yourself in the headset.
+
+**USB headset, no virtual cable (VB-CABLE not required).** One device for
+listen and talk: **Out** = headset speakers, VAC1 **Input** = headset
+mic, VAC1 **Output** = `(none)`. You do **not** need a virtual cable
+for this.
 
 ---
 
@@ -2290,7 +2337,9 @@ is laid out in old Lyra's three-row arrangement:
 - **Panafall** — the step the mouse wheel tunes by when you scroll over
   the panadapter/waterfall (**1 Hz … 100 kHz**). This is your coarse
   band-skim step, separate from the fine VFO step on the Tuning panel.
-- **Exact / 100 Hz** — how a panadapter **click/drag/wheel** tune lands:
+  **Snap VFO wheel to Step** (**Settings → Hardware → Navigation**,
+  default off) lands the first wheel notch on this grid.
+- **Exact / 100 Hz** — how a panadapter **click/drag** lands:
   - **Exact** — go to where you clicked, snapped to the **Panafall step**
     above. With Panafall = 1 Hz that's truly exact; set it to 10/50 Hz
     (or higher) and clicks snap to that grid. The RX1 readout shows the
@@ -4080,6 +4129,10 @@ Windows only. For a USB knob that shows up as a **HID mouse** (the same
 class as Setup → Navigation Raw Input in other HPSDR apps). This is **not**
 MIDI — a MIDI surface uses a [sidecar](#midi-controllers-sidecar).
 
+- **Snap VFO wheel to Step (sticky)** — default off. LED / panadapter /
+  USB-encoder wheel snaps to the Tuning **Step** grid in the wheel
+  direction (`14.228.200` at 500 Hz → `14.228.500` or `14.228.000`).
+  Digit-place wheel on the LED is unchanged.
 - **USB encoder / HID mouse wheel tunes the VFO** — master enable (off
   until you pick a device).
 - Device list — every attached HID mouse. Pick the knob, not your
@@ -5489,7 +5542,7 @@ copy of Lyra on the laptop. The
 
 ### Lyra to Lyra
 
-Both computers run this same version of Lyra. This 0.25.24 build is
+Both computers run this same version of Lyra. This 0.25.25 build is
 a beta of that link. The shack PC is the **host** and stays on the
 radio. The laptop is the **desk** and does not open a local radio.
 The host stays **Open**. HPSDR UDP stays on the shack LAN. The shack
@@ -5497,8 +5550,8 @@ panel stays live. Host unkey, TX inhibit, and TX timeout win. The
 host can **Drop desk**.
 
 On the laptop, the header reads **Host rig**, the MagicDNS name, and
-the rig label. Toolbar **Start** stays disabled while this computer
-is attached as the desk. The laptop leaves **Discover** and
+the rig label. Local **Start** is hidden while this computer is
+attached as the desk. The laptop leaves **Discover** and
 **Add-by-IP** alone, and it sends no UDP to the radio.
 
 #### Tailscale
@@ -5567,14 +5620,55 @@ connect.
 
 Receiver audio is a mono tap taken before the shack volume and before
 binaural, so the shack **Vol** and **MUTE** leave the laptop level
-alone. The laptop's own volume sets the laptop level.
+alone. The laptop's own volume sets the laptop level. When the host
+has **SUB** on, the second receiver is its own mono tap, and the
+laptop mixes it with **Vol RX2**.
 
 The spectrum is the host picture, full span. The laptop zooms on its
 own screen. The away desk picture stays at about **60 Hz** so the
 connection can carry the receiver audio, the microphone, keying, and
-the controls. A faster panadapter on that link is not used. A
-second-receiver picture and CW from the desk can come later; a faster
-spectrum on the away desk will not.
+the controls. A faster panadapter on that link is not used.
+
+**Rig → Remote** is listed with the local radios. While this Lyra is
+attached as the desk, Remote is the checked entry. Calibration and
+the local **Start** button are hidden. The panels follow the host
+rig. This computer does not open a radio of its own, and the local
+transmit badges stay dark. Detach before choosing a radio on this
+computer.
+
+When the host has **SUB** on and that radio has its own second
+receiver, the host sends that picture on the same ~60 Hz tick as the
+main picture, and it sends the second receiver's audio. The main
+picture stays at 60 Hz. Neither rate goes up. When SUB is off, no
+second picture is sent. The desk's second panadapter shows the
+host's second receiver, not a copy of the main one. A
+single-converter SUB still sends the second receiver's audio and
+does not send a second picture.
+
+While attached, the desk follows the host mode. The key stays off
+unless the host is in CW. The host sends its CW pitch. The desk
+applies that pitch to the VFO, the marker, and the passband, so both
+show the same carrier.
+
+A straight key, the serial key line, CW chip **Send**, and the CW
+macros tell the host to key. **Start voice** is required first.
+Without it the desk says *Start voice before the key.* Sidetone
+plays on the desk. The password is unchanged, and one desk is the
+transmit owner.
+
+On a Protocol 2 Brick, **Send** holds transmit for the whole message
+and puts a carrier on the air for each element. Power is the
+**Drive** slider. The **Tune** button stays off.
+
+The decoder prints from the host audio the laptop is already playing.
+Focus on the second receiver and it reads that receiver.
+
+While the host is in CW, **Start voice**, the key, **MOX**, **Tune**,
+and **2-tone** stay off at 150 ms or more. Outside CW, voice,
+**MOX**, **Tune**, and **2-tone** stay off at 200 ms or more.
+Listening stays up. The **CW** lamp is under 150 ms. The **Voice**
+lamp is under 200 ms. A lit **Voice** lamp does not allow those
+controls while the host is in CW and the ping is 150 ms or more.
 
 S-meter, forward power, and SWR come from the host.
 
@@ -5640,11 +5734,14 @@ number that matters is the shack's **upload** and the laptop's
   trip under 100 ms. That holds the 60 Hz picture and the receiver
   audio.
 - **Under 25 Mbps** is not supported. A phone tether sits under
-  that floor. CW transmit wants a round trip under 150 ms. Other
-  transmit wants under 200 ms. Listening continues above that. A
+  that floor. While the host is in CW, **Start voice**, the key,
+  **MOX**, **Tune**, and **2-tone** stay off at 150 ms or more.
+  Outside CW, voice, **MOX**, **Tune**, and **2-tone** stay off at
+  200 ms or more. Listening continues above that. A
   silent link unkeys in about 300 ms. The desk shows a short
   peak-held ping and **RX**, **CW**, and **Voice** lamps for the
-  latest ping.
+  latest ping. The **CW** lamp is under 150 ms. The **Voice** lamp
+  is under 200 ms.
 
 Lyra watches the round trip and whether the picture is arriving
 whole.
