@@ -1,14 +1,13 @@
-Ôªø> **Lyra User Guide** ‚Äî a mirror of the in-app guide (**Help ‚Üí User Guide**).
-> Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/feature/wdsp-2.10/docs/help/USER_GUIDE.md).
-
-# Lyra ‚Äî User Guide
+> **Lyra User Guide** ó a mirror of the in-app guide (**Help ? User Guide**).
+> Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/main/docs/help/USER_GUIDE.md).
+# Lyra ó User Guide
 
 A friendly, plain-language guide to operating Lyra. Written for hams,
-not programmers ‚Äî if you can click a menu, you can use this.
+not programmers ó if you can click a menu, you can use this.
 
 > **About this guide.** It grows feature-by-feature as Lyra is built.
 > Each section describes what a control does, where to find it, and the
-> sensible defaults ‚Äî so nothing ships undocumented. This file is also
+> sensible defaults ó so nothing ships undocumented. This file is also
 > the source for Lyra's in-app **Help** section.
 >
 > **Maintainers:** when a user-facing feature lands, add or update its
@@ -17,28 +16,72 @@ not programmers ‚Äî if you can click a menu, you can use this.
 
 ---
 
-> **Tip ‚Äî the "?" badge.** Every panel has a small cyan **?** at the
+> **Tip ó the "?" badge.** Every panel has a small cyan **?** at the
 > far-right of its title bar (the panel's name is on the far left). Click
 > it for a tiny menu: **Help guide** jumps this guide to that panel's
-> section, **Settings‚Ä¶** opens the matching Settings tab. Quick way to
+> section, **SettingsÖ** opens the matching Settings tab. Quick way to
 > learn or adjust any panel.
 
 ## Current build
 
-**v0.25.27 Sheliak.** See [What's new in 0.25.27](#whats-new-in-02527).
+**v0.25.29 Sheliak** ó OC on Protocol 2, per-rig accessory, Xvtr OC
+rows, parked Help balloon. **v0.25.28** is the previous public build.
+See [What's new in 0.25.29](#whats-new-in-02529).
+
+## What's new in 0.25.29
+
+- **OC Control (Thetis / DeskHPSDR model).** Settings ? **Filters / BCD**
+  emits the pin ticks you set. Protocol 2 now sends them on HP **`[1401]`**
+  (was 0). Accessory **Off / N2ADR / Custom** is **per rig** ó HL2
+  defaults N2ADR; Brick / ANAN default Off. Named **Xvtr** rows start
+  empty. Lyra does **not** auto-write Yaesu BCD on a radio DB9 (Brick 2
+  vs 3 pinouts differ). **Example Yaesu AñD** is an optional starting
+  grid you then edit. [Filters / BCD](#settings--filters--bcd).
+- **USB-BCD (FTDI)** unchanged ó PC cable, Yaesu codes, 60 m / 11 m
+  options. Confirmed on HL2, Brick 2, and Brick 3 RX with a VK Yaesu amp.
+- **Parked Help balloon.** Hover a control and help appears in **one**
+  glass speech bubble you can **drag** onto the spectrum or the
+  lower-left of the waterfall (it remembers the spot). It fades a couple
+  of seconds after you leave the control. Drive, TUN, MOX and the band
+  chips no longer pop a tip on top of the thing you are clicking.
+  **Settings ? Visuals ? Show tooltips** still hides it.
+  [Tooltips](#tooltips).
+- **Solar / Propagation chips** keep the **old** tip: hover a heat-map
+  chip (or SFI / A / K) and the HamQSL rating pops **just under that
+  chip**, not in the parked balloon.
+- **Ham 6 m on Protocol 1.** Hermes Lite 2 / 2+ has no native 6 m, so
+  that Ham chip is hidden. Use an **Xvtr** slot. BrickSDR2 / ANAN on
+  Protocol 2 still show **6 m**.
+- **PureSignal / Amp View** remember their floating size. P2 collect
+  no longer sticks when FB stays 0.
+
+## What's new in 0.25.28
+
+- **HL2 IO-board RX fcodes (GitHub #23).** Same one-byte codes deskHPSDR
+  writes to Pico registers **13 / 14**, from the **dial** (not the 10 m
+  IF). Analog BYTE0ñ4 (GPA100 / J4 PWM) and RF1/Alt (register 11 = 0 or
+  2) are unchanged. If a Pico GPIO decoder is wrong, set environment
+  **`LYRA_NO_IOBOARD_FCODE=1`** (13/14 off, analog stays) or reinstall
+  **v0.25.27**.
+- **PureSignal dock ON.** One switch, like Thetis / DeskHPSDR. First ON
+  records the coupler checkbox. Drive / watts cap / ATT-on-TX are not
+  on that path. DIG/CW/FM still force the calibrator off.
+- **v0.25.27 Sheliak** is the previous public build. If this cut
+  misbehaves on J4 band volts or RF1/Alt, reinstall **v0.25.27**.
+  **v0.25.22** remains the long return point. Settings stay.
 
 ## What's new in 0.25.27
 
 - **VFO LED wheel (GitHub #22).** Wheel **on a digit** moves that place.
   Wheel **on the LED but not on a digit** uses that VFO's Tuning **Step**
-  (A and B each have their own). **Snap VFO wheel to Step** (Settings ‚Üí
-  Hardware ‚Üí Navigation) applies only on that empty-LED path, plus the
+  (A and B each have their own). **Snap VFO wheel to Step** (Settings ?
+  Hardware ? Navigation) applies only on that empty-LED path, plus the
   USB encoder and panadapter wheel. Panadapter wheel stays Display
   **Panafall**; click stays **Exact / 100 Hz**.
 - **Helios TX SWR.** On transmit the SOL readout is watts, then **SWR**,
   then the planet name. MIC / ALC / GAIN chips are unchanged.
-- **View ‚Üí Freq Cal (GitHub #21).** Opens the same floating panel as the
-  Freq Cal chip (no re-dock crash). Settings ‚Üí Calibration is unchanged.
+- **View ? Freq Cal (GitHub #21).** Opens the same floating panel as the
+  Freq Cal chip (no re-dock crash). Settings ? Calibration is unchanged.
 - **v0.25.26 Sheliak** remains the previous public build. If this cut
   misbehaves, reinstall **v0.25.22**. Settings stay.
 
@@ -51,7 +94,7 @@ not programmers ‚Äî if you can click a menu, you can use this.
   `HKCU\Software\N8SDR\Lyra-cpp`. After install: Recall factory, close,
   reopen. `--safe` starts factory without touching the saved slot.
   See [Getting around the window](#getting-around-the-window).
-- **Snap VFO wheel to Step** ‚Äî **Settings ‚Üí Hardware ‚Üí Navigation**,
+- **Snap VFO wheel to Step** ó **Settings ? Hardware ? Navigation**,
   default **off**. First wheel notch lands on the step grid in that
   direction. Wheel **on a VFO digit** always moves that place. Wheel on
   the LED **but not on a digit**, and the USB encoder, use that VFO's
@@ -83,12 +126,12 @@ not programmers ‚Äî if you can click a menu, you can use this.
 - **HL2 RF1 / Alt RX.** Protocol 1 Xvtr (and ham-band) chips pick the
   IO-board RX jack: **RF1** is the PA / N2ADR antenna SMA; **Alt** is the
   Pico / IO **Alt RX** SMA. Remembered per chip. Thetis-style I2C 0x1D
-  **register 11** only ‚Äî analog BYTE0‚Äì4 (GPA100 band voltage) is unchanged.
+  **register 11** only ó analog BYTE0ñ4 (GPA100 band voltage) is unchanged.
   Protocol 2 hides these chips (use Ant / MAP). Station table:
   [Which Hermes Lite station is mine?](#which-hermes-lite-station-is-mine).
 - **Protocol 2 TX clock.** DUC I/Q (UDP 1029) runs on its own native
   writer, not the radio session thread. Aimed at the occasional
-  ‚Äúkeyed, relay clicks, no RF‚Äù stall after a long digital session.
+  ìkeyed, relay clicks, no RFî stall after a long digital session.
   Dummy-load first key on Brick after install.
 - **Lyra to Lyra.** The desk shows the host's second-receiver picture
   and plays that audio when **SUB** is on and the radio has its own
@@ -134,9 +177,9 @@ not programmers ‚Äî if you can click a menu, you can use this.
   [Lyra Remote releases](https://github.com/N8SDR1/Lyra-Remote/releases).
   How the page works is in the
   [Lyra Remote wiki](https://github.com/N8SDR1/Lyra-Remote/wiki).
-  Lyra does not host the page. **Settings ‚Üí Remote** is the password,
+  Lyra does not host the page. **Settings ? Remote** is the password,
   the address lists, and the voice session. See
-  [Settings ‚Üí Remote](#settings--remote).
+  [Settings ? Remote](#settings--remote).
 - **Voice session.** **Start voice** on the page proves the password
   once. Then **MOX** uses that browser's microphone and **Tune** sends
   a carrier from Lyra. The desk microphone, rack, and leveler come back
@@ -146,7 +189,7 @@ not programmers ‚Äî if you can click a menu, you can use this.
 - **Brick3 first key.** The first key after Lyra starts waits until PA
   enable is already in receive, so RF is there without a stop and start.
 - **ALC on the TCI meter line.** A fifth number, ALC headroom in dB,
-  rides with the TX sensors. It is ‚àí200 while receiving.
+  rides with the TX sensors. It is -200 while receiving.
 
 ## What's new in 0.25.20
 
@@ -155,13 +198,13 @@ not programmers ‚Äî if you can click a menu, you can use this.
   opens the dock; **ON** arms the mix. Second RF is the **RX2 jack**
   (Ext1), not ANT2. Each band keeps its own gain and phase. The mix
   drops while you transmit or while PureSignal is live. Not a second
-  VFO ‚Äî that is **SUB**. See [Diversity](#diversity).
+  VFO ó that is **SUB**. See [Diversity](#diversity).
 - **Band stack.** Each band chip stores three frequencies (corner digit
   **1 / 2 / 3**). A click from another band returns the slot you last
   used. A second click on the band you are already on steps to the next.
   SUB has its own three. Solar chips tune VFO A and do not step the stack.
 - **Separate RX and TX filter lows.** On the Filters dock, under the
-  bandwidths (**RX lo** / **TX lo**, 0‚Äì500 Hz). The lock keeps them
+  bandwidths (**RX lo** / **TX lo**, 0ñ500 Hz). The lock keeps them
   together; unlock and they stay apart. Older profiles copy the old
   shared low onto both sides.
 - **Issue #17.** Filter-board voltage follows the band you selected,
@@ -171,13 +214,13 @@ not programmers ‚Äî if you can click a menu, you can use this.
 
 - **HL2 analog J4 follows band hops again (Issue #17).** v0.25.18
   collapsed the I2C gap (`delay=0`) so two Pico writes rode one UDP
-  packet and **BYTE0** never latched ‚Äî J4 stayed on leftover voltage
+  packet and **BYTE0** never latched ó J4 stayed on leftover voltage
   (often 20 m) with **no** change on clicks. This build restores
   Thetis/Quisk **delay=5** between every analog byte, still drops a
   leftover 0x1D burst, and only treats a hop as done when BYTE0 is
-  **on the wire**. Recheck **J4 pin 8** on 160 ‚Üí 80 ‚Üí 20 ‚Üí 15. Leave
+  **on the wire**. Recheck **J4 pin 8** on 160 ? 80 ? 20 ? 15. Leave
   **HL2 Band Volts on J3** off unless the amp is on the fan header.
-  See [Settings ‚Üí Filters / BCD](#settings--filters--bcd).
+  See [Settings ? Filters / BCD](#settings--filters--bcd).
 - **PC audio.** A stalled RX drain cannot grow IQ forever. Short
   PC-ring underruns fade instead of hard-zero. NB / AF gain cannot
   tear across worker threads. DIGU/DIGL below the Drive/Tune sliders
@@ -187,17 +230,17 @@ not programmers ‚Äî if you can click a menu, you can use this.
 
 - **HL2 analog band-follow (J4 pin 8).** A leftover I2C write from the
   previous band is dropped, and the Pico only latches when **BYTE0** of
-  the new TX-Hz burst is on the wire. Fast hops (160 ‚Üí 80 ‚Üí **20** ‚Üí 15)
-  should no longer leave 20 m stuck on 80 m voltage ‚Äî **if** I2C
+  the new TX-Hz burst is on the wire. Fast hops (160 ? 80 ? **20** ? 15)
+  should no longer leave 20 m stuck on 80 m voltage ó **if** I2C
   **delay=5** is in the build (that is 0.25.19; 0.25.18 used delay=0
-  and hung some Picos ‚Äî Issue #17). See
-  [Settings ‚Üí Filters / BCD](#settings--filters--bcd).
+  and hung some Picos ó Issue #17). See
+  [Settings ? Filters / BCD](#settings--filters--bcd).
 - **RX2 jack isolate on TX** (two-converter radios). Default **on**.
   Grounds/disconnects the RX2 jack for the whole key-down, then restores
   it. ATT-on-TX still pads both ADCs; it does not open that analog path.
   See [RX2 jack isolate on TX](#rx2-jack-isolate-on-tx-two-converter-radios).
 - **11 m channel chips on the SUB pane.** Same markers as the main
-  panadapter. Click-tune **mode follows Settings ‚Üí Hardware ‚Üí Region**
+  panadapter. Click-tune **mode follows Settings ? Hardware ? Region**
   (AM vs USB/LSB), not a fixed US map.
 
 ## What's new in 0.25.17
@@ -207,60 +250,60 @@ and other **adcCount > 1** boxes get a **SUB panadapter** when **SUB** is
 on (own waterfall, band-plan markers, click-tune). HL2 / BrickSDR2 still
 draw RX2 as the green overlay on the main pane.
 
-- **SUB RX floor / ceiling** ‚Äî Settings ‚Üí Visuals, two extra rows, only
+- **SUB RX floor / ceiling** ó Settings ? Visuals, two extra rows, only
   on dual-ADC radios. One pair drives SUB pan **and** SUB waterfall.
   Remembered **per RX2 band**. Drag the SUB scale edge the same way as
   Main. Main RX / TX dB stays independent.
-- **SUB layout** ‚Äî Settings ‚Üí Visuals ‚Üí **Use a saved layout when SUB is
+- **SUB layout** ó Settings ? Visuals ? **Use a saved layout when SUB is
   on**. Off (default): SUB splits the pan in place without stretching
-  the control docks. On: SUB recalls a named **View ‚Üí Layouts** slot
+  the control docks. On: SUB recalls a named **View ? Layouts** slot
   (save it with SUB already on). Turning SUB off always restores the
   layout that was running just before SUB came on.
 - **Click-tune.** SUB on: a click on the SUB pane tunes **RX2**. SUB +
   **SPLIT**: a click on the SUB pane moves **VFO B** only (TX offset),
   not RX2.
-- **Trace / palette** on the SUB pane follow Settings ‚Üí Visuals (same
+- **Trace / palette** on the SUB pane follow Settings ? Visuals (same
   look as Main). Scale is the SUB floor/ceiling pair.
 
-**Brick3 TX** keys like BrickSDR2 (Enable PA + MOX + Drive ‚Äî no dummy-load
+**Brick3 TX** keys like BrickSDR2 (Enable PA + MOX + Drive ó no dummy-load
 arm). Still **beta testing**: first RF into a dummy load.
 
-**ANAN Protocol 2 TX mapping.** Pick the marketed model in Settings ‚Üí
+**ANAN Protocol 2 TX mapping.** Pick the marketed model in Settings ?
 Hardware. **ANAN-10 / 10E** follow BrickSDR2 TX. **ANAN-100 / 100B /
 100D / 200D** follow Brick3SDR TX (on-air, independent **Enable PA**).
 **G2 / G2-1K** still use the dummy-load arm. **7000DLE / 8000DLE /
-Orion MkII / Anvelina-Pro3** are **in tester hands** (not locked) ‚Äî RX and
+Orion MkII / Anvelina-Pro3** are **in tester hands** (not locked) ó RX and
 BPF follow on Anvelina PROIII; TX dummy-load + drive ceiling until RF is
-confirmed. Pick the marketed model in Settings ‚Üí Hardware.
+confirmed. Pick the marketed model in Settings ? Hardware.
 
-**PureSignal dock** ‚Äî ON, 2-tone, **Voice** (male-voice shaped noise +
+**PureSignal dock** ó ON, 2-tone, **Voice** (male-voice shaped noise +
 level), ATT, FB, Reset. Engine chips (st / cal / D0 / D1) live on
 **Amp View**, not the compact strip.
 
-**PC speaker volume** ‚Äî Windows per-app mixer for Lyra is remembered
+**PC speaker volume** ó Windows per-app mixer for Lyra is remembered
 across Stop / Start and relaunch (separate from Vol / AF).
 
 ## What's new in 0.25.16
 
 **Brick3 Beta Testing.** Protocol 2 RX + TX on **Brick3SDR** (Angelia
-class). Discover MAC `02:B3`, pick **Brick3SDR** in Settings ‚Üí Hardware.
+class). Discover MAC `02:B3`, pick **Brick3SDR** in Settings ? Hardware.
 Dummy load first.
 
-- **MAP** ‚Äî per-band ANT + RX jack chips. Brick3: 2 ANT; rear **RX2** is
+- **MAP** ó per-band ANT + RX jack chips. Brick3: 2 ANT; rear **RX2** is
   Ext1 (receive jack).
-- **Auto Step** ‚Äî Protocol 2 ADC pad 0‚Äì31, frozen while keyed, unwind
+- **Auto Step** ó Protocol 2 ADC pad 0ñ31, frozen while keyed, unwind
   toward 0. Overflow is gated on the selected ADC.
-- **Per-band PureSignal pad** ‚Äî last ATT remembered per TX band.
-- **PS Reset** ‚Äî restarts the calibrator in RX or TX. Clears st / cal /
+- **Per-band PureSignal pad** ó last ATT remembered per TX band.
+- **PS Reset** ó restarts the calibrator in RX or TX. Clears st / cal /
   correcting and Amp View until a new collection. ATT is left as-is.
 - Plug the sampler into the Brick3 rear **PS** jack (the coupler path).
   There is no Internal / EXT1 picker.
 
 ## What's new in 0.25.15
 
-- **Auto Step 0‚Äì31 on Protocol 2.** DSP+Audio **Step** walks the ADC pad
-  (Thetis Auto ATT: +3 dB on confirmed clip, ‚àí1 dB toward 0 when clear).
-  Frozen on TX. Default off. S-meter still **adds ATT** ‚Äî Auto Step does
+- **Auto Step 0ñ31 on Protocol 2.** DSP+Audio **Step** walks the ADC pad
+  (Thetis Auto ATT: +3 dB on confirmed clip, -1 dB toward 0 when clear).
+  Frozen on TX. Default off. S-meter still **adds ATT** ó Auto Step does
   not subtract LNA on P2.
 
 - **Protocol 2 TX follows the VFO.** After the first QSO, moving the dial
@@ -275,7 +318,7 @@ Dummy load first.
   otherwise the last-used profile; Default is the first-run fallback.
 - **Tuning Mem.** Left-click on **Mem** still opens the recall list after
   the radio has been idle.
-- **How to create a profile.** Help ‚Üí Profiles now has a step-by-step:
+- **How to create a profile.** Help ? Profiles now has a step-by-step:
   dial the live chain, **Save As** / dock **Save** with a new name, optional
   mode-family bind.
 
@@ -286,7 +329,7 @@ Dummy load first.
   button does. CHRONO TX-audio frames use the rate, sample count, format,
   and channel count already negotiated with the client. A TCI socket
   flicker no longer unkeys. Bench-checked with MSHV, WSJT-X, JTDX, and
-  SDRLogger+. TUNE/TRX still need **‚ñ∂ Start**. STOP still does not drop
+  SDRLogger+. TUNE/TRX still need **? Start**. STOP still does not drop
   MOX (0.25.13).
 
 ## What's new in 0.25.13
@@ -294,7 +337,7 @@ Dummy load first.
 - **TCI STOP no longer drops MOX.** WSJT-X / JTDX send STOP when TCI RX
   audio goes silent during TX. 0.25.11 stopped closing the radio on that
   command, but still unkeyed. STOP echoes `start` while the session is
-  running. TUNE/TRX still need **‚ñ∂ Start**. Dropped TCI TX-audio owner
+  running. TUNE/TRX still need **? Start**. Dropped TCI TX-audio owner
   still unkeys.
 
 ## What's new in 0.25.12
@@ -310,10 +353,10 @@ Dummy load first.
   Startup (SDRLogger+, Apps auto-start, the two generic slots) waits until
   the FFT plan cache and the radio layer are up. A 0.25.10 first launch
   could fire Logger while FFTW was still building and then vanish. Let
-  optimizing finish ‚Äî Lyra stays open, then Logger starts.
+  optimizing finish ó Lyra stays open, then Logger starts.
 - **TCI STOP does not close the radio.** Handshake sends `start` only when
   the session is running; otherwise `stop` then `ready`. Dropped TCI TX
-  audio unkeys. TUNE/TRX are refused until you press **‚ñ∂ Start**.
+  audio unkeys. TUNE/TRX are refused until you press **? Start**.
 - **HL2 analog IO** skips a redundant same-Hz write on a fast return to
   the same band (under half a second).
 
@@ -322,14 +365,14 @@ Dummy load first.
 - **HL2 analog band-follow is independent of N2ADR OC.** Protocol 1
   always writes TX frequency to the IO board so analog filters follow
   the band. **Enable N2ADR / IO board** only drives OC / LPF relays.
-  See [Settings ‚Üí Filters](#settings--filters).
+  See [Settings ? Filters](#settings--filters).
 - **NR-C keeps the panadapter rectangular.** The reducer still cleans RX
   audio. The spectrum stays on uncleaned IQ, so a strong station does not
-  paint a 70‚Äì90 kHz slope. The audio mask is full Wiener again (no
+  paint a 70ñ90 kHz slope. The audio mask is full Wiener again (no
   occupied-bin mix) so the speaker floor drop matches pre-split NR-C.
-  Floor default is **‚àí24 dB** (older ‚àí12 migrates). See
+  Floor default is **-24 dB** (older -12 migrates). See
   [Captured noise profile (NR-C)](#captured-noise-profile-nr-c--lyras-signature-noise-reduction).
-- **Session recorder** ‚Äî RX WAV on Protocol 1 and Protocol 2. Panadapter
+- **Session recorder** ó RX WAV on Protocol 1 and Protocol 2. Panadapter
   snapshots work on Vulkan (then screen, then widget). See
   [Session recorder](#session-recorder-rx-audio--snapshots--mp4).
 
@@ -338,108 +381,108 @@ Dummy load first.
 - **NNR starts on Standard.** A fresh install picks the lighter
   **Standard** model (the 0.25.8 installer picked **Premium**). A model
   you already saved is kept. NNR is still **off** until you turn it on.
-  The **Mask** tooltip suggests trying **‚àí25 to ‚àí40**. See
-  [Row 3 ‚Äî Noise Reduction](#row-3--noise-reduction-character).
+  The **Mask** tooltip suggests trying **-25 to -40**. See
+  [Row 3 ó Noise Reduction](#row-3--noise-reduction-character).
 - **PWR needle tracks voice peaks.** Between ticks the power meter keeps
   the loudest forward-power sample, so a syllable shows instead of a
   quiet average. Factory peak-hold for that needle is **700 ms** if you
   have not saved your own. See [Meter panel](#meter-panel).
-- **TCI CW terminal** ‚Äî a logger can hold the key line up between
+- **TCI CW terminal** ó a logger can hold the key line up between
   letters and correct the callsign while you are still sending.
   Prosigns (`|SK|`) and speed steps (`<` / `>`) work in the text. See
   [CW keying over TCI](#cw-keying-over-tci).
-- **TCI TX sensors stay live at receive** ‚Äî mic, forward power, peak
+- **TCI TX sensors stay live at receive** ó mic, forward power, peak
   power, and SWR keep updating while you are listening, so a client's
   TX meters do not blank between overs.
 
 ## What's new in 0.25.8
 
-- **WDSP 2.10** ‚Äî bundled DSP engine is NR0V **2.10** (`GetWDSPVersion` 210).
+- **WDSP 2.10** ó bundled DSP engine is NR0V **2.10** (`GetWDSPVersion` 210).
   First start after the update may re-run **FFT optimization** once (new
   wisdom file). Mac / Linux engine binaries are not in this installer.
-- **NNR (neural noise reduction)** ‚Äî Audio panel **NNR** button. Default
+- **NNR (neural noise reduction)** ó Audio panel **NNR** button. Default
   **off**. While on: **Model** **Standard** (default) or **Premium**, and a
-  **Mask** slider **‚àí10** (least) to **‚àí50** (most); default **‚àí40**.
+  **Mask** slider **-10** (least) to **-50** (most); default **-40**.
   Premium is the heavier model and uses more CPU; Standard is the
-  everyday start, and Premium with a mask around **‚àí40** is the setting
-  to try once you are listening. NNR and classic **NR** (EMNR Modes 1‚Äì4)
+  everyday start, and Premium with a mask around **-40** is the setting
+  to try once you are listening. NNR and classic **NR** (EMNR Modes 1ñ4)
   cannot run together; **NR-C** still can. Hover the NR row for a short
   cheat sheet. See
-  [Row 3 ‚Äî Noise Reduction](#row-3--noise-reduction-character).
-- **PureSignal Amp View** ‚Äî still live on HL2 (Protocol 1) and Brick
+  [Row 3 ó Noise Reduction](#row-3--noise-reduction-character).
+- **PureSignal Amp View** ó still live on HL2 (Protocol 1) and Brick
   (Protocol 2). Display ABI is version-gated so the plot stays correct on
   2.10.
 
 ## What's new in 0.25.7
 
-- **TCI handshake** ‚Äî Lyra sends `start;` then `ready;` and echoes the
+- **TCI handshake** ó Lyra sends `start;` then `ready;` and echoes the
   client's own `start;` / `stop;`. **WSJT-X** and **JTDX** no longer
-  report ‚ÄúTCI SDR is not switched on.‚Äù **MSHV** and Open SSTV still
-  connect. Bench: RX and key-up on MSHV, WSJT-X, and JTDX. Settings ‚Üí
+  report ìTCI SDR is not switched on.î **MSHV** and Open SSTV still
+  connect. Bench: RX and key-up on MSHV, WSJT-X, and JTDX. Settings ?
   Network: keep both emulate boxes on (default). See
-  [Settings ‚Üí Network (TCI)](#settings--network-tci).
-- **Apps recommended links** ‚Äî Settings ‚Üí Apps lists Open SSTV, MSHV /
+  [Settings ? Network (TCI)](#settings--network-tci).
+- **Apps recommended links** ó Settings ? Apps lists Open SSTV, MSHV /
   WSJT-X, VarAC, and midi2tci (install yourself, then Browse). See
   [Tested with and recommended](#tested-with-and-recommended).
 
 ## What's new in 0.25.6
 
-- **HL2 analog band-follow** ‚Äî Protocol 1 always writes TX Hz to the IO
+- **HL2 analog band-follow** ó Protocol 1 always writes TX Hz to the IO
   board (I2C2 / 0x1D). That is **not** gated on **Enable N2ADR / IO
   board** (that box is OC / LPF relays). Protocol 2 Brick/ANAN is
   unchanged. See
-  [Settings ‚Üí Filters / BCD](#settings--filters--bcd).
+  [Settings ? Filters / BCD](#settings--filters--bcd).
 
 ## What's new in 0.25.5
 
-- **USB encoder** ‚Äî **Settings ‚Üí Hardware ‚Üí Navigation**: a HID mouse-wheel
+- **USB encoder** ó **Settings ? Hardware ? Navigation**: a HID mouse-wheel
   knob (the usual 1-knob USB encoder) tunes the focused VFO by the Tuning
   **Step**. Windows only. See
   [Navigation (USB encoder / HID wheel)](#navigation-usb-encoder--hid-wheel).
-- **FM 1750 Hz burst** ‚Äî hold MOX / PTT, tap **1750**. Default length is
-  **2 s** (was 0.5 s). Pick **0.5 / 2 / 3 / 4 s** under **Settings ‚Üí
-  Hardware ‚Üí Band plan**. Chip is shown for **IARU Region 1** (Hardware
+- **FM 1750 Hz burst** ó hold MOX / PTT, tap **1750**. Default length is
+  **2 s** (was 0.5 s). Pick **0.5 / 2 / 3 / 4 s** under **Settings ?
+  Hardware ? Band plan**. Chip is shown for **IARU Region 1** (Hardware
   override for other regions). See [Tuning panel](#tuning-panel).
 - Extra VFO **Step** values **6.25 / 8.33 / 12.5 kHz**. FM **RPT** offset
-  can be typed in kHz; **7.6 MHz** preset for 70 cm (‚àí7600 kHz typical).
+  can be typed in kHz; **7.6 MHz** preset for 70 cm (-7600 kHz typical).
 - RX EQ dock title no longer shows as TX EQ.
-- **MIDI** is **not** native. Run a **MIDI‚ÜíTCI sidecar** from
-  [Settings ‚Üí Apps](#settings--apps) (Browse to the `.exe`, point it at
+- **MIDI** is **not** native. Run a **MIDI?TCI sidecar** from
+  [Settings ? Apps](#settings--apps) (Browse to the `.exe`, point it at
   Lyra's TCI port **40001**). See
   [MIDI controllers (sidecar)](#midi-controllers-sidecar).
 
 ## What's new in 0.25.4
 
-- **Apps** ‚Äî **Settings ‚Üí Apps** plus the header **Apps** chip launch named
-  companion programs (WSJT-X, fldigi, SSTV, ‚Ä¶). Auto-start is **off** unless
+- **Apps** ó **Settings ? Apps** plus the header **Apps** chip launch named
+  companion programs (WSJT-X, fldigi, SSTV, Ö). Auto-start is **off** unless
   you tick it; those launches still wait until after Hardware Startup.
-- **No in-radio RTTY modem** ‚Äî RTTY / FT8 / SSTV belong in those programs
+- **No in-radio RTTY modem** ó RTTY / FT8 / SSTV belong in those programs
   (TCI or VAC). **CW send and CW decode stay in Lyra** (paddle, keyboard,
   TCI keyer, **CW Dec** chip). DX-cluster **RTTY** labels are unchanged.
-- **Memory** ‚Äî click a cell in **Settings ‚Üí Bands ‚Üí Memory** to edit (no
+- **Memory** ó click a cell in **Settings ? Bands ? Memory** to edit (no
   Save button). Repeater Offset / UL / DL / Burst columns as before.
 - Xvtr **out-of-band IF** clamp on the VFO was removed; keep IF inside the
   radio's native window yourself. Ten-digit RF from 0.25.3 still applies.
 
 ## What's new in 0.25.3
 
-- **Xvtr VFO cap** ‚Äî the frequency LED used to stop at **55.999.999 Hz**.
+- **Xvtr VFO cap** ó the frequency LED used to stop at **55.999.999 Hz**.
   It now has **ten digits** so 2 m / 70 cm / 23 cm **RF** can sit on the
   dial (signed-int ceiling ~2.147 GHz). TCI `vfo_limits` match. See
   [Xvtr (transverters)](#xvtr-transverters).
-- Slot **RF low/high/LO** were already MHz in the editor ‚Äî that was not
-  the 55 MHz stop. **Settings ‚Üí Hardware region** does **not** rewrite
-  Xvtr slots; set 144‚Äì146 vs 144‚Äì148 yourself.
+- Slot **RF low/high/LO** were already MHz in the editor ó that was not
+  the 55 MHz stop. **Settings ? Hardware region** does **not** rewrite
+  Xvtr slots; set 144ñ146 vs 144ñ148 yourself.
 
 ## What's new in 0.25.2
 
-- **NR-C restore** ‚Äî the last saved profile loads on restart. NR-C itself
+- **NR-C restore** ó the last saved profile loads on restart. NR-C itself
   starts **on** only if it was on when you quit. See [Captured noise
   profile (NR-C)](#captured-noise-profile-nr-c--lyras-signature-noise-reduction).
 - **TUNE and 2-tone** sit on the **dial** (USB/LSB/DIG). **CW TUNE** is on
   the RX marker, same as keyed CW. MOX was already correct.
-- **TX span matches RX** ‚Äî Zoom no longer jumps when you key (sip1 is
-  96 kHz; RX may be 192 kHz). At Zoom 1√ó / 192 kHz RX, TX cannot show
+- **TX span matches RX** ó Zoom no longer jumps when you key (sip1 is
+  96 kHz; RX may be 192 kHz). At Zoom 1◊ / 192 kHz RX, TX cannot show
   more than 96 kHz.
 
 ## What's new in 0.25.1
@@ -447,15 +490,17 @@ Dummy load first.
 - **NR-C** tried an occupied-bin mix so voice/CW edges stayed brick-wall
   in audio. That mix also lifted the audio noise floor; 0.25.10 dropped it
   once the panadapter used uncleaned IQ.
-- **Xvtr** chips on the Band row ‚Äî four transverter slots; VFO stays in RF;
+- **Xvtr** chips on the Band row ó four transverter slots; VFO stays in RF;
   right-click the slot editor. See [Band panel](#band-panel).
-- **Anti-aliasing (MSAA)** ‚Äî Settings ‚Üí Visuals **Off / 2√ó / 4√ó / 8√ó**
+- **Anti-aliasing (MSAA)** ó Settings ? Visuals **Off / 2◊ / 4◊ / 8◊**
   (restart). See [Graphics backend](#graphics-backend).
 - **Protocol 1 Brick / ANAN** still show in Discover; **Open is refused**.
   Flash Protocol 2 if you can. See [Supported radios](#supported-radios).
 
 ## Contents
 
+- [What's new in 0.25.29](#whats-new-in-02529)
+- [What's new in 0.25.28](#whats-new-in-02528)
 - [What's new in 0.25.27](#whats-new-in-02527)
 - [What's new in 0.25.26](#whats-new-in-02526)
 - [What's new in 0.25.25](#whats-new-in-02525)
@@ -483,21 +528,21 @@ Dummy load first.
 - [What's new in 0.25.3](#whats-new-in-0253)
 - [What's new in 0.25.2](#whats-new-in-0252)
 - [What's new in 0.25.1](#whats-new-in-0251)
-- [Start here ‚Äî Quick Basics](#start-here--quick-basics)
+- [Start here ó Quick Basics](#start-here--quick-basics)
 - [Supported radios](#supported-radios)
 - [Why "Lyra"?](#why-lyra)
 - [System requirements](#system-requirements)
 - [Getting started](#getting-started)
 - [Multiple radios & switching rigs](#multiple-radios--switching-rigs)
 - [The header (top toolbar)](#the-header-top-toolbar)
-- [The status bar (bottom ‚Äî HL2 telemetry)](#the-status-bar-bottom--hl2-telemetry)
+- [The status bar (bottom ó HL2 telemetry)](#the-status-bar-bottom--hl2-telemetry)
 - [Getting around the window](#getting-around-the-window)
 - [The panadapter (spectrum display)](#the-panadapter-spectrum-display)
 - [Tuning panel](#tuning-panel)
   - [Keyboard (VFO and PTT)](#keyboard-vfo-and-ptt)
-  - [SUB ‚Äî second receiver](#sub--second-receiver)
-  - [SPLIT ‚Äî receive A, transmit B](#split--receive-a-transmit-b)
-- [Second receiver (SUB / RX2) ‚Äî how it works](#second-receiver-sub--rx2--how-it-works)
+  - [SUB ó second receiver](#sub--second-receiver)
+  - [SPLIT ó receive A, transmit B](#split--receive-a-transmit-b)
+- [Second receiver (SUB / RX2) ó how it works](#second-receiver-sub--rx2--how-it-works)
 - [Diversity](#diversity)
 - [Filters panel](#filters-panel)
 - [Band panel](#band-panel)
@@ -516,11 +561,11 @@ Dummy load first.
 - [TX DSP rack (EQ + Speech + Combinator + Plating)](#tx-dsp-rack-eq--speech--combinator--plating)
 - [Voice keyer & recording](#voice-keyer--recording)
 - [Session recorder (RX audio + snapshots + MP4)](#session-recorder-rx-audio--snapshots--mp4)
-  - [Settings ‚Üí Recording](#settings--recording)
+  - [Settings ? Recording](#settings--recording)
   - [Making an MP4 (the Convert button)](#making-an-mp4-the-convert-button)
   - [Is it legal to record?](#is-it-legal-to-record)
 - [CW operating (paddle, keyboard, TCI)](#cw-operating-paddle-keyboard-tci)
-  - [Reading CW ‚Äî the RX decoder](#reading-cw--the-rx-decoder)
+  - [Reading CW ó the RX decoder](#reading-cw--the-rx-decoder)
 - [Tuner (manual ATU memory)](#tuner-manual-atu-memory)
 - [Frequency calibration (WWV / time station)](#frequency-calibration-wwv--time-station)
 - [Profiles (TX/RX chain presets)](#profiles-txrx-chain-presets)
@@ -533,7 +578,7 @@ Dummy load first.
 - [Backing up & sharing your settings](#backing-up--sharing-your-settings)
 - [Operating with an external amplifier (hot-switch protection)](#operating-with-an-external-amplifier-hot-switch-protection)
   - [SWR protection & TX power limiting](#swr-protection--tx-power-limiting)
-- [Settings ‚Üí Hardware](#settings--hardware)
+- [Settings ? Hardware](#settings--hardware)
   - [Operator / Station](#operator--station)
   - [Band plan (Region)](#band-plan-region)
   - [Navigation (USB encoder / HID wheel)](#navigation-usb-encoder--hid-wheel)
@@ -541,35 +586,35 @@ Dummy load first.
   - [Getting help / reporting a bug](#getting-help--reporting-a-bug)
   - [Radio](#radio)
   - [Transmit (PA enable + safety timeout + hardware PTT)](#transmit-pa-enable--safety-timeout--hardware-ptt)
-- [Settings ‚Üí Filters / BCD](#settings--filters--bcd)
-  - [Filter board ‚Äî OC Control (J16 pins)](#filter-board--oc-control-j16-pins)
+- [Settings ? Filters / BCD](#settings--filters--bcd)
+  - [Filter board ó OC Control (J16 pins)](#filter-board--oc-control-j16-pins)
   - [Transmit pin action + external-PA gating](#transmit-pin-action--external-pa-gating)
   - [USB-BCD (linear-amp band switching)](#usb-bcd-linear-amp-band-switching)
-- [Settings ‚Üí Audio](#settings--audio)
+- [Settings ? Audio](#settings--audio)
   - [Virtual Audio Cable (VAC1)](#virtual-audio-cable-vac1)
   - [Virtual Audio Cable (VAC2)](#virtual-audio-cable-vac2)
-- [Settings ‚Üí DSP (filter type)](#settings--dsp-filter-type)
-- [Settings ‚Üí TX (Mic + ALC + Leveler + TR sequencing + cos¬≤ fade)](#settings--tx-mic--alc--leveler-tr-sequencing--cos-fade)
-- [Settings ‚Üí VOX (voice-operated transmit)](#settings--vox-voice-operated-transmit)
-- [Settings ‚Üí PA Gain (per-band power calibration + watts cap)](#settings--pa-gain)
-- [Settings ‚Üí Network (TCI)](#settings--network-tci)
+- [Settings ? DSP (filter type)](#settings--dsp-filter-type)
+- [Settings ? TX (Mic + ALC + Leveler + TR sequencing + cos≤ fade)](#settings--tx-mic--alc--leveler-tr-sequencing--cos-fade)
+- [Settings ? VOX (voice-operated transmit)](#settings--vox-voice-operated-transmit)
+- [Settings ? PA Gain (per-band power calibration + watts cap)](#settings--pa-gain)
+- [Settings ? Network (TCI)](#settings--network-tci)
   - [SDRLogger+ Combo link](#sdrlogger-combo-link)
   - [CW keying over TCI](#cw-keying-over-tci)
-- [Settings ‚Üí Remote](#settings--remote)
+- [Settings ? Remote](#settings--remote)
   - [Lyra to Lyra](#lyra-to-lyra)
   - [The browser desk](#the-browser-desk)
   - [A direct connection](#a-direct-connection)
   - [Who may connect](#who-may-connect)
   - [Password and the voice session](#password-and-the-voice-session)
   - [What Lyra applies today](#what-lyra-applies-today)
-- [Settings ‚Üí CAT / Serial (rig control over COM / TCP)](#settings--cat--serial-rig-control-over-com--tcp)
+- [Settings ? CAT / Serial (rig control over COM / TCP)](#settings--cat--serial-rig-control-over-com--tcp)
   - [Digital modes over TCI](#digital-modes-over-tci-ft8--ft4--msk144--q65--etc)
   - [Digital modes over VAC](#digital-modes-over-vac-virtual-audio-cable)
   - [DX-cluster spots](#dx-cluster-spots)
-- [Settings ‚Üí Apps](#settings--apps)
+- [Settings ? Apps](#settings--apps)
   - [Tested with and recommended](#tested-with-and-recommended)
   - [MIDI controllers (sidecar)](#midi-controllers-sidecar)
-- [Settings ‚Üí Visuals](#settings--visuals)
+- [Settings ? Visuals](#settings--visuals)
   - [Trace color](#trace-color)
   - [Spectrum fill](#spectrum-fill)
   - [Peak markers](#peak-markers)
@@ -587,18 +632,18 @@ Dummy load first.
   - [Watermark](#watermark)
   - [Meteors](#meteors)
   - [Graphics backend](#graphics-backend)
-- [Settings ‚Üí Weather](#settings--weather)
+- [Settings ? Weather](#settings--weather)
 - [Credits and References](#credits-and-references)
 
 ---
 
-## Start here ‚Äî Quick Basics
+## Start here ó Quick Basics
 
-Brand new to Lyra? This is the five-minute on-ramp ‚Äî do these in order and
+Brand new to Lyra? This is the five-minute on-ramp ó do these in order and
 you'll be listening, and talking, fast. Every step is covered in more depth
 in the sections that follow.
 
-**Currently supported:** Lyra is a native **Windows** app ‚Äî Windows 10
+**Currently supported:** Lyra is a native **Windows** app ó Windows 10
 (64-bit, v1809+) or Windows 11, a DirectX 11 / OpenGL 3.3 GPU (built-in
 graphics are fine), and a **wired Ethernet** link to a **Hermes Lite 2 / 2+**
 (Protocol 1) or a **BrickSDR2 on Protocol 2**. (See
@@ -608,23 +653,23 @@ graphics are fine), and a **wired Ethernet** link to a **Hermes Lite 2 / 2+**
 **Brick on Protocol 1:** Discover may still **list** it; **Open is refused.**
 Flash **P2** (Brick FPGA help: **Anton (linoobs)** on Discord). Details below.
 
-1. **Wire it up üîå** ‚Äî connect the radio to your PC with an **Ethernet cable**
+1. **Wire it up ??** ó connect the radio to your PC with an **Ethernet cable**
    (wired, not Wi-Fi) and power it on.
-2. **Launch & connect üì°** ‚Äî open Lyra; it lists any radio it finds.
+2. **Launch & connect ??** ó open Lyra; it lists any radio it finds.
    **Double-click your radio** to open it (or use **Add by IP** for a fixed
-   address). *First launch spends a few minutes tuning DSP to your CPU ‚Äî a
+   address). *First launch spends a few minutes tuning DSP to your CPU ó a
    one-time step; let it finish.*
-3. **Start the radio ‚ñ∂Ô∏è** ‚Äî click **‚ñ∂ Start** in the top header.
-4. **Hear a signal üîä** ‚Äî **Settings ‚Üí Audio ‚Üí Out**: pick **"HL2 audio jack
+3. **Start the radio ??** ó click **? Start** in the top header.
+4. **Hear a signal ??** ó **Settings ? Audio ? Out**: pick **"HL2 audio jack
    (AK4951)"** (headphones in the radio) or your **PC speakers/headset**, turn
    the **Volume** up, then **click the panadapter/waterfall** to tune and set
    the mode (USB above 10 MHz, LSB below, or AM/FM).
-5. **Talk üéôÔ∏è** ‚Äî see [First voice setup (SSB / AM / FM)](#first-voice-setup-ssb--am--fm).
+5. **Talk ???** ó see [First voice setup (SSB / AM / FM)](#first-voice-setup-ssb--am--fm).
 
-**If something's off:** no radio found ‚Üí check the **wired** cable + power;
-**Open says Protocol 1 ANAN** ‚Üí that row is a Brick/ANAN still on P1 ‚Äî flash
+**If something's off:** no radio found ? check the **wired** cable + power;
+**Open says Protocol 1 ANAN** ? that row is a Brick/ANAN still on P1 ó flash
 P2, then Open the Protocol 2 row (see [Supported radios](#supported-radios));
-no audio ‚Üí check the **Out** device and **Volume**; can't transmit ‚Üí see
+no audio ? check the **Out** device and **Volume**; can't transmit ? see
 [First voice setup](#first-voice-setup-ssb--am--fm).
 
 ---
@@ -637,12 +682,12 @@ Lyra **opens** these today:
 |---|---|---|
 | **Hermes Lite 2 / 2+** | Protocol 1 | Full RX + TX. HL2+ adds the on-board mic / headphone jacks. |
 | **BrickSDR2** | **Protocol 2 only** | Full RX + TX, SUB / SPLIT, PureSignal. |
-| **Brick3SDR** | **Protocol 2 only** | **Brick3 Beta Testing.** Angelia-class (2 ADC, Alex, 2 ANT, RX2 jack). Pick **Brick3SDR** in **Settings ‚Üí Hardware**. TX keys like BrickSDR2 (Enable PA + MOX + Drive ‚Äî no dummy-load arm). First RF into a dummy load. With **SUB** on, a **second panadapter** opens. **RX2 jack isolate on TX** default on. **Diversity** mixes both converters on one frequency (RX2 jack, not ANT2) and turns SUB off. |
+| **Brick3SDR** | **Protocol 2 only** | **Brick3 Beta Testing.** Angelia-class (2 ADC, Alex, 2 ANT, RX2 jack). Pick **Brick3SDR** in **Settings ? Hardware**. TX keys like BrickSDR2 (Enable PA + MOX + Drive ó no dummy-load arm). First RF into a dummy load. With **SUB** on, a **second panadapter** opens. **RX2 jack isolate on TX** default on. **Diversity** mixes both converters on one frequency (RX2 jack, not ANT2) and turns SUB off. |
 
 A Brick (or classic ANAN) that still answers **Protocol 1** can show in
 **Discover**. Lyra **will not Open** that row. Protocol 1 TX in Lyra is the
 **Hermes Lite 2** layout (PA, drive, attenuator, C&C, TX I/Q). A Brick on the
-old P1 FPGA answers as generic **Hermes**, not HermesLite ‚Äî connecting it
+old P1 FPGA answers as generic **Hermes**, not HermesLite ó connecting it
 would send the wrong bytes (no RF, wrong T/R / PA, wrong power, RX wide open
 while keyed, or a dirty first burst). We refuse rather than half-drive it.
 
@@ -651,34 +696,34 @@ row. For Brick flash / image help, ask **Anton (linoobs)** on Discord. Dummy
 load on the first TX after a flash.
 
 Classic ANAN that can run P2 should do the same, then pick the **marketed
-model** in **Settings ‚Üí Hardware** (discovery **Hermes** still defaults
+model** in **Settings ? Hardware** (discovery **Hermes** still defaults
 to BrickSDR2). Leftover P1 rows stay refused.
 
 | Model | TX posture |
 |---|---|
-| **ANAN-10 / 10E** (and **HERMES**) | Like **BrickSDR2**: on-air, Enable PA + MOX + Drive, no dummy-load arm. Classic Alex. One ADC ‚Äî SUB is overlay, not a second pane. |
-| **ANAN-100 / 100B** | Like **Brick3SDR** TX (on-air, independent Enable PA). One ADC + classic Alex ‚Äî SUB overlay, not a second pane. |
+| **ANAN-10 / 10E** (and **HERMES**) | Like **BrickSDR2**: on-air, Enable PA + MOX + Drive, no dummy-load arm. Classic Alex. One ADC ó SUB is overlay, not a second pane. |
+| **ANAN-100 / 100B** | Like **Brick3SDR** TX (on-air, independent Enable PA). One ADC + classic Alex ó SUB overlay, not a second pane. |
 | **ANAN-100D / 200D** | Like **Brick3SDR** TX **and** two converters: **SUB** opens a second panadapter. **Diversity** is the same path as Brick3. **RX2 jack isolate on TX** default on. |
 | **ANAN-G2 / G2-1K** | Dummy-load **Arm P2 TX** until a tester validates RF. Two ADC. |
-| **7000DLE / 8000DLE / Orion MkII / Anvelina-Pro3** | **In tester hands** (not locked). Pick the marketed model. Anvelina PROIII: filters follow the band. TX dummy-load arm + drive ceiling ‚Äî dummy load on first TX. |
+| **7000DLE / 8000DLE / Orion MkII / Anvelina-Pro3** | **In tester hands** (not locked). Pick the marketed model. Anvelina PROIII: filters follow the band. TX dummy-load arm + drive ceiling ó dummy load on first TX. |
 
 ---
 
 ## Why "Lyra"?
 
 The openHPSDR naming tradition leans Greek. The radio hardware itself is
-**Hermes** (the messenger god). Thetis ‚Äî the venerable reference PC
-client ‚Äî is named after the sea-nymph mother of Achilles. New projects in
+**Hermes** (the messenger god). Thetis ó the venerable reference PC
+client ó is named after the sea-nymph mother of Achilles. New projects in
 this ecosystem have historically reached into the same mythology for
 names that share the family.
 
 **Lyra** continues that tradition:
 
 - **Apollo's lyre** was the instrument that turned invisible vibrations
-  in the air into music ‚Äî which is essentially what an SDR does: it takes
+  in the air into music ó which is essentially what an SDR does: it takes
   vibrations in the electromagnetic field, digitizes them, and turns them
   back into something you can hear.
-- The **constellation Lyra** contains **Vega** ‚Äî a star with a long
+- The **constellation Lyra** contains **Vega** ó a star with a long
   history of amateur-radio significance (Vega is the zero point of the
   astronomical magnitude scale, and was the first star ever photographed).
   That's the lyre + Vega you'll find as the faint watermark on the
@@ -689,7 +734,7 @@ names that share the family.
 
 Lyra is built by **Rick Langford (N8SDR)**. This version is a ground-up
 native **C++23 / Qt 6** rebuild (Qt Quick + Vulkan/RHI) of the original
-Python Lyra ‚Äî same spirit, no Python and no GIL anywhere. Licensed
+Python Lyra ó same spirit, no Python and no GIL anywhere. Licensed
 **GPL v3 or later**, to align with the wider openHPSDR / WDSP ecosystem.
 
 73 and good DX.
@@ -700,29 +745,29 @@ Python Lyra ‚Äî same spirit, no Python and no GIL anywhere. Licensed
 
 Lyra is a native **64-bit Windows** application. Its panadapter and waterfall
 render on the GPU, so graphics capability matters more here than in a typical
-desktop app ‚Äî but Lyra runs comfortably on modest hardware, and integrated
+desktop app ó but Lyra runs comfortably on modest hardware, and integrated
 graphics are fine.
 
 | Component | Minimum | Recommended | Maxed+ |
 |---|---|---|---|
 | **Operating system** | Windows 10 64-bit, **v1809 (build 17763)** or newer; or Windows 11. (32-bit not supported.) | Windows 11, or Windows 10 22H2 | Windows 11, current release |
-| **CPU (Intel)** | 4th-gen Core (Haswell, ~2013) or newer ‚Äî e.g. Core i3-4000 series | Core i5 / i7, 10th-gen or newer | Core i7 / i9, 12th-gen or newer |
+| **CPU (Intel)** | 4th-gen Core (Haswell, ~2013) or newer ó e.g. Core i3-4000 series | Core i5 / i7, 10th-gen or newer | Core i7 / i9, 12th-gen or newer |
 | **CPU (AMD)** | Any Ryzen, or an AVX-capable FX/A-series | Ryzen 5 / 7, 3000-series or newer | Ryzen 7 / 9, 5000-series or newer |
 | **Cores** | Dual-core (quad preferred) | Quad-core+ with AVX2 | High-core-count with AVX2 |
 | **Memory** | 4 GB (8 GB comfortable) | 16 GB | 32 GB |
 | **Graphics** | DirectX 11 / OpenGL 3.3-capable (integrated OK) | **Vulkan 1.1-capable** | **Vulkan 1.3-capable** dedicated GPU with ample VRAM |
-| &nbsp;&nbsp;‚Ä¢ NVIDIA | GeForce GT 700-series or newer | GeForce GTX 10-series / RTX or newer | GeForce RTX 30/40-series |
-| &nbsp;&nbsp;‚Ä¢ AMD | Radeon HD 7000 (GCN) or newer, incl. integrated | Radeon RX 400/500 / Vega / RX 5000‚Äì9000 (RDNA) | Radeon RX 6000/7000/9000 (RDNA 2/3/4) |
-| &nbsp;&nbsp;‚Ä¢ Intel | HD Graphics 4000 (Ivy Bridge) or newer / UHD / Iris | UHD 620 / Iris Xe / Arc | Arc A-series or newer |
+| &nbsp;&nbsp;ï NVIDIA | GeForce GT 700-series or newer | GeForce GTX 10-series / RTX or newer | GeForce RTX 30/40-series |
+| &nbsp;&nbsp;ï AMD | Radeon HD 7000 (GCN) or newer, incl. integrated | Radeon RX 400/500 / Vega / RX 5000ñ9000 (RDNA) | Radeon RX 6000/7000/9000 (RDNA 2/3/4) |
+| &nbsp;&nbsp;ï Intel | HD Graphics 4000 (Ivy Bridge) or newer / UHD / Iris | UHD 620 / Iris Xe / Arc | Arc A-series or newer |
 | **Storage** | ~300 MB free (SSD recommended) | SSD, ~500 MB free | NVMe Gen4 SSD |
 | **Network** | 100 Mbit **wired** Ethernet to the radio | Gigabit Ethernet, ideally a dedicated NIC | Dedicated Gigabit / 2.5 GbE NIC, wired straight to the radio |
-| **Display** | 1600 √ó 900 | 1920 √ó 1080 | Dual / triple monitor; 1440p or 4K |
+| **Display** | 1600 ◊ 900 | 1920 ◊ 1080 | Dual / triple monitor; 1440p or 4K |
 
-**About the display minimum ‚Äî what you get at 1600 √ó 900.** Lyra's front panel
+**About the display minimum ó what you get at 1600 ◊ 900.** Lyra's front panel
 is a set of dockable panels, and they need real estate, so it's worth being
 precise about what the minimum buys you rather than leaving you to find out.
 
-At **1600 √ó 900** Lyra ships arranged with the panels you need to operate, all
+At **1600 ◊ 900** Lyra ships arranged with the panels you need to operate, all
 of them fully reachable:
 
 | Panel | What it's for |
@@ -731,38 +776,38 @@ of them fully reachable:
 | **Tuning** | The VFO, step, mode, SUB / SPLIT, RIT / XIT |
 | **Band** | Band switching |
 | **Filters** | Sample rate, RX and TX bandwidth |
-| **Audio** | LNA, volume, AF gain, mute, and the RX DSP row (NB / NR / ANF / LMS / SQ ‚Ä¶) |
+| **Audio** | LNA, volume, AF gain, mute, and the RX DSP row (NB / NR / ANF / LMS / SQ Ö) |
 | **Meter** | S-meter on receive, power / SWR / ALC on transmit |
 | **TX** | Drive, mic gain, ATT, PROT, VOX, Tune, MOX |
 
 The remaining panels are **closed by default at that size** and available any
-time from the **View** menu ‚Äî but each one needs screen space you don't have to
-spare at 1600 √ó 900, so opening them means giving something else up:
+time from the **View** menu ó but each one needs screen space you don't have to
+spare at 1600 ◊ 900, so opening them means giving something else up:
 
 | Panel | Roughly needs |
 |---|---|
-| **Solar / Propagation** | ~780 px of width on its own ‚Äî it's a wide strip |
+| **Solar / Propagation** | ~780 px of width on its own ó it's a wide strip |
 | **Display** | Panadapter zoom, frame rate, waterfall rate, peak hold |
 | **Profiles** | TX/RX profile picker and Save |
 
-At **1920 √ó 1080** you can have all of them open at once with room to spare,
+At **1920 ◊ 1080** you can have all of them open at once with room to spare,
 which is why that's the Recommended tier.
 
-**Why not 1366 √ó 768?** It's height, not width, that binds. Below about 900 px
+**Why not 1366 ◊ 768?** It's height, not width, that binds. Below about 900 px
 there simply isn't room for a usable panadapter *and* the operating panels
-without something being cut off the bottom ‚Äî so 1366 √ó 768 doesn't work even
+without something being cut off the bottom ó so 1366 ◊ 768 doesn't work even
 for the minimal set. Lyra will still start on a smaller screen, but the window
 won't be able to shrink to fit it.
 
 **About the graphics tiers.** Lyra draws the spectrum and waterfall on the GPU.
 It works on any DirectX 11 / OpenGL-class card (the Minimum tier), but the
-**Vulkan** path is smoother, uses less CPU, and is vendor-neutral ‚Äî it runs
+**Vulkan** path is smoother, uses less CPU, and is vendor-neutral ó it runs
 equally well on NVIDIA, AMD, and Intel. That's why Recommended and Maxed+ call
 for a Vulkan-capable GPU: it's what lets high-FPS waterfalls scale cleanly
 across large or multiple monitors.
 
 **What the higher tiers actually buy you.** Lyra runs fine on the Recommended
-spec ‚Äî the extra CPU/GPU headroom in **Maxed+** isn't about *whether* it runs,
+spec ó the extra CPU/GPU headroom in **Maxed+** isn't about *whether* it runs,
 it's about running *everything at once* without the machine breaking a sweat:
 dual receivers, the full TX speech-processing rack, spots, high-refresh
 spectrum and waterfall on a big screen, and comfortable margin for the heavier
@@ -775,9 +820,9 @@ the machine is already busy (dual receive, a high waterfall rate).
 
 **Two things that matter on any tier:**
 
-- On first launch Lyra tunes its FFT math to your CPU and caches it ‚Äî a
+- On first launch Lyra tunes its FFT math to your CPU and caches it ó a
   one-time step that takes a few minutes (a faster CPU finishes sooner). You
-  can rebuild it later from **Settings ‚Üí Backup & Restore** after a CPU change.
+  can rebuild it later from **Settings ? Backup & Restore** after a CPU change.
 - A **wired** connection to the Hermes Lite is the single biggest factor in
   glitch-free audio. Wi-Fi in the radio path is the most common cause of pops
   and dropouts.
@@ -788,18 +833,18 @@ the machine is already busy (dual receive, a high waterfall rate).
 
 ### 1. Know your hardware
 
-- **HL2** (plain) ‚Äî a stock Hermes Lite 2 board. Received audio is
+- **HL2** (plain) ó a stock Hermes Lite 2 board. Received audio is
   decoded on the PC and played through whatever output you pick in
-  **Settings ‚Üí Audio**.
-- **HL2+** ‚Äî the HL2 base **plus** the AK4951 audio add-in board (and the
+  **Settings ? Audio**.
+- **HL2+** ó the HL2 base **plus** the AK4951 audio add-in board (and the
   updated HL2+ gateware). Adds on-board audio routing and a microphone
   input. The HL2's own headphone jack is the default, lowest-latency audio
   path.
-- **Filter board, transverter, Pico / IO board, or band-voltage amp** ‚Äî
-  you do **not** pick a ‚Äústation type‚Äù in Settings. Defaults already match
+- **Filter board, transverter, Pico / IO board, or band-voltage amp** ó
+  you do **not** pick a ìstation typeî in Settings. Defaults already match
   a basic radio. See
   [Which Hermes Lite station is mine?](#which-hermes-lite-station-is-mine).
-- **BrickSDR2** ‚Äî Protocol **2** only. See [Supported radios](#supported-radios)
+- **BrickSDR2** ó Protocol **2** only. See [Supported radios](#supported-radios)
   if Discover shows a Protocol 1 Hermes row that will not Open.
 
 ### 2. Network
@@ -807,75 +852,75 @@ the machine is already busy (dual receive, a high waterfall rate).
 The HL2 is a Layer-2 Ethernet device speaking HPSDR Protocol 1 over UDP
 port 1024. It has to be reachable on your local network:
 
-- **Direct Ethernet** PC ‚Üî HL2 ‚Äî simplest, no switch needed.
-- **Same LAN** through any gigabit switch ‚Äî also fine.
-- **Across routers** ‚Äî not supported (discovery is broadcast-only).
+- **Direct Ethernet** PC ? HL2 ó simplest, no switch needed.
+- **Same LAN** through any gigabit switch ó also fine.
+- **Across routers** ó not supported (discovery is broadcast-only).
 
 The first time you run Lyra, allow it through **Windows Firewall** so it
 can talk to the radio (inbound UDP 1024 for `lyra.exe`).
 
 ### 3. First contact
 
-Connecting to the radio lives in **Settings ‚Üí Hardware** ‚Äî open Settings
-(**Ctrl+,** or **File ‚Üí Settings‚Ä¶**), pick the **Hardware** tab, and find
-the **Radio** section. Or just use **‚ñ∂ Start** on the toolbar:
+Connecting to the radio lives in **Settings ? Hardware** ó open Settings
+(**Ctrl+,** or **File ? SettingsÖ**), pick the **Hardware** tab, and find
+the **Radio** section. Or just use **? Start** on the toolbar:
 
 1. Power on the HL2 / HL2+ and make sure it's on the same network.
-2. Click **‚ñ∂ Start** on the toolbar (or **Discover** ‚Üí **Open** in
-   Settings ‚Üí Hardware ‚Üí Radio). Lyra also auto-connects to the last radio
+2. Click **? Start** on the toolbar (or **Discover** ? **Open** in
+   Settings ? Hardware ? Radio). Lyra also auto-connects to the last radio
    you used, so it may already be running.
-3. You should see a live spectrum and hear the band noise floor. **‚ñ† Stop**
+3. You should see a live spectrum and hear the band noise floor. **¶ Stop**
    disconnects.
 
 ### 4. First-launch note (one-time)
 
 The very first time Lyra runs (and after a settings reset **or a DSP-engine
 update** such as v0.25.8), it tunes its signal-processing math for your
-CPU ‚Äî a one-time "FFT optimization". A setup window appears with the Lyra
+CPU ó a one-time "FFT optimization". A setup window appears with the Lyra
 logo, a few tips, and a progress bar; it takes a few minutes once, then
 Lyra opens **automatically** and every launch after is fast. **Please let
-it finish and don't close it** ‚Äî the main window opens on its own when
-it's done. (You can force a fresh optimization later from **Settings ‚Üí
-Backup & Restore ‚Üí "Rebuild FFT optimization on next start"**, e.g. after
+it finish and don't close it** ó the main window opens on its own when
+it's done. (You can force a fresh optimization later from **Settings ?
+Backup & Restore ? "Rebuild FFT optimization on next start"**, e.g. after
 a CPU change.)
 
 ### 5. Tune and listen
 
-- **Tuning panel** ‚Äî set the **RX1** frequency on the LED readout, and pick
-  the **mode** (USB/LSB/CW/‚Ä¶) and **step** right under the VFO; see
+- **Tuning panel** ó set the **RX1** frequency on the LED readout, and pick
+  the **mode** (USB/LSB/CW/Ö) and **step** right under the VFO; see
   [Tuning panel](#tuning-panel).
-- **Filters panel** ‚Äî sample rate, **RX/TX bandwidth** on the top line,
+- **Filters panel** ó sample rate, **RX/TX bandwidth** on the top line,
   and **RX lo / TX lo** directly under them;
   see [Filters panel](#filters-panel).
-- **Band panel** ‚Äî jump between bands.
-- **Audio panel** ‚Äî the **DSP + AUDIO** strip: **Vol / MUTE**, the **AGC**
+- **Band panel** ó jump between bands.
+- **Audio panel** ó the **DSP + AUDIO** strip: **Vol / MUTE**, the **AGC**
   cycle, and **Noise Reduction** (NR or **NNR**, plus NR-C).
   Choose the output
-  device in **Settings ‚Üí Audio**.
-- **Panadapter** ‚Äî click/drag/wheel to tune; drag the right edge to set
+  device in **Settings ? Audio**.
+- **Panadapter** ó click/drag/wheel to tune; drag the right edge to set
   the signal-strength scale. See [The panadapter](#the-panadapter-spectrum-display).
 
 ### Finding your version
 
-The version is shown in the **title bar** and under **Help ‚Üí About
-Lyra‚Ä¶**. Include it when reporting a problem so it can be matched to the
+The version is shown in the **title bar** and under **Help ? About
+LyraÖ**. Include it when reporting a problem so it can be matched to the
 exact build.
 
 ---
 
 ## Multiple radios & switching rigs
 
-Lyra can manage more than one radio ‚Äî a Hermes Lite 2 / 2+ on **Protocol 1**
+Lyra can manage more than one radio ó a Hermes Lite 2 / 2+ on **Protocol 1**
 and a **Protocol-2** radio such as a **BrickSDR2** (P2 FPGA required),
-**Brick3SDR** (Angelia / ANAN-100D class ‚Äî 2 ADC + Alex),
+**Brick3SDR** (Angelia / ANAN-100D class ó 2 ADC + Alex),
 **ANAN G2**, or classic **ANAN-10 / 100 / 200** series on P2 (pick the
-marketed model) ‚Äî and keep
+marketed model) ó and keep
 **separate settings for each**. Every saved radio is a **"rig,"** and each
 rig remembers its own:
 
 - radio model, filter board, and antenna choice;
-- **audio output path and device** ‚Äî e.g. Hermes out its own headphone jack,
-  the Brick out your PC soundcard ‚Äî set once per rig and remembered (see
+- **audio output path and device** ó e.g. Hermes out its own headphone jack,
+  the Brick out your PC soundcard ó set once per rig and remembered (see
   *Setting up audio output*);
 - band / frequency / mode memory, frequency calibration, meter and DSP
   settings, and profile bindings.
@@ -883,7 +928,7 @@ rig remembers its own:
 You still connect to **one radio at a time**; "rigs" are about keeping each
 radio's configuration in its own drawer so nothing bleeds between them.
 **Start** opens the **active** rig only. If an HL2 and a Brick are both
-on the LAN, pick the rig you want first, then Start ‚Äî don't try to stream
+on the LAN, pick the rig you want first, then Start ó don't try to stream
 two radios in one Lyra window. (A Start crash when two radios were listed
 is fixed in current builds.)
 
@@ -892,10 +937,10 @@ is fixed in current builds.)
 The **Rig** menu (in the menu bar at the top of the window) lists your rigs
 with the active one checked, plus:
 
-- **Add rig‚Ä¶** ‚Äî create a rig by name; the MAC address is optional, so you
+- **Add rigÖ** ó create a rig by name; the MAC address is optional, so you
   can pre-stage a rig before its hardware is on the bench.
-- **Rename active rig‚Ä¶**
-- **Manage rigs (Settings ‚Üí Hardware)‚Ä¶** ‚Äî opens the radio list.
+- **Rename active rigÖ**
+- **Manage rigs (Settings ? Hardware)Ö** ó opens the radio list.
 
 A rig is also created **automatically** the first time you connect to a new
 radio.
@@ -905,18 +950,18 @@ radio.
 Pick a rig from the **Rig** menu. Because Lyra loads a rig's settings at
 **startup**, switching restarts the app so the new rig comes up cleanly:
 
-- **Restart now** ‚Äî Lyra relaunches on the chosen rig and (if *Auto-start
+- **Restart now** ó Lyra relaunches on the chosen rig and (if *Auto-start
   radio on launch* is on) connects to it.
-- **Later** ‚Äî the switch takes effect on your next launch.
-- **Cancel** ‚Äî stay on the current rig.
+- **Later** ó the switch takes effect on your next launch.
+- **Cancel** ó stay on the current rig.
 
-Lyra **won't switch while you're transmitting** ‚Äî unkey first. Opening a
-radio in **Settings ‚Üí Hardware ‚Üí Radio** that belongs to a different rig
+Lyra **won't switch while you're transmitting** ó unkey first. Opening a
+radio in **Settings ? Hardware ? Radio** that belongs to a different rig
 offers to switch to that rig for you.
 
-> Because each rig keeps its own audio path, you set **Hermes ‚Üí the radio
-> jack** and the **Brick ‚Üí PC audio** just once each, and Lyra selects the
-> right one automatically every time you switch ‚Äî no re-choosing the output.
+> Because each rig keeps its own audio path, you set **Hermes ? the radio
+> jack** and the **Brick ? PC audio** just once each, and Lyra selects the
+> right one automatically every time you switch ó no re-choosing the output.
 
 ---
 
@@ -924,68 +969,68 @@ offers to switch to that rig for you.
 
 The strip across the top, between the menu bar and the panels:
 
-- **‚ñ∂ Start / ‚ñ† Stop** ‚Äî connect to the radio and start streaming, or stop
+- **? Start / ¶ Stop** ó connect to the radio and start streaming, or stop
   it. On Start, Lyra connects to your saved radio (or scans and opens the
   first one found). The button is **green when stopped** (a click starts you)
   and **red when running** (a click stops you).
-- **Connection status** ‚Äî **green "Connected to ‚Ä¶"** while streaming, **red
-  "Disconnected"** when not, and **amber "Connecting‚Ä¶/Scanning‚Ä¶"** during a
+- **Connection status** ó **green "Connected to Ö"** while streaming, **red
+  "Disconnected"** when not, and **amber "ConnectingÖ/ScanningÖ"** during a
   connect attempt.
-- **DSP / Options chips** ‚Äî labelled groups of toggle chips: **TX DSP:**
-  (the mic-rack panels ‚Äî EQ / Speech / Combinator / Plating), **RX DSP:**
-  (RX EQ), and **Options:** ‚Äî **CTUN** (centre-tune lock), **Tuner** (the
+- **DSP / Options chips** ó labelled groups of toggle chips: **TX DSP:**
+  (the mic-rack panels ó EQ / Speech / Combinator / Plating), **RX DSP:**
+  (RX EQ), and **Options:** ó **CTUN** (centre-tune lock), **Tuner** (the
   manual-ATU [tuning memory](#tuner-manual-atu-memory)), **CW** / **CW Dec**
   (the CW console and the RX decoder), **WF-ID** (arm the waterfall
   callsign ID), **PureSignal** (the compact PS dock), and **Amp View**
   (the PS transfer-curve plot). A lit chip means that panel is open, or
   that toggle is on. **PureSignal** and **Amp View** sit at the **end**
-  of the Options row. **Apps** sits after Amp View ‚Äî named companion
+  of the Options row. **Apps** sits after Amp View ó named companion
   programs (not CW; CW uses **CW** / **CW Dec**).
-- **‚óè TCI** ‚Äî the TCI-server indicator, just after the connection status.
-  Green **‚óè TCI: N** when one or more programs (logger, cluster, etc.) are
-  connected, showing the client count; amber **‚óè TCI** when the server is
+- **? TCI** ó the TCI-server indicator, just after the connection status.
+  Green **? TCI: N** when one or more programs (logger, cluster, etc.) are
+  connected, showing the client count; amber **? TCI** when the server is
   enabled but idle. Hidden when TCI is off. See
-  [Settings ‚Üí Network (TCI)](#settings--network-tci).
-- **‚òÖ Spotted!** ‚Äî appears just before the clocks when *your own callsign*
+  [Settings ? Network (TCI)](#settings--network-tci).
+- **? Spotted!** ó appears just before the clocks when *your own callsign*
   is spotted on the DX cluster (if the toast/badge option is on). See
   [DX-cluster spots](#dx-cluster-spots).
-- **‚¨Ü vX.Y.Z** (only when present) ‚Äî an update is available; click it to
+- **? vX.Y.Z** (only when present) ó an update is available; click it to
   open the release page. See [Updates](#updates).
-- **Clocks** ‚Äî a **local** clock (amber) and a **UTC / Zulu** clock (cyan,
+- **Clocks** ó a **local** clock (amber) and a **UTC / Zulu** clock (cyan,
   ending in *Z*), centered in the header. They read straight off your PC
-  clock. **Right-click either clock** to *Check clock drift now‚Ä¶* ‚Äî Lyra
+  clock. **Right-click either clock** to *Check clock drift nowÖ* ó Lyra
   asks a network time server how far off your PC clock is and tells you
   (under 1 sec = fine). This matters for the **NCDXF beacons**: their
   rotation is locked to UTC on 10-second slots, so a PC clock that's off by
   a few seconds makes the beacon markers / Follow track the *wrong* station.
-  If your clock is off, a **‚ö†** appears on the UTC clock; use the same
+  If your clock is off, a **?** appears on the UTC clock; use the same
   right-click menu's *Sync time (w32tm /resync)* to fix it (Windows).
-- **Weather badges** ‚Äî ‚ö° lightning, üí® wind, ‚ö† severe ‚Äî appear toward the
+- **Weather badges** ó ? lightning, ?? wind, ? severe ó appear toward the
   right edge when an alert is active and **flash** on the most serious
   tier. Hidden when all-clear. See [Weather alerts](#weather-alerts).
 
 ---
 
-## The status bar (bottom ‚Äî HL2 telemetry)
+## The status bar (bottom ó HL2 telemetry)
 
 The thin strip across the bottom of the main window. While a stream
 is connected, it shows live **HL2 telemetry** read from the EP6
 status rotation:
 
 ```
-HL2:  T 24.7¬∞C    V 12.3 V    PA 0.00 A
+HL2:  T 24.7∞C    V 12.3 V    PA 0.00 A
 ```
 
-- **T** ‚Äî board temperature in ¬∞C, sampled every ~400 ms.
-- **V** ‚Äî HL2 supply voltage in volts (a normal HL2 / HL2+ reads
-  **12.3 ‚Äì 13.0 V**; well below ~11 V suggests the supply is sagging
+- **T** ó board temperature in ∞C, sampled every ~400 ms.
+- **V** ó HL2 supply voltage in volts (a normal HL2 / HL2+ reads
+  **12.3 ñ 13.0 V**; well below ~11 V suggests the supply is sagging
   under load).
-- **PA** ‚Äî combined PA drain current in amps. The key telemetry
+- **PA** ó combined PA drain current in amps. The key telemetry
   during transmit:
-  - **‚âà 0 A** at rest (PA bias disabled, gateware idle).
+  - **ò 0 A** at rest (PA bias disabled, gateware idle).
   - **~0.2 A** at idle bias (PA Enable ON, MOX keyed, Drive = 0 %).
   - **~1.8 A** at full output on a bare HL2+ on the dummy load.
-  - **Goes BOLD RED at ‚â• 50 mA** ‚Äî visual confirmation that the
+  - **Goes BOLD RED at = 50 mA** ó visual confirmation that the
     gateware is producing RF. If you see red and your wattmeter
     reads zero, something in the chain (relay, BPF, antenna) is
     eating the RF.
@@ -1004,62 +1049,62 @@ A persistent `n/a` is a stream / gateware issue worth investigating.
 
 ## Getting around the window
 
-Lyra's window is built from **dockable panels** ‚Äî like a workbench you
-arrange to taste. Lyra opens **full screen (maximized)** by default ‚Äî the
-way it's meant to be run ‚Äî in a curated default layout (panadapter on top,
+Lyra's window is built from **dockable panels** ó like a workbench you
+arrange to taste. Lyra opens **full screen (maximized)** by default ó the
+way it's meant to be run ó in a curated default layout (panadapter on top,
 control panels in a row beneath).
 
-- **Move a panel ‚Äî drag it by its title bar.** As you drag, a **cyan
+- **Move a panel ó drag it by its title bar.** As you drag, a **cyan
   highlight** previews where it will land:
-  - against an **edge** of the window ‚Üí docks along that edge;
-  - over the **left/right/top/bottom third of another panel** ‚Üí splits
+  - against an **edge** of the window ? docks along that edge;
+  - over the **left/right/top/bottom third of another panel** ? splits
     that panel and shares the space;
-  - over the **centre of another panel** ‚Üí stacks as a **tab** behind it;
-  - **out on its own** (away from any panel) ‚Üí floats as a free window.
+  - over the **centre of another panel** ? stacks as a **tab** behind it;
+  - **out on its own** (away from any panel) ? floats as a free window.
   Drop when the highlight shows the spot you want. Double-click a title
   bar to toggle floating.
-- **Resize panels:** drag the **separators** between them ‚Äî they're the
+- **Resize panels:** drag the **separators** between them ó they're the
   thin bars that brighten **cyan** when you hover. Drag the divider
   between the **panadapter and waterfall** the same way; the waterfall
   stays clean even squashed into a thin strip, and its position is
   remembered with your layout.
 - **Show / hide panels:** the **View** menu lists every panel; tick or
   untick to show or hide it.
-- **Lock the layout:** **View ‚Üí Lock panels** (or **Ctrl+L**) freezes
-  everything ‚Äî panels can't be moved, floated, closed, **or resized** ‚Äî
+- **Lock the layout:** **View ? Lock panels** (or **Ctrl+L**) freezes
+  everything ó panels can't be moved, floated, closed, **or resized** ó
   so you can't disturb your arrangement by accident during operating.
   The move cursor disappears on locked title bars as a reminder.
 
 **Undo a bad drag.** Dropped a panel somewhere you didn't mean to?
-**View ‚Üí Layouts ‚Üí Undo layout change** puts it back where it came from.
+**View ? Layouts ? Undo layout change** puts it back where it came from.
 It remembers the last few arrangements, so you can step back a couple of
-times ‚Äî and it now **survives a restart**, so a layout you wrecked just
+times ó and it now **survives a restart**, so a layout you wrecked just
 before closing is still recoverable the next morning. (It only tracks
-panel *moves* ‚Äî it won't re-open a panel you closed; use the **View**
+panel *moves* ó it won't re-open a panel you closed; use the **View**
 menu for that.)
 
-**Named layouts.** **View ‚Üí Layouts** gives you **four save-able slots**
-plus the built-in **Lyra default** ‚Äî five arrangements you can recall in
+**Named layouts.** **View ? Layouts** gives you **four save-able slots**
+plus the built-in **Lyra default** ó five arrangements you can recall in
 one click:
 
-- **Save to a slot** ‚Äî snapshots the current arrangement (panels *and*
+- **Save to a slot** ó snapshots the current arrangement (panels *and*
   the spectrum/waterfall divider) into that slot; name it whatever you
   like.
-- **Recall a slot** ‚Äî snaps the window back to that arrangement.
-- **Lyra default** ‚Äî returns to the built-in factory arrangement. (Use
+- **Recall a slot** ó snaps the window back to that arrangement.
+- **Lyra default** ó returns to the built-in factory arrangement. (Use
   this if a layout ever gets scrambled.) That choice **survives a
   restart** until you move a panel; closing used to photograph a bad
   Qt snapshot and come back corrupted (laptop / GitHub #20).
 
-Recalling a layout restores only your main panels ‚Äî it won't pop open the
+Recalling a layout restores only your main panels ó it won't pop open the
 TX/RX DSP-rack or CW tool windows you reach from the header chips.
 
 **The factory arrangement** is the set of panels you need to operate a
-radio, and it is built to fit the minimum supported display (1600 √ó 900):
-the panadapter and waterfall across the top, then **Tuning ¬∑ Meter ¬∑
+radio, and it is built to fit the minimum supported display (1600 ◊ 900):
+the panadapter and waterfall across the top, then **Tuning ∑ Meter ∑
 Filters** side by side, with **Audio**, **Band** and **TX** below. The
-optional panels ‚Äî Solar/Propagation, Display, Profiles and the tool
-windows ‚Äî start closed, because at the minimum size there is nowhere for
+optional panels ó Solar/Propagation, Display, Profiles and the tool
+windows ó start closed, because at the minimum size there is nowhere for
 them to go. On a bigger screen open whatever you like from the **View**
 menu; see [System requirements](#system-requirements) for what fits at
 what size.
@@ -1067,28 +1112,28 @@ what size.
 **Your layout is remembered per monitor setup.** Lyra keeps a separate
 arrangement for each combination of screens you use it on, so plugging
 into a projector, undocking a laptop, or running it on a small second
-machine **cannot overwrite the layout you built on your main display** ‚Äî
+machine **cannot overwrite the layout you built on your main display** ó
 each comes back the way you left it. Window size and the
 spectrum/waterfall divider are remembered the same way, and survive a
 lock + restart. To move a layout to another PC or keep a backup, see
 [Backing up & sharing your settings](#backing-up--sharing-your-settings).
 
-**Share a layout with someone.** **Settings ‚Üí Backup & Restore ‚Üí Share a
-layout** has **Export layout‚Ä¶** / **Import layout‚Ä¶** buttons that save just
+**Share a layout with someone.** **Settings ? Backup & Restore ? Share a
+layout** has **Export layoutÖ** / **Import layoutÖ** buttons that save just
 your panel arrangement to a small **`.lyralayout`** file. Post that file
 (and a screenshot) on Discord or email it, and the other person imports it
-in one click ‚Äî their panels rearrange to match. Only the *arrangement*
+in one click ó their panels rearrange to match. Only the *arrangement*
 travels: no settings, no radio address, and no window size, so a shared
 layout drops cleanly onto any screen. (Importing applies it live; use
 **Save current layout to** a slot afterward if you want to keep it.)
 
-**Opening Settings:** **File ‚Üí Settings‚Ä¶**, or press **Ctrl+,**.
+**Opening Settings:** **File ? SettingsÖ**, or press **Ctrl+,**.
 
 ---
 
 ## The panadapter (spectrum display)
 
-The panadapter is the live picture of the radio spectrum ‚Äî signals show
+The panadapter is the live picture of the radio spectrum ó signals show
 up as peaks rising out of the noise floor. Lyra draws it with a glassy,
 glowing look that takes advantage of your graphics card.
 
@@ -1106,17 +1151,17 @@ second receiver while **SUB** is on and that VFO is focused.
   exact), in **100 Hz** it rounds to the nearest 100 Hz.
 - **Click + drag** left/right to pan across the band.
 - **Mouse wheel** steps the frequency by the **Panafall step** (set on the
-  Display panel). With **Snap VFO wheel to Step** on (**Settings ‚Üí
-  Hardware ‚Üí Navigation**), the first notch lands on that grid ‚Äî
+  Display panel). With **Snap VFO wheel to Step** on (**Settings ?
+  Hardware ? Navigation**), the first notch lands on that grid ó
   `14.228.200` at 500 Hz goes to `14.228.500` or `14.228.000`, not
   `14.228.700`. **Ctrl + wheel** zooms instead.
-- **Middle-click** ‚Äî while SPLIT or SUB is on: from **TUNE A**, parks VFO B
+- **Middle-click** ó while SPLIT or SUB is on: from **TUNE A**, parks VFO B
   (or SUB) on the click and focuses it (**TUNE B**); from **TUNE B**,
   returns focus to VFO A. Left/right/wheel stay for tuning, notches, and
   zoom.
 - A small **frequency readout** follows your cursor (toggle in
-  Settings ‚Üí Visuals).
-- These gestures work on the **waterfall** below, too ‚Äî **click** it to tune,
+  Settings ? Visuals).
+- These gestures work on the **waterfall** below, too ó **click** it to tune,
   **wheel** to step, **Ctrl + wheel** to zoom. It shares the spectrum's
   frequencies, so a click lands at the same spot either way.
 
@@ -1124,14 +1169,14 @@ second receiver while **SUB** is on and that VFO is focused.
 spectrum trace is always **RX1's** IQ. RX2 is drawn on top of that
 picture:
 
-- **Green passband box** and **green carrier line** ‚Äî where RX2 is
+- **Green passband box** and **green carrier line** ó where RX2 is
   listening (same idea as RX1's cyan box / orange carrier). Drag a green
   edge to change **RX2 BW**.
 - If that green box sits **inside** the current span, you see both
   receivers at once (same-band dual watch).
 - If RX2 is **off this span** (another band, or far up/down the same
   band), a chip appears mid-height at the edge it would be toward:
-  **‚óÄ RX2** on the left, or **RX2 ‚ñ∂** on the right. Green border, green
+  **? RX2** on the left, or **RX2 ?** on the right. Green border, green
   label. **Click it** to swap VFOs so the panadapter (RX1) lands on that
   parked frequency; the second receiver keeps the band you just left.
   Click again (or hop bands) to go back. Tooltip shows the parked MHz.
@@ -1141,20 +1186,20 @@ ANAN-100D / 200D, and other **two-ADC** models open a **SUB pane**
 (default **below** the main panadapter) with its own waterfall,
 band-plan markers, and click-tune. **Click** on that pane: **SUB**
 tunes **RX2**; **SUB + SPLIT** moves **VFO B** only. Trace colour
-and palette follow Settings ‚Üí Visuals; **floor / ceiling** are the
+and palette follow Settings ? Visuals; **floor / ceiling** are the
 SUB pair (see [SUB RX floor / ceiling](#sub-rx-floor--ceiling)).
 Hide SUB and the extra pane closes.
 
 Full colour map and a worked example: [Second receiver (SUB / RX2)](#second-receiver-sub--rx2--how-it-works).
 
 **SPLIT TX marker.** With SPLIT on, the **TX (VFO B)** frequency is a solid
-**lime** line ‚Äî **red while transmitting**. If VFO B is off-span, **‚óÄ TX** /
-**TX ‚ñ∂** appear the same way (lime idle, red keyed) so you still see the
+**lime** line ó **red while transmitting**. If VFO B is off-span, **? TX** /
+**TX ?** appear the same way (lime idle, red keyed) so you still see the
 pile-up offset. Those TX chips are **not** the RX2 chips.
 
 **The RX filter passband** is shown as a translucent box over the tuned
 signal. **Drag either edge** of the box to widen or narrow the receive
-bandwidth ‚Äî the **RX BW** readout in the Filters panel updates to
+bandwidth ó the **RX BW** readout in the Filters panel updates to
 match (and is remembered per mode). The orange center line marks your
 tuned carrier (offset into the passband on CW, where the tone sits).
 
@@ -1169,14 +1214,14 @@ on the right-hand edge**:
 | **Middle third** | **Pans** the whole scale up or down together |
 
 Dragging **up** always raises that edge. (Exact numbers live in
-**Settings ‚Üí Visuals ‚Üí dB range**.)
+**Settings ? Visuals ? dB range**.)
 
 **The frequency scale** runs along the bottom in MHz, centered on your
 receive frequency. **Zoom** in/out from the [Display panel](#display-panel).
 
 **Overlays you can turn on:** [peak markers](#peak-markers) (held signal
-peaks) and a [noise-floor line](#noise-floor-line) ‚Äî both configured in
-Settings ‚Üí Visuals, with quick controls on the Display panel; the
+peaks) and a [noise-floor line](#noise-floor-line) ó both configured in
+Settings ? Visuals, with quick controls on the Display panel; the
 [EiBi shortwave schedule](#shortwave-broadcasters-eibi); and
 [DX-cluster spots](#dx-cluster-spots) (from TCI, SpotHole or a DX-cluster
 node).
@@ -1186,7 +1231,7 @@ node).
 ## Tuning panel
 
 Sets the **RX1 receive frequency** on a big amber **LED-style readout**
-(megahertz ¬∑ kilohertz ¬∑ hertz), the way old Lyra showed it.
+(megahertz ∑ kilohertz ∑ hertz), the way old Lyra showed it.
 
 - **Click a digit** to select it (a cyan underline marks it). **Roll the
   mouse wheel on that digit** to tune **that place** (not the Tuning
@@ -1200,29 +1245,29 @@ Sets the **RX1 receive frequency** on a big amber **LED-style readout**
 The frequency, **Step**, and **Mode** form one bordered **VFO cluster**.
 The border is **green while receiving** and turns **red on transmit**
 (MOX/TUN); an amber **RX/TX tag** in the top-left corner marks the role
-(it flips RX‚ÜíTX on key). The Lyra logo sits centred to its right, with
+(it flips RX?TX on key). The Lyra logo sits centred to its right, with
 **VFO B** to the right of that (it appears when **SPLIT** or **SUB** is
 on). Each VFO has a small **TX pip**: **gray** = this VFO would not
 transmit if you keyed now; **click the gray pip** to assign transmit to
 that VFO (enters or leaves SPLIT). The pip on the TX VFO turns **red**
 while you are on the air.
 
-**SUB and SPLIT are independent** ‚Äî both can be on, one, or neither. They
+**SUB and SPLIT are independent** ó both can be on, one, or neither. They
 are not a three-way cycle. FM **RPT** still replaces the SPLIT button in
 FM (repeaters); leave RPT alone if you are not on FM.
 
-- **Step** ‚Äî under each VFO, the click/wheel tune step: **1 Hz / 10 Hz /
+- **Step** ó under each VFO, the click/wheel tune step: **1 Hz / 10 Hz /
   100 Hz / 500 Hz / 1 kHz / 5 kHz / 6.25 kHz / 8.33 kHz / 10 kHz /
   12.5 kHz** (default **1 kHz**). The last step is remembered **per
-  mode** (FM vs USB vs ‚Ä¶) and separately for RX2. **6.25 / 8.33 / 12.5 kHz**
+  mode** (FM vs USB vs Ö) and separately for RX2. **6.25 / 8.33 / 12.5 kHz**
   are land-mobile and airband channel spacings.
-- **Snap VFO wheel to Step** ‚Äî **Settings ‚Üí Hardware ‚Üí Navigation**,
+- **Snap VFO wheel to Step** ó **Settings ? Hardware ? Navigation**,
   default **off**. When on, the **first** wheel notch lands **on the
   grid**, in the direction you rolled, then further notches step.
   Example, Tuning **Step = 500 Hz**, dial `14.228.200`:
-  - wheel **up** ‚Üí `14.228.500`
-  - wheel **down** ‚Üí `14.228.000`
-  Off (today's habit) **adds** the step from wherever you are ‚Üí
+  - wheel **up** ? `14.228.500`
+  - wheel **down** ? `14.228.000`
+  Off (today's habit) **adds** the step from wherever you are ?
   `14.228.700`.
   - **VFO LED, not on a digit** uses that VFO's Tuning **Step** (Snap
     applies here). **Wheel on a digit** still moves that place only.
@@ -1231,13 +1276,13 @@ FM (repeaters); leave RPT alone if you are not on FM.
     already the pan wheel's step).
   - Panadapter **click** still uses **Exact / 100 Hz** on the Display
     panel. SPLIT is radio state, not this checkbox.
-- **Mode** ‚Äî under the VFO: **LSB, USB, CWL, CWU, DSB, AM, FM, DIGU,
-  DIGL**. (Mode lives with the VFO it applies to ‚Äî moved here from the
+- **Mode** ó under the VFO: **LSB, USB, CWL, CWU, DSB, AM, FM, DIGU,
+  DIGL**. (Mode lives with the VFO it applies to ó moved here from the
   old Mode + Filter panel.) **PureSignal** only runs in phone/AM-class
-  modes; **DIGU / DIGL / DRM / CWL / CWU / FM** force it off ‚Äî see
+  modes; **DIGU / DIGL / DRM / CWL / CWU / FM** force it off ó see
   [Modes that force PureSignal off](#modes-that-force-puresignal-off).
-- **CW Pitch** ‚Äî on the centred row beneath the VFO, only in CW modes
-  (CWU/CWL): your preferred sidetone / beat-note pitch, **200‚Äì1500 Hz**.
+- **CW Pitch** ó on the centred row beneath the VFO, only in CW modes
+  (CWU/CWL): your preferred sidetone / beat-note pitch, **200ñ1500 Hz**.
   The receive filter centers on this pitch and the tuned-carrier marker
   offsets to match, so a signal you zero-beat lands at your chosen tone.
 
@@ -1245,7 +1290,7 @@ FM (repeaters); leave RPT alone if you are not on FM.
 
 When you are **not** typing in a box, **not** in Settings, and **not**
 on a dropdown, the **arrow keys** move the **focused VFO** (the LED you
-last clicked ‚Äî RX2 when SUB is on and that receiver has focus):
+last clicked ó RX2 when SUB is on and that receiver has focus):
 
 | Keys | Step |
 |---|---|
@@ -1257,46 +1302,46 @@ if you want the old place-step instead (Left / Right pick the digit, Up /
 Down change that place).
 
 **Space** is momentary PTT (same as holding MOX) when that toggle is on
-in **Settings ‚Üí Hardware ‚Üí Transmit**. It does not fire while a text
+in **Settings ? Hardware ? Transmit**. It does not fire while a text
 field, dialog, or combo has focus.
 
-The **USB encoder / HID wheel** is separate ‚Äî see
+The **USB encoder / HID wheel** is separate ó see
 [Navigation (USB encoder / HID wheel)](#navigation-usb-encoder--hid-wheel).
 
-### SUB ‚Äî second receiver
+### SUB ó second receiver
 
-**SUB** is a **second receiver** on DDC1 ‚Äî Hermes Lite 2 / 2+ (Protocol
+**SUB** is a **second receiver** on DDC1 ó Hermes Lite 2 / 2+ (Protocol
 1), BrickSDR2, Brick3SDR, and Protocol-2 ANAN. **One-converter** radios
 (HL2, BrickSDR2, ANAN-10 / 10E / 100 / 100B) draw RX2 on the **main**
 panadapter. **Two-converter** radios (Brick3SDR, ANAN-100D / 200D)
-open a **second pane** when SUB is on. How the colours, **‚óÄ RX2** /
-**RX2 ‚ñ∂**, audio, and band chips fit together is in
+open a **second pane** when SUB is on. How the colours, **? RX2** /
+**RX2 ?**, audio, and band chips fit together is in
 [Second receiver (SUB / RX2)](#second-receiver-sub--rx2--how-it-works).
 
-- **SUB** (button **green** when on) ‚Äî turns RX2 on. Off keeps DDC1
+- **SUB** (button **green** when on) ó turns RX2 on. Off keeps DDC1
   mirroring RX1. On: RX2 has its own frequency, mode, and last-band
   memory. Stereo: **RX1 left, RX2 right** (Audio **Bal**). **Vol2** /
   **MUTE2** ride RX2 without changing RX1 **Vol** / **MUTE**.
-- **Click the VFO B cluster** (or **Ctrl+2**) to focus RX2 ‚Äî the
+- **Click the VFO B cluster** (or **Ctrl+2**) to focus RX2 ó the
   panadapter tag reads lime **TUNE B**. **Ctrl+1** or click VFO A
   returns orange **TUNE A**. Band-chip **click** stays VFO A unless
-  **TUNE B** is already focused ‚Äî use **Shift+click** / **right-click**
+  **TUNE B** is already focused ó use **Shift+click** / **right-click**
   to hop SUB without stealing focus.
 - SUB can run **with or without** SPLIT. With both on: two receivers,
   transmit still on VFO B.
 
-### SPLIT ‚Äî receive A, transmit B
+### SPLIT ó receive A, transmit B
 
-**SPLIT** ‚Äî receive on **VFO A**, transmit on **VFO B** (typically the same
+**SPLIT** ó receive on **VFO A**, transmit on **VFO B** (typically the same
 band, a pile-up offset). The action row beneath the VFOs has:
 
-- **SPLIT** ‚Äî toggles split on/off. Transmit moves to **VFO B**; VFO A
+- **SPLIT** ó toggles split on/off. Transmit moves to **VFO B**; VFO A
   keeps receiving. On key, VFO B's border + tag go **red** while VFO A
   stays **green**. VFO B transmits in the **same mode** as VFO A.
-- **Right-click SPLIT** ‚Äî per-mode pile-up **shift**: up/down **1 / 5 /
+- **Right-click SPLIT** ó per-mode pile-up **shift**: up/down **1 / 5 /
   10 kHz**, plus **Last used** for that mode. Sets VFO B relative to VFO A
   and remembers the offset per mode.
-- **1‚Üí2 / 2‚Üí1 / ‚áÑ** ‚Äî copy VFO A ‚Üí B, copy B ‚Üí A, or swap them. With SUB
+- **1?2 / 2?1 / ?** ó copy VFO A ? B, copy B ? A, or swap them. With SUB
   on this copies full RX2 state; with SUB off it is frequency (VFO B
   shadow).
 
@@ -1304,76 +1349,76 @@ band, a pile-up offset). The action row beneath the VFOs has:
 action row** as SPLIT / SUB / Mem (fields are compact so a second row is
 not needed):
 
-- **Dev** ‚Äî FM deviation (same control as Settings ‚Üí TX ‚Üí FM). Changing it
+- **Dev** ó FM deviation (same control as Settings ? TX ? FM). Changing it
   auto-sizes the RX bandwidth to the matching FM channel width
-  (¬±2.5 kHz ‚Üí 12 kHz, ¬±5 kHz ‚Üí 16 kHz).
-- **Emph** ‚Äî FM pre-emphasis, **Comm** (6 dB/oct voice) / **Off** (flat,
-  for data). Same control as Settings ‚Üí TX ‚Üí FM; leave it on Comm for voice.
-- **RPT** ‚Äî the FM split toggle. Turn it on, then pick **Offset** direction
-  (**‚àí** / **+**) and the shift in **one** field (type kHz / MHz, or pick
+  (±2.5 kHz ? 12 kHz, ±5 kHz ? 16 kHz).
+- **Emph** ó FM pre-emphasis, **Comm** (6 dB/oct voice) / **Off** (flat,
+  for data). Same control as Settings ? TX ? FM; leave it on Comm for voice.
+- **RPT** ó the FM split toggle. Turn it on, then pick **Offset** direction
+  (**-** / **+**) and the shift in **one** field (type kHz / MHz, or pick
   100 kHz / 500 kHz / 600 kHz / 1 MHz / 5 MHz / **7.6 MHz**).
-  **70 cm** IARU Region 1 repeaters are typically **‚àí7600 kHz**. Band
+  **70 cm** IARU Region 1 repeaters are typically **-7600 kHz**. Band
   defaults when you first arm RPT: 10 m 100 kHz, 2 m 600 kHz, 6 m 1 MHz,
-  70 cm 7.6 MHz (all shift down). VFO B = VFO A ¬± offset, split armed.
+  70 cm 7.6 MHz (all shift down). VFO B = VFO A ± offset, split armed.
   As you tune VFO A, VFO B **tracks** the offset (duplex). **CTCSS** is a
-  lit button ‚Üí enable it and pick **UL** (TX encode) and **DL** (RX recipe).
-  Either combo may be **‚Äî** (no tone). Hold FM
+  lit button ? enable it and pick **UL** (TX encode) and **DL** (RX recipe).
+  Either combo may be **ó** (no tone). Hold FM
   **MOX / PTT**, then tap **1750**: a 1750 Hz tone is mixed into TX audio
-  for the duration set in **Settings ‚Üí Hardware ‚Üí Band plan** (default
+  for the duration set in **Settings ? Hardware ? Band plan** (default
   **2 s**; the chip lights for that window). Memory Burst=1750 stores
   the recipe. Shown by default only for **IARU Region 1**; Region 2/3 hide
-  it (CTCSS is the usual access). Toggle visibility under **Settings ‚Üí
-  Hardware ‚Üí Band plan ‚Üí Show 1750 Hz tone burst**.
+  it (CTCSS is the usual access). Toggle visibility under **Settings ?
+  Hardware ? Band plan ? Show 1750 Hz tone burst**.
 
 On the panadapter (centred on your RX, VFO A) the **RX** carrier is a
 solid orange line at centre and the **TX (VFO B)** freq is a solid
-**lime** line ‚Äî **red while transmitting** ‚Äî so you can see exactly where
+**lime** line ó **red while transmitting** ó so you can see exactly where
 you'll transmit before you key. (Split is the same mechanism FM repeater
 offsets use; PureSignal tracks VFO B automatically.)
 
 To jump between bands, use the **Band panel**; to change the filter
 width, the **Filters panel**.
 
-**RIT / XIT ‚Äî incremental tuning.** Two lit toggle buttons on the action
-row, each revealing a small **¬± offset** spin (¬±9.99 kHz, 10 Hz steps)
+**RIT / XIT ó incremental tuning.** Two lit toggle buttons on the action
+row, each revealing a small **± offset** spin (±9.99 kHz, 10 Hz steps)
 when engaged:
 
 - **RIT** (Receiver Incremental Tuning) shifts **only the receiver** by
-  the offset ‚Äî chase a station that's drifted or zero-beat a CW signal
+  the offset ó chase a station that's drifted or zero-beat a CW signal
   without moving your VFO. The panadapter re-centres on where you're
   actually listening, and a pale-blue **DIAL** marker shows where your
   VFO still reads. Your transmit frequency is unaffected.
 - **XIT** (Transmitter Incremental Tuning) shifts **only the transmit**
-  frequency by the offset ‚Äî RX stays put. In simplex a lime TX marker
+  frequency by the offset ó RX stays put. In simplex a lime TX marker
   (red on key) shows where you'll transmit. PureSignal tracks the
   shifted TX automatically.
 
-Both persist across sessions. The **¬± arrows** step 1 Hz, the **wheel**
+Both persist across sessions. The **± arrows** step 1 Hz, the **wheel**
 steps 10 Hz (Shift = 100 Hz), and the **0** button clears the offset (or
-just toggle off). Tip: RIT/XIT are session-style fine offsets ‚Äî for a fixed
+just toggle off). Tip: RIT/XIT are session-style fine offsets ó for a fixed
 transmit split (a repeater, or working a DX pile-up up/down), use
 **SPLIT** (or the FM **RPT** button) instead.
 
-### Zero-beat markers ‚Äî dead-tune a carrier
+### Zero-beat markers ó dead-tune a carrier
 
-A tiny Kenwood-style **¬± needle** that appears under the frequency readout
+A tiny Kenwood-style **± needle** that appears under the frequency readout
 and shows how far the strongest carrier in the passband sits from where
-you're dialed ‚Äî so you can **dead-tune ("zero-beat")** onto a CW, AM, SAM,
+you're dialed ó so you can **dead-tune ("zero-beat")** onto a CW, AM, SAM,
 or FM signal **by eye** instead of by ear.
 
-- **Turn it on** in **Settings ‚Üí Visuals ‚Üí Show zero-beat markers** (off by
+- **Turn it on** in **Settings ? Visuals ? Show zero-beat markers** (off by
   default). It then shows **only** in the carrier modes where it makes
-  sense ‚Äî **CWU, CWL, AM, SAM, FM** ‚Äî and stays hidden in SSB / digital.
-- **Read it** ‚Äî the needle rides left/right of a centre detent over a
-  **¬±500 Hz** span, with the offset printed beside it. Tune until the needle
-  centres and the readout snaps to a green **‚óè 0 Hz** ‚Äî you're zero-beat.
-  The colour cues how close you are: **amber** (far) ‚Üí **cyan** (within
-  ~45 Hz) ‚Üí **green lock** (within 8 Hz). A grey **‚Äî** means no carrier is
+  sense ó **CWU, CWL, AM, SAM, FM** ó and stays hidden in SSB / digital.
+- **Read it** ó the needle rides left/right of a centre detent over a
+  **±500 Hz** span, with the offset printed beside it. Tune until the needle
+  centres and the readout snaps to a green **? 0 Hz** ó you're zero-beat.
+  The colour cues how close you are: **amber** (far) ? **cyan** (within
+  ~45 Hz) ? **green lock** (within 8 Hz). A grey **ó** means no carrier is
   strong enough to trust yet (it briefly holds the last lock through CW
   keying gaps, then greys out).
 - It sits in the gap just above the SPLIT button, so switching into a CW
   mode with it enabled never grows the Tuning panel nor nudges the
-  frequency readout ‚Äî the layout stays put.
+  frequency readout ó the layout stays put.
 
 **Also handy for the CW decoder.** In CW the needle reads the carrier's
 offset from your **CW Pitch**, so centring it lands the beat note exactly
@@ -1381,31 +1426,31 @@ on the pitch the [RX CW decoder](#reading-cw--the-rx-decoder) listens at.
 The decoder has **no AFC**, so a needle-centred signal is the quickest way
 to put a station right on frequency for clean copy.
 
-### CTUN ‚Äî centre-tune lock
+### CTUN ó centre-tune lock
 
 The **CTUN** chip (top toolbar, in the **Options** group) freezes the
 panadapter / waterfall on its current
 centre so you can tune the VFO **within** the displayed span without the
 waterfall scrolling. Click it (it lights **green**) and the band stays put
-while the dial marker slides to where you're listening ‚Äî ideal for watching a
+while the dial marker slides to where you're listening ó ideal for watching a
 fixed slice of spectrum (a pile-up, a net, an FT8 window) and clicking
 signals across it. Tune past the edge of the span and it re-centres on the
 new dial automatically. Click again to release and return to normal
 scroll-tuning. RX1; works in any receive mode. When you **transmit** with
 CTUN engaged, your transmit signal shows on the VFO marker where you're
-tuned ‚Äî not the frozen display centre.
+tuned ó not the frozen display centre.
 
 ---
 
-## Second receiver (SUB / RX2) ‚Äî how it works
+## Second receiver (SUB / RX2) ó how it works
 
-**SUB** opens the second DDC (DDC1). **SPLIT** is separate ‚Äî that only
+**SUB** opens the second DDC (DDC1). **SPLIT** is separate ó that only
 moves **transmit** to VFO B. You can run SUB, SPLIT, both, or neither.
 
 **One converter** (HL2, BrickSDR2, ANAN-10 / 10E / 100 / 100B): one ADC
 and one analog filter. Same-band SUB is full strength. **Cross-band
 SUB** is allowed on the wire, but with an N2ADR / filter board the
-relays follow **RX1** ‚Äî RX2 on the other ham band will be **much
+relays follow **RX1** ó RX2 on the other ham band will be **much
 weaker**. The status log notes that once when the two amateur bands
 differ. RX2 is the **green overlay** on the main panadapter.
 
@@ -1417,7 +1462,7 @@ different mode: both converters on the **same** frequency. Turning it
 on turns SUB off. See [Diversity](#diversity).
 
 RX2 has its own frequency, mode, last-band memory, passband, and audio
-ear. Click-tune on the SUB pane: **SUB** ‚Üí RX2; **SUB + SPLIT** ‚Üí
+ear. Click-tune on the SUB pane: **SUB** ? RX2; **SUB + SPLIT** ?
 **VFO B** only.
 
 ### What you see (colour coding)
@@ -1427,30 +1472,30 @@ spectrum is **SPLIT TX**, not RX2.
 
 | Colour | Where | Meaning |
 |---|---|---|
-| **Orange** | Carrier line, **TUNE A** tag | RX1 / VFO A ‚Äî click and wheel tune this |
+| **Orange** | Carrier line, **TUNE A** tag | RX1 / VFO A ó click and wheel tune this |
 | **Cyan / blue** | Translucent passband box | RX1 filter (drag edges = RX BW) |
 | **Green** (button, passband box, carrier line) | **SUB**, RX2 overlay | Second receiver is on and listening here |
-| **Lime TUNE B** | Panadapter cursor tag | Focus is on VFO B / RX2 ‚Äî a click moves **that** VFO |
+| **Lime TUNE B** | Panadapter cursor tag | Focus is on VFO B / RX2 ó a click moves **that** VFO |
 | **Red glow** | Ham / BC / 11m **band chip** | RX1 is on that band |
 | **Green glow** | Band chip (with SUB on) | RX2 is parked on that band (can be the same chip as red if both VFOs share a band) |
 | **Green VFO border** | Tuning cluster | That VFO is receiving |
 | **Red VFO border / TX pip** | Tuning cluster | On the air (transmit VFO) |
 | **Gray TX pip** | Next to a VFO | This VFO would **not** transmit if you keyed; click it to assign TX (SPLIT) |
 | **Lime TX line** | Spectrum | SPLIT VFO B (idle). Turns **red** while keyed |
-| **‚óÄ TX** / **TX ‚ñ∂** | Spectrum edge | SPLIT TX is off this span (lime / red). Not the RX2 chips |
+| **? TX** / **TX ?** | Spectrum edge | SPLIT TX is off this span (lime / red). Not the RX2 chips |
 
 RX1 and RX2 on the **same** span: cyan box + green box together. Different
 bands: only RX1's slice is the waterfall; RX2 is the green overlay if it
 fits, otherwise the edge chips below.
 
-### ‚óÄ RX2 and RX2 ‚ñ∂
+### ? RX2 and RX2 ?
 
 When **SUB** is on and RX2's passband is **not** in the current span, a
 chip sits halfway up the **left** or **right** edge:
 
-- **‚óÄ RX2** ‚Äî RX2 is lower in frequency than this picture (left of the
+- **? RX2** ó RX2 is lower in frequency than this picture (left of the
   span).
-- **RX2 ‚ñ∂** ‚Äî RX2 is higher (right of the span), including "on another
+- **RX2 ?** ó RX2 is higher (right of the span), including "on another
   ham band."
 
 Green border, light-green label. Hover shows the parked frequency in MHz.
@@ -1459,10 +1504,10 @@ Green border, light-green label. Hover shows the parked frequency in MHz.
 spot. RX2 keeps the frequency you just left. Mode and RX bandwidth swap
 with the VFOs. Focus returns to **TUNE A**. Click the matching chip again
 (now pointing at the other band) to swap back. This is the same swap as
-**‚áÑ** on the Tuning row, aimed at "show me the other receiver on this
+**?** on the Tuning row, aimed at "show me the other receiver on this
 pane."
 
-The waterfall does **not** magically display two bands at once ‚Äî one IQ
+The waterfall does **not** magically display two bands at once ó one IQ
 slice at a time. The chips exist so you never lose the second VFO when it
 walks off the picture.
 
@@ -1516,14 +1561,14 @@ stays on the ANT jack you already selected.
 The polar dot and the **Gain** / **Phase** steppers are the same two
 numbers.
 
-- **Gain** is **‚àí27 to +27 dB** (0.05 dB steps). Distance from the
+- **Gain** is **-27 to +27 dB** (0.05 dB steps). Distance from the
   centre of the disc.
-- **Phase** is **‚àí180 to +180 degrees** (0.1¬∞ steps). The angle of
+- **Phase** is **-180 to +180 degrees** (0.1∞ steps). The angle of
   the dot.
 
 Each **band** keeps the last pair you used. Change bands and the
 dot moves back to that band's pair. A band you have never set starts
-at **0 dB / 0¬∞**. The **ON / OFF** switch is global ‚Äî it does not
+at **0 dB / 0∞**. The **ON / OFF** switch is global ó it does not
 change when you change bands.
 
 ### While you transmit
@@ -1543,10 +1588,10 @@ sideband opens at the low end. Bandwidths are the **top** line. The
 low-edge spins sit in the **same columns underneath**, so the dock stays
 short. (The **mode** picker moved to the Tuning panel, under the VFO.)
 
-- **Rate** ‚Äî the IQ sample rate / panadapter span: **96 k / 192 k /
+- **Rate** ó the IQ sample rate / panadapter span: **96 k / 192 k /
   384 k**. Higher shows more spectrum at once (wider waterfall) for a bit
   more CPU/network.
-- **RX BW** ‚Äî the receive filter bandwidth. The list is **per-mode**
+- **RX BW** ó the receive filter bandwidth. The list is **per-mode**
   (sensible presets for SSB, CW, AM, FM, digital, with SSB running up to
   10 kHz and AM up to 12 kHz for ESSB-style wide audio), and Lyra
   remembers the width you last used for each mode. If you **drag a
@@ -1555,34 +1600,34 @@ short. (The **mode** picker moved to the Tuning panel, under the VFO.)
   always matches what you're actually hearing; pick a preset to snap back.
   With **SUB** focused (**TUNE B**), this control reads **RX2 BW** and
   drives the **green** passband; RX1's width stays on the cyan box.
-- **üîó (Lock)** ‚Äî links RX and TX **bandwidths and low edges** so a
+- **?? (Lock)** ó links RX and TX **bandwidths and low edges** so a
   change on either side mirrors the other for the current mode. Click
   to toggle. Toggling it ON pulls the RX bandwidth **and** the RX low
   into TX. With the lock OFF, RX and TX widths and lows are
-  independent. (Disabled in **FM** ‚Äî there's no separate TX width or
+  independent. (Disabled in **FM** ó there's no separate TX width or
   low to lock to; see TX BW below.)
-- **TX BW** ‚Äî the transmit filter bandwidth. Per-mode just like RX BW.
+- **TX BW** ó the transmit filter bandwidth. Per-mode just like RX BW.
   For **SSB / digital** it's the high edge: the TX passband runs from
-  **TX lo** up to this high edge ‚Äî e.g. TX lo = 50 Hz and TX BW = 4 kHz
-  gives a 50‚Äì4000 Hz single sideband, even if RX lo stays at 150 Hz.
+  **TX lo** up to this high edge ó e.g. TX lo = 50 Hz and TX BW = 4 kHz
+  gives a 50ñ4000 Hz single sideband, even if RX lo stays at 150 Hz.
   For the **double-sideband modes (AM, DSB, SAM)** the value is the
   **total occupied width**: the TX filter is symmetric around the
-  carrier at **¬±(TX BW / 2)**, so AM at TX BW = 6 kHz transmits ¬±3 kHz
+  carrier at **±(TX BW / 2)**, so AM at TX BW = 6 kHz transmits ±3 kHz
   = 6 kHz total and lands exactly inside the on-screen filter markers
   (matching RX). Sign-codes correctly per mode (USB positive, LSB
   negative-and-swapped, double-sideband symmetric) inside the WDSP TXA
-  chain. In **FM** the TX BW is **not editable** ‚Äî it shows the
-  auto-derived occupied width `2 √ó (deviation + 3 kHz)` (e.g. **"16 k
-  (auto)"** at ¬±5 kHz), which updates live as you change the FM
+  chain. In **FM** the TX BW is **not editable** ó it shows the
+  auto-derived occupied width `2 ◊ (deviation + 3 kHz)` (e.g. **"16 k
+  (auto)"** at ±5 kHz), which updates live as you change the FM
   Deviation. The RX BW presets in FM are FM channel widths (8 / 10 /
   12 / 16 kHz) and follow the deviation too (see the FM section).
-- **RX lo** ‚Äî under **RX BW**. Receive low cutoff, **0‚Äì500 Hz**, step
+- **RX lo** ó under **RX BW**. Receive low cutoff, **0ñ500 Hz**, step
   10 Hz, default **100 Hz**. SSB and digital only. Dragging the RX
   passband's low edge on the panadapter writes this same value.
-- **TX lo** ‚Äî under **TX BW**. Transmit low cutoff, same range. Greyed
+- **TX lo** ó under **TX BW**. Transmit low cutoff, same range. Greyed
   out in **FM**. With the lock on it follows RX lo. With the lock off
   it stays where you set it. The same two spins live on
-  **Settings ‚Üí Audio**.
+  **Settings ? Audio**.
 
 SSB and digital filters open at those lows. CW filters are centered on
 your **CW Pitch**. AM/DSB/FM are symmetric around the carrier (the low
@@ -1596,8 +1641,12 @@ apart.
 
 Quick band switching, in four rows:
 
-- **Ham** ‚Äî the HF/6m amateur bands (**160m ‚Ä¶ 6m**). Click one and Lyra
-  returns the **focused** receiver to a stored frequency on that band
+- **Ham** ó the HF amateur bands (**160m Ö 10m**, plus **6 m** on
+  Protocol 2). On a **Hermes Lite 2 / 2+** (Protocol 1) the stock **6 m**
+  chip is hidden ó the radio has no native 6 m; put 6 m on an **Xvtr**
+  slot. **BrickSDR2 / ANAN** on Protocol 2 keep the Ham **6 m** button.
+  Click a chip and Lyra returns the **focused** receiver to a stored
+  frequency on that band
   (the band's default the first time). Each chip keeps **three**
   frequencies. A small **1**, **2**, or **3** in the corner is the slot
   you are on. The first click, arriving from another band, lands on the
@@ -1612,40 +1661,40 @@ Quick band switching, in four rows:
   RX1** unless the panadapter already shows **TUNE B** (SPLIT VFO B, or
   SUB focused). VFO B shares RX1's three slots for that band.
   **Colour:** RX1's band chip has a **red** glow; SUB's
-  band (when SUB is on) has a **green** glow. Same band on both VFOs ‚Üí
+  band (when SUB is on) has a **green** glow. Same band on both VFOs ?
   one chip can carry both stories (red + green treatment). Full map:
   [Second receiver](#second-receiver-sub--rx2--how-it-works).
-  An optional **11m** button (the **Citizens Band**, 26.965‚Äì27.405 MHz AM)
-  appears at the end of this row, right after 6m, when you enable it in
-  **Settings ‚Üí Hardware ‚Üí Band panel**. When you're tuned on it, the
-  panadapter marks all **40 CB channels** (Ch1‚Ä¶Ch40) across the top ‚Äî
+  An optional **11m** button (the **Citizens Band**, 26.965ñ27.405 MHz AM)
+  appears at the end of this row, right after the last Ham chip, when you enable it in
+  **Settings ? Hardware ? Band panel**. When you're tuned on it, the
+  panadapter marks all **40 CB channels** (Ch1ÖCh40) across the top ó
   **click a channel marker to jump to it**. Click-tune **mode follows
-  Settings ‚Üí Hardware ‚Üí Band plan ‚Üí Region** (same picker as the ham
+  Settings ? Hardware ? Band plan ? Region** (same picker as the ham
   overlay), not a fixed US map: **US / IARU Region 2** uses **AM** on
-  1‚Äì35, **USB** on 36‚Äì40 except **Ch38 LSB** (27.385 calling);
-  **IARU Region 1** uses **USB** on 36‚Äì40; **IARU Region 3** uses
-  **LSB** on 36‚Äì40; **None** stays **AM** on every channel. Same click
+  1ñ35, **USB** on 36ñ40 except **Ch38 LSB** (27.385 calling);
+  **IARU Region 1** uses **USB** on 36ñ40; **IARU Region 3** uses
+  **LSB** on 36ñ40; **None** stays **AM** on every channel. Same click
   on the **SUB** pan tunes RX2.
-- **BC** ‚Äî the shortwave **broadcast** meter bands (**120m ‚Ä¶ 13m**, all
+- **BC** ó the shortwave **broadcast** meter bands (**120m Ö 13m**, all
   AM). Like the Ham bands, BC and the 11m band **remember their last
   frequency and mode** and return to it when you click them (band default
   the first time). The active band lights the same way.
-- **Gen** ‚Äî the GEN1/2/3 general-coverage slots (below).
-- **Xvtr** ‚Äî four transverter chips (defaults **2m / 70cm / 23cm** plus a
-  spare). Click a chip to tune RX1 to that slot‚Äôs last RF. Full detail:
+- **Gen** ó the GEN1/2/3 general-coverage slots (below).
+- **Xvtr** ó four transverter chips (defaults **2m / 70cm / 23cm** plus a
+  spare). Click a chip to tune RX1 to that slotís last RF. Full detail:
   [Xvtr (transverters)](#xvtr-transverters). On Protocol 1 the same row
   has **RF1** / **Alt** (HL2 RX jack). Most stations leave **RF1**. See
   [Which Hermes Lite station is mine?](#which-hermes-lite-station-is-mine).
-- **Ant** ‚Äî Protocol 2 radios with an Alex-style front-end (ANAN-100D
-  class, Brick3SDR, G2 / Saturn ‚Äî **not** Hermes-class BrickSDR and
+- **Ant** ó Protocol 2 radios with an Alex-style front-end (ANAN-100D
+  class, Brick3SDR, G2 / Saturn ó **not** Hermes-class BrickSDR and
   **not** HL2). ANT chips pick the **shared TX/RX jack** (Brick3SDR:
   **1 / 2** only; 7000 / 8000 / G2: **1 / 2 / 3**). RX chips pick the
   receive input: **TRX** (the selected ANT jack) plus any extra RX-only
   jacks the box actually has. Brick3SDR rear **RX2** is that extra jack
   (Alex Ext1). **MAP** opens a per-band grid of the same ANT + RX
   choices (DeskHPSDR-style all-bands assignment). Remembered **per
-  band**. Same live ANT/RX as Settings ‚Üí Hardware. The row stays hidden
-  when the radio has no antenna ladder. Not on the TX dock ‚Äî that strip
+  band**. Same live ANT/RX as Settings ? Hardware. The row stays hidden
+  when the radio has no antenna ladder. Not on the TX dock ó that strip
   is already full.
 
   **Diversity** is the phase/gain mix of both converters on one
@@ -1657,7 +1706,7 @@ Quick band switching, in four rows:
 **SUB hops (HL2 / BrickSDR2).** **Shift+click** or **right-click** a Ham / BC /
 11m chip to park **SUB** on that band (turns SUB on if it was off, keeps
 VFO A focused). SUB remembers **its own three frequencies and mode** per
-band ‚Äî independent of RX1. A second Shift+click or right-click on the
+band ó independent of RX1. A second Shift+click or right-click on the
 band SUB is already on steps SUB's next slot. A SUB hop does **not** apply RX1's band
 memory (LNA, TX drive, panadapter range). **GEN / TIME / Mem** stay
 RX1-only (not SUB hops). **Xvtr** Shift+click is a SUB hop; right-click
@@ -1667,7 +1716,7 @@ opens the slot editor.
 
 Use the **Xvtr** row when an external transverter sits in front of the
 radio. Lyra shows **RF** on the VFO LED, panadapter, TCI, and memories.
-The radio NCO still runs at **IF** = RF ‚àí LO ‚àí error (Hz).
+The radio NCO still runs at **IF** = RF - LO - error (Hz).
 
 **VFO LED.** Ten digits, **MMMM.kkk.hhh**, so 144 MHz / 432 MHz /
 1296 MHz fit. The old eight-digit ceiling (**55.999.999 Hz**) was the
@@ -1678,79 +1727,81 @@ display cap, not the slot editor. ~2.147 GHz is the signed-int ceiling
 (MHz), LO (MHz), error (Hz), Disable PA, RX-only. Disable PA defaults
 **on** so the Hermes Lite onboard PA stays off with a transverter in
 circuit. Clicking a chip (or QSYing into its RF range) also recalls that
-slot‚Äôs last **mode**, **LNA** (Hermes Lite PGA) or **ATT** (Protocol 2 pad),
+slotís last **mode**, **LNA** (Hermes Lite PGA) or **ATT** (Protocol 2 pad),
 and whether **Auto** was on. Auto-LNA is **per HF band and per Xvtr chip**,
 not one switch for the whole radio. Xvtr chips default Auto **off**, so a
 20 m Auto-on hop onto **2m** keeps the stored 2 m LNA instead of walking
 it. Turn Auto on on 2 m if you want it there. First visit to a slot keeps
 the live mode until you change it; LNA stays live until you move the slider. PA-gain and USB-BCD follow **displayed RF**. The N2ADR / OC
-filter map uses the **IF of that slot‚Äôs RF-low** (not the live IF as
-you QSY). Otherwise a 2 m hop such as 145.675 ‚Üî 145.775 with a 116 MHz
-LO would cross the 10 m amateur edge at **29.7 MHz IF** and chatter the
-HL2 filter-board relays. USB-BCD does not do that (it keys on RF).
+table has **named Xvtr rows**: each chip has its
+own J16 RX/TX ticks. They start **empty (pins off)**. The N2ADR preset
+does **not** fill them. Copy the 10 m ticks onto a chip if the HL2 LPF
+must stay on the IF; leave them empty so an HF amp on J16 does not
+follow 10 m while a Mini is selected. USB-BCD still keys on RF.
+Analog BYTE0ñ4 / J4 is unchanged.
 
 **HL2 + transverter with a 30 dB pad** (for example UR3LMZ TR2020 Mini and
 an automatic TX/RX switch). The split RX/TX ports are **on that box**, not
 an extra HL2 antenna. Right-click the **2m** (or matching) chip: uncheck
-**Disable radio PA**, set **Error** about **‚àí200‚Ä¶‚àí300 Hz** (re-trim if the
+**Disable radio PA**, set **Error** about **-200Ö-300 Hz** (re-trim if the
 LO drifts). Turn **Enable PA** on in Settings when you want the HL2 PA into
 the pad. **Auto** on the DSP+Audio strip is Auto-LNA (lit = on). It is
 remembered **per band / per Xvtr chip**. HF bands default on; Xvtr chips
 default off. Click Auto off for a fixed LNA, then use the LNA slider.
 Each chip remembers its last LNA **and** last mode. IF on the HL2
-antenna SMA ‚Üí leave **RF1**. IF on IO-board **Alt RX** ‚Üí click **Alt**
+antenna SMA ? leave **RF1**. IF on IO-board **Alt RX** ? click **Alt**
 on that chip ([station types](#which-hermes-lite-station-is-mine)).
 
 **HL2 RX jack.** Protocol 1 shows **RF1** and **Alt** on this row.
 Default is **RF1** (the PA / N2ADR antenna SMA). Click **Alt** only if
-that transverter‚Äôs IF is plugged into the IO-board **Alt RX** jack.
+that transverterís IF is plugged into the IO-board **Alt RX** jack.
 Pick once per chip; it is remembered. Not Protocol 2 Alex. Which chips
 to touch for your hardware:
 [Which Hermes Lite station is mine?](#which-hermes-lite-station-is-mine).
 
-**IF window.** The HL2 ADC/NCO is HF (~DC‚Äì30.72 MHz). Example: RF
-144‚Äì146 MHz with LO 116 MHz ‚Üí IF 28‚Äì30 MHz (inside). RF **148** MHz at
-the same LO ‚Üí IF **32** MHz (outside that window). Tighten RF high or
-raise LO so IF stays in the radio‚Äôs native range.
+**IF window.** The HL2 ADC/NCO is HF (~DCñ30.72 MHz). Example: RF
+144ñ146 MHz with LO 116 MHz ? IF 28ñ30 MHz (inside). RF **148** MHz at
+the same LO ? IF **32** MHz (outside that window). Tighten RF high or
+raise LO so IF stays in the radioís native range.
 
-**Region.** **Settings ‚Üí Hardware** band-plan region (US / IARU R1 /
+**Region.** **Settings ? Hardware** band-plan region (US / IARU R1 /
 IARU R3 / none) does **not** rewrite Xvtr slots. Factory defaults are US-style
-(2 m 144‚Äì148). IARU R1 2 m is often 144‚Äì146 ‚Äî type that in the editor.
+(2 m 144ñ148). IARU R1 2 m is often 144ñ146 ó type that in the editor.
 
 **SUB.** **Shift+click** an Xvtr chip parks **SUB** on that slot.
 
 **Out-of-band TX banner.** The HF amateur table does not include VHF/UHF,
-so Lyra does **not** flash ‚Äútransmitting out of band‚Äù merely because you
+so Lyra does **not** flash ìtransmitting out of bandî merely because you
 are on an enabled Xvtr slot. It still warns if your occupied bandwidth
-walks past that slot‚Äôs **RF low / RF high**.
+walks past that slotís **RF low / RF high**.
 
 ### Which Hermes Lite station is mine?
 
-Lyra does **not** have a Thetis-style ‚ÄúI2C board‚Äù checkbox that you must
+Lyra does **not** have a Thetis-style ìI2C boardî checkbox that you must
 set before the radio works. Protocol 1 defaults are a **basic Hermes Lite
 2 / 2+**: main antenna SMA (**RF1**), N2ADR OC if you leave that box on,
 band voltage for a GPA100-class amp already going out on J4. You only
 click something extra if your **coax** uses a second RX jack.
 
 Find **RF1** / **Alt** on the Band dock, Xvtr row (Protocol 1 only). Find
-N2ADR and band volts in **Settings ‚Üí Filters / BCD**. Band **?** ‚Üí Help
+N2ADR and band volts in **Settings ? Filters / BCD**. Band **?** ? Help
 guide opens this Band chapter.
 
 | What you have | What to click in Lyra |
 |---|---|
 | **Basic HL2 or HL2+.** One antenna SMA. PureSignal or not. No Pico, no IO board, no transverter. | Nothing extra. Leave **RF1**. **Enable N2ADR / IO board** on if you have the filter board, off if you do not. PureSignal is its own panel; this jack choice does not move the PS tap. |
-| **N2ADR (and maybe PS) plus a basic transverter** on the antenna jack ‚Äî IF in/out of **HF** on the transverter, that box does T/R (6 m Mini with VHF / TRX / HF / PTT). No Pico / IO board. | **Xvtr** chip for the LO (so the VFO shows 50 MHz while the radio sits on 10 m IF). Leave **RF1**. Do **not** click **Alt**. Disable PA in the slot editor unless you intentionally drive the pad with the HL2 PA. |
-| **N2ADR + Pico + IO board**, transverter IF on the rear **Alt RX** SMA, HF antenna still on **RF1** (Volker-style Mini). | HF bands: leave **RF1**. On the **2 m** (or matching) Xvtr chip, click **Alt** once. That chip remembers it. Hopping HF ‚Üî VHF then switches the IO-board mux the same way Thetis does. |
-| **Band voltage / BCD to an amp or antenna switch** (GPA100 on J4 pin 8, USB-BCD cable, or J3 Band Volts). Pico analog, with or without a transverter. | Nothing on **RF1** / **Alt** unless you also have station 3. Analog TX-Hz on J4 is always sent on Protocol 1 ‚Äî it is **not** the N2ADR checkbox and **not** the Alt chip. **Do not** tick **HL2 Band Volts on J3** for J4 / GPA100. USB-BCD is a separate picker on the same Settings tab. |
+| **N2ADR (and maybe PS) plus a basic transverter** on the antenna jack ó IF in/out of **HF** on the transverter, that box does T/R (6 m Mini with VHF / TRX / HF / PTT). No Pico / IO board. | **Xvtr** chip for the LO (so the VFO shows 50 MHz while the radio sits on 10 m IF). Leave **RF1**. Do **not** click **Alt**. Disable PA in the slot editor unless you intentionally drive the pad with the HL2 PA. |
+| **N2ADR + Pico + IO board**, transverter IF on the rear **Alt RX** SMA, HF antenna still on **RF1** (Volker-style Mini). | HF bands: leave **RF1**. On the **2 m** (or matching) Xvtr chip, click **Alt** once. That chip remembers it. Hopping HF ? VHF then switches the IO-board mux the same way Thetis does. |
+| **Band voltage / BCD to an amp or antenna switch** (GPA100 on J4 pin 8, USB-BCD cable, or J3 Band Volts). Pico analog, with or without a transverter. | Nothing on **RF1** / **Alt** unless you also have station 3. Analog TX-Hz on J4 is always sent on Protocol 1 ó it is **not** the N2ADR checkbox and **not** the Alt chip. **Do not** tick **HL2 Band Volts on J3** for J4 / GPA100. USB-BCD is a separate picker on the same Settings tab. |
 
 **Do not click Alt** if you have only one SMA. It does nothing useful without an IO board, and with an IO board it listens to an empty jack.
 
 Protocol 2 (Brick / ANAN) hides **RF1** / **Alt**. Use **Ant** / **RX** / **MAP** on the same row.
 
-More pin detail: [Settings ‚Üí Filters / BCD](#settings--filters--bcd).
+More pin detail: [Settings ? Filters / BCD](#settings--filters--bcd).
 
 **GEN1 / GEN2 / GEN3** (to the right of the band buttons) are
-**general-coverage slots** for listening outside the ham bands ‚Äî
+**general-coverage slots** for listening outside the ham bands ó
 shortwave, MW, time stations, utility. Each works like a band button but
 for any frequency: click it to jump to that slot's last freq + mode, and
 while it's the active slot (highlighted) **tuning around updates it**, so
@@ -1758,44 +1809,44 @@ it always remembers where you left off. Defaults are WWV 10 MHz, WWV
 15 MHz, and 1 MHz (MW), all AM. **Right-click** a GEN button to reset it
 to its default. Clicking an amateur band button leaves general-coverage.
 
-**TIME ‚Äî HF time stations.** Between GEN3 and Mem, the **TIME** button
-hops through the world's shortwave time-and-frequency stations ‚Äî handy for
+**TIME ó HF time stations.** Between GEN3 and Mem, the **TIME** button
+hops through the world's shortwave time-and-frequency stations ó handy for
 checking propagation or setting your clock by ear:
 
 - **Left-click TIME** to tune the next station/frequency. It cycles through
-  the whole list ‚Äî WWV (2.5/5/10/15/20/25 MHz), WWVH, CHU, BPM, RWM, and
-  others ‚Äî advancing one step each click, and picks up where you left off
+  the whole list ó WWV (2.5/5/10/15/20/25 MHz), WWVH, CHU, BPM, RWM, and
+  others ó advancing one step each click, and picks up where you left off
   next time. The mode is set for you (AM, or **USB for CHU**).
-- **Right-click TIME** for the full list grouped by station ‚Äî pick any
+- **Right-click TIME** for the full list grouped by station ó pick any
   station and frequency directly, or **Reset cycle to first entry**.
 - The stations are ordered to put the most useful ones first based on your
-  callsign (a US operator leads with WWV, etc. ‚Äî set your callsign in
-  **Settings ‚Üí Hardware**).
+  callsign (a US operator leads with WWV, etc. ó set your callsign in
+  **Settings ? Hardware**).
 
-**Mem ‚Äî frequency memory bank.** At the end of the GEN row, the **Mem**
+**Mem ó frequency memory bank.** At the end of the GEN row, the **Mem**
 button holds up to **20 saved frequencies**, each remembering its name,
 frequency, mode, and (optionally) RX filter bandwidth. Optionally put
-the same chip on the **Tuning** dock: **Settings ‚Üí Bands ‚Üí Band panel ‚Üí
+the same chip on the **Tuning** dock: **Settings ? Bands ? Band panel ?
 Show memory recall on the Tuning panel**.
 
-- **Left-click Mem** to open the recall list ‚Äî pick a preset and Lyra
+- **Left-click Mem** to open the recall list ó pick a preset and Lyra
   tunes straight to it (mode first, then frequency). Works on both the
-  Tuning dock and Band ‚Üí Mem, including after the radio has been idle.
+  Tuning dock and Band ? Mem, including after the radio has been idle.
 - **Right-click Mem** to **Save current frequency** (the VFO is stored with
-  an auto-name like "14.074 USB") or open **Manage presets‚Ä¶**.
-- Full editing lives in **Settings ‚Üí Bands ‚Üí Memory**: **click a cell**
-  to type (or **Edit cell** / F2). There is no Save button ‚Äî leave the
+  an auto-name like "14.074 USB") or open **Manage presetsÖ**.
+- Full editing lives in **Settings ? Bands ? Memory**: **click a cell**
+  to type (or **Edit cell** / F2). There is no Save button ó leave the
   cell or press Enter to keep the change. You can rename, retype the
   frequency/mode/bandwidth, add notes, delete, clear all, and
   **import/export CSV** (columns: Name, Freq_Hz, Mode, RX_BW_Hz,
   Notes, Offset_Hz, CTCSS_Hz, CTCSS_DL_Hz, Burst_Hz) to back up or share
   your list. Older 7-column CSVs still import.
-- **Repeaters:** set **Offset** (TX shift in kHz ‚Äî e.g. ‚àí100 for 10 m,
-  ‚àí1000 = ‚àí1 MHz for 6 m, **‚àí7600** for 70 cm IARU R1), **UL** (TX CTCSS Hz), optional **DL** (RX
+- **Repeaters:** set **Offset** (TX shift in kHz ó e.g. -100 for 10 m,
+  -1000 = -1 MHz for 6 m, **-7600** for 70 cm IARU R1), **UL** (TX CTCSS Hz), optional **DL** (RX
   tone if different from UL), and **Burst** (`1750` for a 1750 Hz burst
   recipe). Store the **output** frequency in Freq, Mode = FM. Recall
   tunes the output, **arms SPLIT** to the input, and sets UL. **DL**
-  appears on Tuning whenever CTCSS is on (pick **‚Äî** if unused; RX decode is
+  appears on Tuning whenever CTCSS is on (pick **ó** if unused; RX decode is
   stored, not yet squelched). Blank Offset/UL/DL = simplex (recall clears split +
   tone). "Store current" captures offset, UL, DL, and Burst. The **Mem**
   recall list and the Settings table both **scroll** when you have more
@@ -1809,7 +1860,7 @@ restores them when you move to that band: the **three stored
 frequencies** (the band-chip stack; the current slot is the one a click
 from another band recalls), the **demod mode**, the **panadapter dB min/max**
 (reference-level range), and the **waterfall dB min/max**. Set 40m to LSB with a tight waterfall range and 20m to a wider
-one, and each comes back the way you left it as you hop between them ‚Äî no
+one, and each comes back the way you left it as you hop between them ó no
 need to re-adjust every time. (Auto-scale on/off is global; RX filter
 bandwidth is remembered per *mode*, as before.) Memory is saved live as you
 adjust, and persists across sessions.
@@ -1818,99 +1869,99 @@ adjust, and persists across sessions.
 
 ## Audio panel
 
-The **DSP + AUDIO** panel ‚Äî what you hear and how it's cleaned up. It's
+The **DSP + AUDIO** panel ó what you hear and how it's cleaned up. It's
 laid out in old Lyra's three-row arrangement:
 
-**Row 1 ‚Äî Levels**
-- **Vol** ‚Äî RX1 output volume, shown in dB beside the slider (‚àí‚àû when
+**Row 1 ó Levels**
+- **Vol** ó RX1 output volume, shown in dB beside the slider (-8 when
   fully down). The mouse wheel nudges it in fine steps.
-- **MUTE** ‚Äî silences or restores RX1 without disturbing the Vol slider;
+- **MUTE** ó silences or restores RX1 without disturbing the Vol slider;
   the button reads **MUTED** while engaged. (Lyra starts **unmuted**.)
   **MUTE only cuts the speaker / HL2-jack path.** VAC Output and **MON TX**
   can still play. If VAC Output is the same speakers (or a loop back into
   the mic), unmute sounds like an echo or a second copy. Point VAC at a
   dedicated cable (or turn it off), and turn **MON TX** off, so only one
   path hits the speakers.
-- **Vol2 / MUTE2** ‚Äî same pair for **RX2** when SUB is on (HL2 / BrickSDR2).
+- **Vol2 / MUTE2** ó same pair for **RX2** when SUB is on (HL2 / BrickSDR2).
   MUTE2 does not change Vol2.
-- **LNA** ‚Äî RF input gain on the HL2's AD9866 PGA (‚àí12‚Ä¶+31 dB; slider or
+- **LNA** ó RF input gain on the HL2's AD9866 PGA (-12Ö+31 dB; slider or
   mouse-wheel). Higher = more sensitivity; back off on strong bands to
   avoid ADC overload. The S-meter compensates for it automatically, so
   changing LNA doesn't shift the signal reading.
-- **ATT** (Protocol 2) ‚Äî ADC step pad 0‚Ä¶31 dB on ANAN / Brick / G2 class.
+- **ATT** (Protocol 2) ó ADC step pad 0Ö31 dB on ANAN / Brick / G2 class.
   Higher = more pad (less ADC gain). Remembered per band. This is **not**
   Auto-LNA: Hermes Lite 2 uses a PGA; Protocol 2 uses the LTC pad. The
   S-meter **adds** ATT (loss) so walking the pad does not move the
-  reported signal ‚Äî the previous Auto attempt subtracted LNA on P2 and
+  reported signal ó the previous Auto attempt subtracted LNA on P2 and
   that is what broke the meter.
-- **AF** ‚Äî audio makeup gain (0‚Ä¶+40 dB), applied **before** Vol. Use it to
+- **AF** ó audio makeup gain (0Ö+40 dB), applied **before** Vol. Use it to
   set a comfortable working level for your headphones/speakers once, then
   ride **Vol** on top of it for moment-to-moment changes. The value shows
   in dB beside the slider.
-- **Bal** ‚Äî stereo balance. With SUB off, pans RX1 left/right. With SUB
+- **Bal** ó stereo balance. With SUB off, pans RX1 left/right. With SUB
   on, it pans **RX1 vs RX2** (left vs right); centre = both equal and
   snaps to dead-centre so it's easy to recentre.
-- **MON TX ¬∑ Monitor** ‚Äî *hear yourself transmit.* With **MON TX** on, while
-  you're keyed up Lyra plays your own **post-rack** TX audio (Speech ‚Üí EQ ‚Üí
-  Combinator ‚Üí Plating) in place of the auto-muted receiver. The **Monitor**
+- **MON TX ∑ Monitor** ó *hear yourself transmit.* With **MON TX** on, while
+  you're keyed up Lyra plays your own **post-rack** TX audio (Speech ? EQ ?
+  Combinator ? Plating) in place of the auto-muted receiver. The **Monitor**
   slider rides its level (dB beside it). It's your voice **through the DSP rack
-  but before** the radio's corrective ALC and TX bandpass ‚Äî so it shows what
+  but before** the radio's corrective ALC and TX bandpass ó so it shows what
   your *processing* is doing, not the exact transmitted envelope. MON TX does
   nothing on receive, and in **DIGU / DIGL / CW** (rack bypassed / no mic
   audio) there's nothing to monitor. The monitor follows wherever your RX audio
-  goes ‚Äî the **HL2 jack or selected output device** (the **Out** picker), and,
-  when enabled, a **VAC** PC device **and** your **TCI** clients ‚Äî all from the
+  goes ó the **HL2 jack or selected output device** (the **Out** picker), and,
+  when enabled, a **VAC** PC device **and** your **TCI** clients ó all from the
   single MON TX toggle (matching the reference's monitor routing).
-- **Auto / Step ¬∑ Out** ‚Äî on Hermes Lite 2, **Auto** is Auto-LNA (PGA),
+- **Auto / Step ∑ Out** ó on Hermes Lite 2, **Auto** is Auto-LNA (PGA),
   remembered per amateur band and per Xvtr chip (lit = on). HF defaults
   on; a transverter chip defaults off so 20 m Auto does not follow you
-  onto 2 m and overwrite that chip‚Äôs LNA. Manual: click Auto off, then
-  the LNA slider or mouse-wheel (‚àí12‚Ä¶+48 dB). The S-meter compensates,
+  onto 2 m and overwrite that chipís LNA. Manual: click Auto off, then
+  the LNA slider or mouse-wheel (-12Ö+48 dB). The S-meter compensates,
   so moving LNA should not jump the S-reading (extremes can differ a
-  little). On Protocol 2 the same slot is **Step** (Auto Step 0‚Äì31):
-  confirmed ADC clip ‚Üí ATT **+3 dB** (cap 31); when the band clears, ATT
-  **‚àí1 dB** toward 0, frozen while transmitting. Turning it off leaves
-  the pad where it settled. Hold / Undo knobs in **Settings ‚Üí Hardware**
+  little). On Protocol 2 the same slot is **Step** (Auto Step 0ñ31):
+  confirmed ADC clip ? ATT **+3 dB** (cap 31); when the band clears, ATT
+  **-1 dB** toward 0, frozen while transmitting. Turning it off leaves
+  the pad where it settled. Hold / Undo knobs in **Settings ? Hardware**
   are shared. **Out** is a live output-device quick switch: click it for a
   pop-up list of the **HL2 audio jack** + your **PC output devices** (the
-  current one marked), and pick one to move RX audio ‚Äî and the monitor ‚Äî there
+  current one marked), and pick one to move RX audio ó and the monitor ó there
   live. The full audio setup (host API, exclusive mode, VAC) still lives in
-  **[Settings ‚Üí Audio](#settings--audio)**.
+  **[Settings ? Audio](#settings--audio)**.
 
-**Row 2 ‚Äî DSP toggles + AGC**
-- A row of effect buttons **NB ¬∑ BIN ¬∑ NR ¬∑ ANF ¬∑ LMS ¬∑ SQ ¬∑ APF ¬∑ NF**.
-  **NR** (Noise Reduction), **ANF** (Auto Notch ‚Äî nulls carriers/
-  heterodynes automatically), **LMS** (Line Enhancer ‚Äî lifts CW/tones out
+**Row 2 ó DSP toggles + AGC**
+- A row of effect buttons **NB ∑ BIN ∑ NR ∑ ANF ∑ LMS ∑ SQ ∑ APF ∑ NF**.
+  **NR** (Noise Reduction), **ANF** (Auto Notch ó nulls carriers/
+  heterodynes automatically), **LMS** (Line Enhancer ó lifts CW/tones out
   of the noise), **NF** (manual Notch Filter), **SQ** (all-mode squelch),
   **NB** (Noise Blanker), **APF** (Audio Peak Filter), and **BIN**
-  (Binaural) are all live. NR and LMS are *complementary* ‚Äî NR subtracts
+  (Binaural) are all live. NR and LMS are *complementary* ó NR subtracts
   broadband noise, LMS predicts the periodic signal, so both can run
   together on weak CW.
-- **BIN ‚Äî binaural pseudo-stereo:** widens the soundstage on **headphones**
-  by sending the signal to one ear and a 90¬∞-phase-shifted copy to the
+- **BIN ó binaural pseudo-stereo:** widens the soundstage on **headphones**
+  by sending the signal to one ear and a 90∞-phase-shifted copy to the
   other, so weak CW/SSB seems to lift out of the noise and voices gain a
   sense of space. A **depth** slider appears in the bottom row while BIN
-  is on (0 = mono ‚Üí 100 = full); loudness stays constant as you sweep it.
-  (Headphones only ‚Äî on speakers the effect collapses.)
-- **APF ‚Äî CW peaking:** a narrow peak parked on your CW pitch that lifts
+  is on (0 = mono ? 100 = full); loudness stays constant as you sweep it.
+  (Headphones only ó on speakers the effect collapses.)
+- **APF ó CW peaking:** a narrow peak parked on your CW pitch that lifts
   a CW tone out of the surrounding hiss. It engages only in **CWU/CWL**
   (no effect in SSB/AM/FM) and re-centres automatically when you change
   the CW pitch. A **gain** slider appears in the bottom row while APF is
-  on ‚Äî pick how hard it lifts (3‚Äì18 dB in 3 dB steps; default 12). Stacks
+  on ó pick how hard it lifts (3ñ18 dB in 3 dB steps; default 12). Stacks
   well with LMS for weak-signal CW.
-- **NB ‚Äî noise blanker:** suppresses *impulse* noise (ignition, power-line
+- **NB ó noise blanker:** suppresses *impulse* noise (ignition, power-line
   arcing, lightning crashes) by gating it out of the raw IQ before demod.
-  A **strength** slider appears in the bottom row while NB is on ‚Äî higher
+  A **strength** slider appears in the bottom row while NB is on ó higher
   = more aggressive blanking; back it off if it starts chewing CW/SSB
   transients. (For a steady carrier-type interferer use a manual notch or
-  ANF instead ‚Äî NB is for clicks/pops, not tones.)
-- **SQ ‚Äî all-mode squelch:** mutes the audio between transmissions and
-  unmutes when a signal opens it. It routes automatically by mode ‚Äî a
+  ANF instead ó NB is for clicks/pops, not tones.)
+- **SQ ó all-mode squelch:** mutes the audio between transmissions and
+  unmutes when a signal opens it. It routes automatically by mode ó a
   voice-presence detector (SSQL) on SSB/CW/DIG, the FM noise squelch on
   FM, and the carrier squelch on AM/SAM/DSB. A **threshold** slider
   appears in the bottom row while SQ is on: higher = tighter (only
-  stronger signals open it); the usual sweet spot is ~10‚Äì30.
-- **NF ‚Äî manual notches** (right-click the panadapter to use):
+  stronger signals open it); the usual sweet spot is ~10ñ30.
+- **NF ó manual notches** (right-click the panadapter to use):
   - **Right-click empty spectrum** drops a notch at that frequency
     (200 Hz wide) and turns NF on.
   - **Drag** a red band to slide it onto the offending carrier.
@@ -1918,149 +1969,149 @@ laid out in old Lyra's three-row arrangement:
   - **Right-click** a band to remove it.
 
   Each notch **visibly cuts the spectrum trace and the waterfall** in
-  that region ‚Äî the trace drops to the noise floor and the waterfall
+  that region ó the trace drops to the noise floor and the waterfall
   shows a dark stripe across the notch width, so you can see exactly
   what's being removed instead of guessing. The notches are deep and
-  sharp by design ‚Äî Lyra uses WDSP's NBP filter in a deep
+  sharp by design ó Lyra uses WDSP's NBP filter in a deep
   rectangular-window, 2048-tap configuration, so a carrier drops into the
   noise rather than just dipping. The **NF** button toggles all notches
   at once without losing their positions; the count shows beside the
-  button. ANF (the auto-notch) likewise runs deep adaptive settings ‚Äî a
+  button. ANF (the auto-notch) likewise runs deep adaptive settings ó a
   marked step up from the softer notching in the Python build.
-- **AGC** ‚Äî click anywhere on the AGC cell (it highlights on hover) to
-  cycle **Off ‚Üí Fast ‚Üí Med ‚Üí Slow**. Med is the everyday default; Fast for
+- **AGC** ó click anywhere on the AGC cell (it highlights on hover) to
+  cycle **Off ? Fast ? Med ? Slow**. Med is the everyday default; Fast for
   fast-changing signals, Slow for steady ones, Off for fixed gain (digital
-  modes / measurement). The three modes are genuinely distinct ‚Äî Fast
+  modes / measurement). The three modes are genuinely distinct ó Fast
   recovers in ~50 ms with no hang, Med in ~250 ms, Slow holds ~1 s then
   decays over ~500 ms (industry-standard time constants). The cell shows the AGC
   **threshold** and the **live gain action** (dB) beside the mode.
 
-**Row 3 ‚Äî Noise Reduction character**
+**Row 3 ó Noise Reduction character**
 
 Use **either** classic **NR** (EMNR) **or** **NNR** (neural). They are
 exclusive. **NR-C** (captured profile) is independent of both.
 
-- **NNR** ‚Äî WDSP 2.10 neural denoiser. Default **off**. While on, Row 3
+- **NNR** ó WDSP 2.10 neural denoiser. Default **off**. While on, Row 3
   shows **Model** and **Mask** instead of Mode / AEPF / NPE:
   - **Standard** (default) vs **Premium**. Premium is the heavier model
     and uses more CPU. Standard is the start; switch to Premium when
-    you want to hear the stronger model (a mask around **‚àí40** is the
+    you want to hear the stronger model (a mask around **-40** is the
     amount to try while listening). On a Minimum-tier PC, stay on
-    Standard ‚Äî or classic NR ‚Äî if the machine is already busy.
-  - **Mask** ‚àí10 dB (least suppression) ‚Ä¶ **‚àí50 dB** (most). Default
-    **‚àí40**. More negative = more noise cut (and more chance of watery
+    Standard ó or classic NR ó if the machine is already busy.
+  - **Mask** -10 dB (least suppression) Ö **-50 dB** (most). Default
+    **-40**. More negative = more noise cut (and more chance of watery
     artifacts). This is the main NNR amount control.
   NNR adds a small extra delay (~50 ms class). Hover the NR / NNR
   controls for the same cheat sheet.
-- **NR Mode (1‚Äì4)** ‚Äî only while classic **NR** is on (NNR off). Picks the
+- **NR Mode (1ñ4)** ó only while classic **NR** is on (NNR off). Picks the
   WDSP EMNR gain function: **1** Wiener + speech-presence, **2** plain
   Wiener (edgier), **3** MMSE-LSA (the smoothest, default), **4**
   trained-adaptive (most aggressive). Turn **NR** on in Row 2, then sweep
   modes to find the best sound for the band.
-- **AEPF** ‚Äî anti-musical-noise smoother (classic NR only). On (default)
-  engages *both* of WDSP's cleanup stages ‚Äî artifact elimination **and**
-  the post-filter that stock WDSP leaves off by default ‚Äî so the "musical
+- **AEPF** ó anti-musical-noise smoother (classic NR only). On (default)
+  engages *both* of WDSP's cleanup stages ó artifact elimination **and**
+  the post-filter that stock WDSP leaves off by default ó so the "musical
   twinkle" is knocked down hard while MMSE-LSA (Mode 3) keeps the voice
   natural rather than robotic. Turn it off to hear raw EMNR on
   already-quiet bands. If you still want the most natural voice, stay on
   **Mode 3** (Mode 4 trades smoothness for aggression and brings musical
   noise back).
-- **NPE** ‚Äî classic NR only. How the denoiser tracks the noise floor:
+- **NPE** ó classic NR only. How the denoiser tracks the noise floor:
   **OSMS** (smooth, best for steady atmospheric hiss) or **MCRA**
   (faster-tracking, better for changing/intermittent QRM).
-- **LMS strength** ‚Äî appears in this row only while **LMS** is on: 0 is
+- **LMS strength** ó appears in this row only while **LMS** is on: 0 is
   subtle, 50 is the WDSP-class default, 100 is full prediction (more taps,
   harder pull). Most useful digging weak CW out of band hiss.
 
 Classic NR Mode + AEPF + NPE stay operator knobs when NNR is off. All of
 the above persist across restarts.
 
-### Captured noise profile (NR-C) ‚Äî Lyra's signature noise reduction
+### Captured noise profile (NR-C) ó Lyra's signature noise reduction
 
 This is the one that's genuinely different. Instead of a generic denoiser,
-NR-C learns **your** band's actual noise spectrum and subtracts it ‚Äî in the
-IQ domain, *before* WDSP's chain ‚Äî so it's mode-independent and doesn't fight
+NR-C learns **your** band's actual noise spectrum and subtracts it ó in the
+IQ domain, *before* WDSP's chain ó so it's mode-independent and doesn't fight
 the AGC. Used well it drops the noise floor several dB and the signal pretty
 much sits where it was.
 
 **The workflow (left to right on Row 3):**
 
-1. Tune to a **quiet, signal-free** spot on the band you're working ‚Äî NR-C
+1. Tune to a **quiet, signal-free** spot on the band you're working ó NR-C
    subtracts whatever it captures, so don't capture on top of a signal.
-2. Pick a **capture length** (3 / 5 / 10 s) next to the **üì∑ Cap** button.
-3. Press **üì∑ Cap**. The button shows a percentage while it averages the
+2. Pick a **capture length** (3 / 5 / 10 s) next to the **?? Cap** button.
+3. Press **?? Cap**. The button shows a percentage while it averages the
    noise; press it again to cancel.
 4. Press **Save**, give the profile a name (e.g. `40m-night`, `20m-ESSB`) in
    the box that pops up. It's now in the picker.
 5. Flip **NR-C** on. The captured noise is subtracted from RX audio. The
    panadapter stays on the uncleaned IQ so strong stations keep a sharp
-   rectangular shape (the reducer STFT would otherwise slope 70‚Äì90 kHz
+   rectangular shape (the reducer STFT would otherwise slope 70ñ90 kHz
    around a loud signal). You hear the floor drop; the display does not
    follow the mask.
-6. Fine-tune with the **‚öô** button (appears next to NR-C while it's on):
-   - **Strength** (1‚Äì5√ó) ‚Äî how hard to subtract. Higher = more cut.
-   - **Floor** (‚àí3 to ‚àí30 dB, default ‚àí24) ‚Äî the deepest any bin is allowed
-     to drop before WDSP AGC. More negative = more audible hiss cut. ‚àí12
+6. Fine-tune with the **?** button (appears next to NR-C while it's on):
+   - **Strength** (1ñ5◊) ó how hard to subtract. Higher = more cut.
+   - **Floor** (-3 to -30 dB, default -24) ó the deepest any bin is allowed
+     to drop before WDSP AGC. More negative = more audible hiss cut. -12
      is too gentle once the panadapter no longer follows the mask.
-   - **Smoothing** (0‚Äì95%) ‚Äî steadies the gain so it doesn't "twinkle."
+   - **Smoothing** (0ñ95%) ó steadies the gain so it doesn't "twinkle."
      Raise it if deeper Strength/Floor starts to sound watery.
 
-**FFT size** (2048 / 4096 / 8192) sets the resolution ‚Äî 8192 resolves wide
+**FFT size** (2048 / 4096 / 8192) sets the resolution ó 8192 resolves wide
 ESSB noise finest (a touch more latency), 2048 is lowest latency. Changing it
 clears the current profile (a profile is tied to the size it was captured at).
 
 **Profiles are files you own.** Each saved profile is a small `.lnp` file in
-`%LOCALAPPDATA%\N8SDR\Lyra-cpp\profiles\` ‚Äî browsable, backup-able, and
+`%LOCALAPPDATA%\N8SDR\Lyra-cpp\profiles\` ó browsable, backup-able, and
 shareable between rigs (drop a friend's `.lnp` in there and it shows up in
 your picker). Profiles are tagged with their capture rate + FFT size and
 won't load against a mismatched rate (you'll get a recapture hint).
 
-**Manage them in Settings ‚Üí Noise:** the full list with rate/size/date, plus
+**Manage them in Settings ? Noise:** the full list with rate/size/date, plus
 **Rename**, multi-select **Delete**, and **Open folder**.
 
-**Auto-load on startup (Settings ‚Üí Noise).** Pick a saved profile to load
+**Auto-load on startup (Settings ? Noise).** Pick a saved profile to load
 automatically each launch, so NR-C comes up ready instead of an empty field.
-If you left NR-C **on** last session it re-enables too ‚Äî unless the chosen
+If you left NR-C **on** last session it re-enables too ó unless the chosen
 profile no longer matches your sample rate, in which case it stays off with a
 recapture hint. **CTUN** is remembered the same way (it comes back on if it was
 on). Set the picker to **None**, or turn the toggles off before closing, for a
 clean start.
 
-Notes: NR-C adds about one FFT window of RX latency (‚âà21 ms at 4096) *only
+Notes: NR-C adds about one FFT window of RX latency (ò21 ms at 4096) *only
 while it's on*; off, the path is unchanged. The panadapter does not take
-that delay ‚Äî it stays on the uncleaned IQ so the trace stays rectangular.
-It's independent of the WDSP **NR** denoiser ‚Äî you can run either, both, or
+that delay ó it stays on the uncleaned IQ so the trace stays rectangular.
+It's independent of the WDSP **NR** denoiser ó you can run either, both, or
 neither.
 
 ---
 
 ## Setting up audio output
 
-*RX listening ‚Äî the HL2 jack vs a PC device, plus feeding digital apps.*
+*RX listening ó the HL2 jack vs a PC device, plus feeding digital apps.*
 
-Lyra can send received audio out two ways ‚Äî pick the one that matches how
+Lyra can send received audio out two ways ó pick the one that matches how
 your station is wired:
 
-- **HL2 audio jack** ‚Äî the headphone/speaker jack **on the Hermes Lite 2**
+- **HL2 audio jack** ó the headphone/speaker jack **on the Hermes Lite 2**
   itself (its onboard codec, the AK4951 on HL2+). *Recommended for most
   operators.*
-- **PC sound device** ‚Äî your computer's speakers, headset, or USB audio
+- **PC sound device** ó your computer's speakers, headset, or USB audio
   interface (or a virtual cable to another program).
 
-You can switch any time; Lyra remembers your choice **per rig** ‚Äî each
+You can switch any time; Lyra remembers your choice **per rig** ó each
 radio keeps its own output path and device, so a Hermes set to its jack and
 a Brick set to your PC soundcard each come back correctly when you switch
 between them (see *Multiple radios & switching rigs*).
 
 **Which one:**
 
-- Headphones/speakers straight into the HL2 ‚Üí **HL2 audio jack**.
-- Listen on the PC's speakers / a USB headset ‚Üí **PC sound device**.
-- Feed RX audio to WSJT-X / FLDigi / a recorder ‚Üí **PC sound device via
+- Headphones/speakers straight into the HL2 ? **HL2 audio jack**.
+- Listen on the PC's speakers / a USB headset ? **PC sound device**.
+- Feed RX audio to WSJT-X / FLDigi / a recorder ? **PC sound device via
   VAC**, or **TCI** if the app speaks it (see *Digital modes* below).
 
 The HL2 jack is the easy button: the radio and its codec share one clock,
-so there's no drift to correct ‚Äî glitch-free audio, lowest latency, zero
+so there's no drift to correct ó glitch-free audio, lowest latency, zero
 setup. The PC path bridges two clocks (the HL2's and your sound card's),
 which Lyra handles with an adaptive resampler, but it's a little more to
 get right.
@@ -2068,11 +2119,11 @@ get right.
 ### Where the controls are
 
 On the **Audio panel**, top "LEVELS" row: **Out** is the output-device
-quick-switch ‚Äî click it for a drop-down of every output (the HL2 jack is
+quick-switch ó click it for a drop-down of every output (the HL2 jack is
 always first; the active one is marked). **Vol** is listening volume,
-**AF** is pre-volume makeup gain (0‚Ä¶+40 dB, for when everything is too
+**AF** is pre-volume makeup gain (0Ö+40 dB, for when everything is too
 quiet even at full Vol), **MUTE** silences without touching Vol, and
-**Bal** is left/right balance. **Settings ‚Üí Audio** has the same chooser
+**Bal** is left/right balance. **Settings ? Audio** has the same chooser
 plus the Virtual Audio Cable (VAC1) options.
 
 ### HL2 audio jack (onboard codec / AK4951)
@@ -2080,16 +2131,16 @@ plus the Virtual Audio Cable (VAC1) options.
 1. Plug headphones or powered speakers into the **PHONES jack on the
    Hermes Lite 2**.
 2. Click **Out** on the Audio panel and choose **HL2 audio jack** (the
-   first entry). *(Or Settings ‚Üí Audio ‚Üí output device.)*
+   first entry). *(Or Settings ? Audio ? output device.)*
 3. Bring **Vol** up; if it's still quiet, add a few dB on **AF**.
 
-No device matching, no sample-rate fiddling ‚Äî this is the default and the
+No device matching, no sample-rate fiddling ó this is the default and the
 path we recommend unless you specifically need PC audio.
 
 ### PC sound device
 
-1. Click **Out** (or open **Settings ‚Üí Audio**).
-2. Pick your PC output ‚Äî speakers, USB headset, or interface.
+1. Click **Out** (or open **Settings ? Audio**).
+2. Pick your PC output ó speakers, USB headset, or interface.
 3. Set **Vol** to taste.
 
 Lyra resamples between the radio and your sound card automatically. If your
@@ -2099,72 +2150,72 @@ try one; pick another only if you hit dropouts.
 **Windows mixer.** The Windows per-app volume for **Lyra** (the slider in
 the system volume mixer, not Lyra **Vol** / **AF**) is saved when you
 **Stop** and restored on **Start** and relaunch. If audio comes back
-full blast after a restart, check that mixer ‚Äî it used to reset to 100 %
+full blast after a restart, check that mixer ó it used to reset to 100 %
 each session.
 
-### Digital modes ‚Äî getting RX audio to another program
+### Digital modes ó getting RX audio to another program
 
-A digital program (WSJT-X, JTDX, MSHV, FLDigi‚Ä¶) needs to *hear* the
-receiver. Add the program under **[Settings ‚Üí Apps](#settings--apps)** so
-you can launch it from the header chip. Lyra offers **two audio routes** ‚Äî
+A digital program (WSJT-X, JTDX, MSHV, FLDigiÖ) needs to *hear* the
+receiver. Add the program under **[Settings ? Apps](#settings--apps)** so
+you can launch it from the header chip. Lyra offers **two audio routes** ó
 pick the one your program supports:
 
-- **TCI** ‚Äî if your program speaks TCI (e.g. **MSHV**, **SDRLogger+**), it
+- **TCI** ó if your program speaks TCI (e.g. **MSHV**, **SDRLogger+**), it
   connects over the network and the RX audio rides that link directly. No
   virtual audio cable needed, and the same link carries transmit audio back
   the other way.
-- **VAC** ‚Äî for programs that expect a **sound-card input** (e.g. WSJT-X,
+- **VAC** ó for programs that expect a **sound-card input** (e.g. WSJT-X,
   JTDX classic, FLDigi). Lyra plays RX audio into a virtual audio cable and
   the program records from it.
 
-*Which?* If the app has a "TCI" radio/transport option, use TCI ‚Äî least
+*Which?* If the app has a "TCI" radio/transport option, use TCI ó least
 setup. If it only offers sound-card in/out, use VAC.
 
-**TCI route:** Settings ‚Üí Network ‚Äî enable Lyra's **TCI server**, note the
+**TCI route:** Settings ? Network ó enable Lyra's **TCI server**, note the
 port. In the program, choose **TCI** and point it at Lyra's address + port.
-RX audio now streams over TCI (transmit goes back the same way ‚Äî set the
+RX audio now streams over TCI (transmit goes back the same way ó set the
 mic source to **TCI**; see *Setting up your mic input*).
 
 **VAC route:** install a virtual audio cable on Windows first (e.g.
-VB-CABLE) ‚Äî it appears as both a playback and a recording device.
+VB-CABLE) ó it appears as both a playback and a recording device.
 
-1. **Settings ‚Üí Audio ‚Üí Virtual Audio Cable (VAC1)**.
-2. Tick **Enable VAC1 (RX‚ÜíPC and PC‚ÜíTX)**.
-3. **Driver** ‚Äî the audio backend for the cable (default usually works).
-4. **Output device** ‚Äî the cable's **input side** (e.g. "CABLE Input"):
+1. **Settings ? Audio ? Virtual Audio Cable (VAC1)**.
+2. Tick **Enable VAC1 (RX?PC and PC?TX)**.
+3. **Driver** ó the audio backend for the cable (default usually works).
+4. **Output device** ó the cable's **input side** (e.g. "CABLE Input"):
    where Lyra sends RX audio.
 5. Set **RX gain** so the program's level meter sits in its happy range.
 6. In the program, set its **audio input** to the cable's **output side**
    (e.g. "CABLE Output").
 
 There's an option to auto-enable VAC1 when you switch to a digital mode.
-VAC1 also carries **PC ‚Üí TX** (covered in *Setting up your mic input*).
+VAC1 also carries **PC ? TX** (covered in *Setting up your mic input*).
 
 > **Both ends, or neither.** VAC1 is one two-way stream carrying *both*
-> RX‚ÜíPC and PC‚ÜíTX. It opens both directions together, so if the **Input
-> device** (PC‚ÜíTX side) is missing or held by another app, the whole cable
-> fails to open ‚Äî you lose RX‚ÜíPC audio *too*, not just transmit. If digital
+> RX?PC and PC?TX. It opens both directions together, so if the **Input
+> device** (PC?TX side) is missing or held by another app, the whole cable
+> fails to open ó you lose RX?PC audio *too*, not just transmit. If digital
 > RX suddenly goes silent, check that **both** the VAC Input and Output
-> devices in Settings ‚Üí Audio are set to real, free devices (Lyra logs
+> devices in Settings ? Audio are set to real, free devices (Lyra logs
 > "VAC off this session" when the open fails). Close any app holding the
 > cable and re-enable VAC1.
 
 **Latency (for fast ARQ modes like VarAC).** Two controls tune how much
 buffering the cable carries:
 
-- **Buffer size** ‚Äî the audio block (smaller = lower latency, more CPU, less
+- **Buffer size** ó the audio block (smaller = lower latency, more CPU, less
   dropout margin). 2048 is the safe default for SSB/voice.
-- **Latency** ‚Äî the ring‚Äëbuffer depth in each direction.
+- **Latency** ó the ring-buffer depth in each direction.
 
-For a quick‚Äëturnaround digital mode (VarAC and other ARQ modes), a smaller
-buffer + lower latency shaves the TX‚ÜîRX turnaround. Keep the latency above
-roughly **2√ó the buffer‚Äëblock time** or the ring underflows. Use the live
-**Monitor** line below the controls ‚Äî it shows ring fill % plus
+For a quick-turnaround digital mode (VarAC and other ARQ modes), a smaller
+buffer + lower latency shaves the TX?RX turnaround. Keep the latency above
+roughly **2◊ the buffer-block time** or the ring underflows. Use the live
+**Monitor** line below the controls ó it shows ring fill % plus
 overflow/underflow per direction; drop the latency until the over/underflow
 counters just start to climb, then back off one step.
 
 Both values are **saved with the profile** (schema v5), so a tight VarAC
-profile and a fat, safe SSB profile each keep their own latency posture ‚Äî
+profile and a fat, safe SSB profile each keep their own latency posture ó
 switching profiles switches the whole VAC setup with them.
 
 ### Hearing your own transmit
@@ -2181,11 +2232,11 @@ sidetone level (separate from MON TX).
   sure the plug is in the *radio's* jack.
 - **Too quiet at full Vol:** add gain on **AF**.
 - **Clicks/dropouts on a PC device:** that's the two-clock bridge under
-  load ‚Äî try a different backend of the same device under **Out**, close
+  load ó try a different backend of the same device under **Out**, close
   heavy audio apps, or switch to the HL2 jack (which avoids it entirely).
 - **One side only:** centre the **Bal** slider.
-- **A digital app can't hear the radio:** *TCI* ‚Äî confirm the TCI server is
-  on and the app is set to TCI on the right port; *VAC* ‚Äî Lyra's Output
+- **A digital app can't hear the radio:** *TCI* ó confirm the TCI server is
+  on and the app is set to TCI on the right port; *VAC* ó Lyra's Output
   device must be the cable's *input* side and the app's input the cable's
   *output* side (a matched pair); nudge **RX gain**.
 
@@ -2193,65 +2244,65 @@ sidetone level (separate from MON TX).
 
 ## Setting up your mic input
 
-*TX audio source ‚Äî the radio's codec mic, a PC mic, or digital-mode audio.*
+*TX audio source ó the radio's codec mic, a PC mic, or digital-mode audio.*
 
-Lyra lets you choose what drives the transmit chain, at **Settings ‚Üí TX ‚Üí
+Lyra lets you choose what drives the transmit chain, at **Settings ? TX ?
 Mic source**:
 
-- **Mic In** ‚Äî a microphone in the **Hermes Lite 2's mic jack** (its
+- **Mic In** ó a microphone in the **Hermes Lite 2's mic jack** (its
   onboard codec, AK4951 on HL2+). *The default for voice.*
-- **PC Soundcard (VAC1)** ‚Äî audio from your **PC** (a USB/headset mic, or a
+- **PC Soundcard (VAC1)** ó audio from your **PC** (a USB/headset mic, or a
   program) via a virtual audio cable.
-- **PC Soundcard (VAC2)** ‚Äî the second cable (RX2 audio; enable **SUB**).
-- **TCI (digital modes)** ‚Äî audio streamed from a digital-mode program
-  (MSHV, JTDX, WSJT-X, FLDigi‚Ä¶) over Lyra's TCI link; the mic is bypassed.
+- **PC Soundcard (VAC2)** ó the second cable (RX2 audio; enable **SUB**).
+- **TCI (digital modes)** ó audio streamed from a digital-mode program
+  (MSHV, JTDX, WSJT-X, FLDigiÖ) over Lyra's TCI link; the mic is bypassed.
   A browser voice session is separate. It does not use this picker, and
   it does not leave the desk microphone on TCI. See
-  [Settings ‚Üí Remote](#settings--remote).
+  [Settings ? Remote](#settings--remote).
 
-Only one source is live at a time ‚Äî whatever's selected goes on the air.
+Only one source is live at a time ó whatever's selected goes on the air.
 
 **Remembered per radio.** The mic source is saved **per rig**, so a
 Hermes Lite on its codec mic and a Brick on a PC mic each keep their own
-setting when you switch rigs ‚Äî set it once per radio.
+setting when you switch rigs ó set it once per radio.
 
 **No usable mic jack? (some Brick / ANAN setups)** Not every rig has a mic
-jack you can use ‚Äî for example a Brick whose RX audio already runs over the
+jack you can use ó for example a Brick whose RX audio already runs over the
 network to your PC. For those, transmit with a **PC Soundcard (VAC1)** mic
-for voice, or **TCI (digital modes)** for FT8/etc. ‚Äî both work on any rig,
+for voice, or **TCI (digital modes)** for FT8/etc. ó both work on any rig,
 including the Brick. The "Mic In" default only applies to a radio with an
 onboard codec mic (e.g. the Hermes Lite 2's jack).
 
 **Which one:**
 
-- Voice with a mic on the radio ‚Üí **Mic In**.
-- Voice with a PC/USB mic or headset ‚Üí **PC Soundcard (VAC1)**.
-- FT8 / FT4 / RTTY / digital ‚Üí **TCI (digital modes)**.
+- Voice with a mic on the radio ? **Mic In**.
+- Voice with a PC/USB mic or headset ? **PC Soundcard (VAC1)**.
+- FT8 / FT4 / RTTY / digital ? **TCI (digital modes)**.
 
 **Watch the ALC meter while setting any source.** A little ALC action on
-peaks is good; ALC slamming hard the whole time means too much input ‚Äî back
+peaks is good; ALC slamming hard the whole time means too much input ó back
 the gain off.
 
 ### Mic In (radio's codec mic, AK4951)
 
 1. Plug your mic into the **MIC jack on the Hermes Lite 2**.
-2. **Settings ‚Üí TX ‚Üí Mic source ‚Üí Mic In**.
+2. **Settings ? TX ? Mic source ? Mic In**.
 3. Key into a dummy load, speak at your normal level, and raise **Mic
    Gain** until the **ALC** meter just flicks on voice peaks.
 4. If your mic is genuinely weak, tick **Mic Boost (+20 dB hardware, codec
-   mic only)** ‚Äî the HL2 codec's analog preamp ‚Äî then fine-trim with Mic
+   mic only)** ó the HL2 codec's analog preamp ó then fine-trim with Mic
    Gain. *(Mic Boost only affects the codec mic; it does nothing for PC or
    TCI sources.)*
 
-### PC Soundcard (VAC1) ‚Äî a PC/USB mic
+### PC Soundcard (VAC1) ó a PC/USB mic
 
 Use this when your microphone is on the computer. It rides the same
 virtual-cable bridge as digital modes (install one, e.g. VB-CABLE, if
 you're routing from another program; for a plain PC/USB mic, point VAC1's
 input straight at the mic).
 
-1. **Settings ‚Üí TX ‚Üí Mic source ‚Üí PC Soundcard (VAC1)**.
-2. **Settings ‚Üí Audio ‚Üí Virtual Audio Cable (VAC1)**: tick **Enable**,
+1. **Settings ? TX ? Mic source ? PC Soundcard (VAC1)**.
+2. **Settings ? Audio ? Virtual Audio Cable (VAC1)**: tick **Enable**,
    set **Input device** to your PC mic (or the cable's output side if
    feeding from another program), and set **TX gain** so the ALC sits
    right when you talk. **Combine input** mixes a two-channel source to
@@ -2261,20 +2312,20 @@ input straight at the mic).
 ### TCI (digital modes)
 
 For FT8/FT4/RTTY/etc., the digital program sends transmit audio to Lyra
-over TCI ‚Äî no microphone involved.
+over TCI ó no microphone involved.
 
-1. **Settings ‚Üí TX ‚Üí Mic source ‚Üí TCI (digital modes)**.
-2. **Settings ‚Üí Network** ‚Äî make sure the TCI server is enabled.
-3. In the program (MSHV / JTDX / WSJT-X / FLDigi‚Ä¶), select **TCI** and
+1. **Settings ? TX ? Mic source ? TCI (digital modes)**.
+2. **Settings ? Network** ó make sure the TCI server is enabled.
+3. In the program (MSHV / JTDX / WSJT-X / FLDigiÖ), select **TCI** and
    point it at Lyra's address + TCI port.
-4. Set levels in the **program** so Lyra's ALC shows only light action ‚Äî
+4. Set levels in the **program** so Lyra's ALC shows only light action ó
    digital wants clean, just-below-ALC drive. If it's hot, Lyra also has a
    TCI input-gain trim to tame an over-driven client.
 
 ### Setting levels (any source)
 
 Aim for voice peaks (or digital drive) to push the **ALC** into a little
-action, not pinned. Too hot (ALC slammed) = distortion/splatter ‚Äî reduce
+action, not pinned. Too hot (ALC slammed) = distortion/splatter ó reduce
 the gain (Mic Gain, VAC1 TX gain, or the digital app's level). Too cold (no
 ALC, low power) = raise it. For voice, start on a **dummy load** and use
 **MON TX** to hear your own processed audio while you dial it in.
@@ -2298,59 +2349,59 @@ ALC, low power) = raise it. For voice, start on a **dummy load** and use
 ## First voice setup (SSB / AM / FM)
 
 New to the radio and just want to **talk**? This is the short, no-jargon
-path to your first voice contact. It covers the phone modes ‚Äî **SSB**
+path to your first voice contact. It covers the phone modes ó **SSB**
 (USB/LSB), **AM**, and **FM**. The audio wiring is the **same for all
-three** ‚Äî you just pick the mode you're operating. (Digital modes like FT8
-use a different path ‚Äî see *Digital modes over TCI / VAC*.)
+three** ó you just pick the mode you're operating. (Digital modes like FT8
+use a different path ó see *Digital modes over TCI / VAC*.)
 
-**Start with one question ‚Äî where are your microphone and headphones/speaker
+**Start with one question ó where are your microphone and headphones/speaker
 plugged in?**
 
-- Into the **radio** (it has a MIC jack and a PHONES jack on the box) ‚Üí
+- Into the **radio** (it has a MIC jack and a PHONES jack on the box) ?
   **Path A**.
-- Into your **computer** (USB headset, a PC mic, PC speakers) ‚Üí **Path B**.
+- Into your **computer** (USB headset, a PC mic, PC speakers) ? **Path B**.
 
 Follow only your path.
 
-### Path A ‚Äî mic & headphones plugged into the radio  ‚úÖ simplest
+### Path A ó mic & headphones plugged into the radio  ? simplest
 
-This needs an **HL2+ / AK4951** ‚Äî the version with audio jacks on the box.
+This needs an **HL2+ / AK4951** ó the version with audio jacks on the box.
 Nothing touches Windows sound settings.
 
 1. Plug your headphones or speaker into the radio's **PHONES** jack.
 2. Plug your microphone into the radio's **MIC** jack.
-3. **Settings ‚Üí Audio ‚Üí Out = "HL2 audio jack (AK4951)"**.
-4. **Settings ‚Üí TX ‚Üí Mic source = "Mic In"**. If people say you're quiet,
+3. **Settings ? Audio ? Out = "HL2 audio jack (AK4951)"**.
+4. **Settings ? TX ? Mic source = "Mic In"**. If people say you're quiet,
    tick **Mic Boost (+20 dB)**.
-5. Pick your mode and frequency ‚Äî SSB (**USB** above 10 MHz, **LSB** below),
+5. Pick your mode and frequency ó SSB (**USB** above 10 MHz, **LSB** below),
    or **AM** / **FM** as the band or net calls for.
-6. Hold your mic **PTT** (or a foot switch, or click **MOX**) and talk ‚Äî
+6. Hold your mic **PTT** (or a foot switch, or click **MOX**) and talk ó
    watch the **MIC** meter move as you speak. That means it's hearing you.
 
-### Path B ‚Äî mic & headphones plugged into the computer
+### Path B ó mic & headphones plugged into the computer
 
 Works on any HL2 or HL2+.
 
 **Hearing the radio (RX):**
 
-1. **Settings ‚Üí Audio ‚Üí Out =** your PC speakers/headset (pick your Windows
+1. **Settings ? Audio ? Out =** your PC speakers/headset (pick your Windows
    playback device from the list).
 
-**Talking (TX) ‚Äî through a computer microphone:**
+**Talking (TX) ó through a computer microphone:**
 
-2. Know which kind of mic you have ‚Äî both appear in Windows as an **input
+2. Know which kind of mic you have ó both appear in Windows as an **input
    device**:
    - a **USB** microphone or USB headset shows up as its own device;
    - an **analog** mic in the PC's pink MIC jack, or into a sound-card / USB
      interface input, shows up as that card's *Microphone* / line-in.
-3. **Set the mic up in Windows first** ‚Äî Lyra can't fix a mic Windows can't
-   hear. In **Windows ‚Üí Settings ‚Üí Sound ‚Üí Input**, choose that microphone
+3. **Set the mic up in Windows first** ó Lyra can't fix a mic Windows can't
+   hear. In **Windows ? Settings ? Sound ? Input**, choose that microphone
    and set its **mic level** to a usable value (not muted, not maxed). Many
    mics ship muted or at 0; some USB mics/headsets also have their own
-   manufacturer app or a hardware volume/mute ‚Äî check it. Speak and confirm
+   manufacturer app or a hardware volume/mute ó check it. Speak and confirm
    the Windows input bar moves.
-4. Point Lyra at it ‚Äî **Settings ‚Üí TX ‚Üí Mic source = "PC Soundcard (VAC1)"**,
-   then **Settings ‚Üí Audio ‚Üí VAC1**:
+4. Point Lyra at it ó **Settings ? TX ? Mic source = "PC Soundcard (VAC1)"**,
+   then **Settings ? Audio ? VAC1**:
    - tick **Enable VAC1**
    - **Auto-enable for digital** **off** (if that is on, USB/LSB **stops**
      VAC and you get no PC mic)
@@ -2360,7 +2411,7 @@ Works on any HL2 or HL2+.
      (RX already goes through **Out**; do not pick the headset twice)
    - tick **Combine input (mono)** if the headset is stereo
 5. Dummy load. **Enable PA** / Drive above 0. USB or LSB. Click **MOX**
-   and talk ‚Äî watch the **MIC** meter (not watts) move. No movement ‚Üí
+   and talk ó watch the **MIC** meter (not watts) move. No movement ?
    Windows mic (step 3) or the VAC Input device. **MON TX** on, raise
    **Monitor**; you should hear yourself in the headset.
 
@@ -2374,44 +2425,48 @@ for this.
 ## Display panel
 
 The handful of spectrum/waterfall controls you reach for most often, one
-click away instead of buried in Settings. These mirror **Settings ‚Üí
-Visuals** ‚Äî change them in either place and both stay in sync. The panel
+click away instead of buried in Settings. These mirror **Settings ?
+Visuals** ó change them in either place and both stay in sync. The panel
 is laid out in old Lyra's three-row arrangement:
 
-- **Zoom** ‚Äî magnify the panadapter around center: a preset combo
-  (**1√ó / 2√ó / 4√ó / 8√ó / 16√ó**) plus a fine slider and a live "N.Nx"
+- **Zoom** ó magnify the panadapter around center: a preset combo
+  (**1◊ / 2◊ / 4◊ / 8◊ / 16◊**) plus a fine slider and a live "N.Nx"
   readout. Zooming in narrows the displayed span so you can pull a single
   signal apart.
-- **Panafall** ‚Äî the step the mouse wheel tunes by when you scroll over
-  the panadapter/waterfall (**1 Hz ‚Ä¶ 100 kHz**). This is your coarse
+- **Panafall** ó the step the mouse wheel tunes by when you scroll over
+  the panadapter/waterfall (**1 Hz Ö 100 kHz**). This is your coarse
   band-skim step, separate from the fine VFO step on the Tuning panel.
-  **Snap VFO wheel to Step** (**Settings ‚Üí Hardware ‚Üí Navigation**,
+  **Snap VFO wheel to Step** (**Settings ? Hardware ? Navigation**,
   default off) lands the first wheel notch on this grid.
-- **Exact / 100 Hz** ‚Äî how a panadapter **click/drag** lands:
-  - **Exact** ‚Äî go to where you clicked, snapped to the **Panafall step**
+- **Exact / 100 Hz** ó how a panadapter **click/drag** lands:
+  - **Exact** ó go to where you clicked, snapped to the **Panafall step**
     above. With Panafall = 1 Hz that's truly exact; set it to 10/50 Hz
     (or higher) and clicks snap to that grid. The RX1 readout shows the
     full resolved frequency.
-  - **100 Hz** ‚Äî quantize every click/drag/wheel tune to the nearest
+  - **100 Hz** ó quantize every click/drag/wheel tune to the nearest
     100 Hz, regardless of the Panafall step.
 
-  (At low zoom the panadapter is pixel-limited ‚Äî each pixel can be tens
-  of Hz wide ‚Äî so to actually land on a 1 Hz boundary, zoom in or use the
+  (At low zoom the panadapter is pixel-limited ó each pixel can be tens
+  of Hz wide ó so to actually land on a 1 Hz boundary, zoom in or use the
   Tuning panel's fine step.)
-- **Spec** ‚Äî spectrum frame rate (how many times per second the panadapter
+- **Spec** ó spectrum frame rate (how many times per second the panadapter
   redraws).
-- **WF** ‚Äî waterfall scroll rate (history rows per second).
-- **Peak Hold** ‚Äî how the [peak markers](#peak-markers) behave:
-  - **Off** ‚Äî no peak markers.
-  - **Live** ‚Äî markers ride the current spectrum.
-  - **1 / 2 / 5 / 10 / 30 s** ‚Äî hold each peak for that long, then fade.
-  - **Hold** ‚Äî peaks never fade until you press **Clear**.
-- **Decay** ‚Äî how fast held peaks fade once their hold time is up:
+- **WF** ó waterfall scroll rate (history rows per second).
+- **Peak Hold** ó how the [peak markers](#peak-markers) behave:
+  - **Off** ó no peak markers.
+  - **Live** ó markers ride the current spectrum.
+  - **1 / 2 / 5 / 10 / 30 s** ó hold each peak for that long, then fade.
+  - **Hold** ó peaks never fade until you press **Clear**.
+- **Decay** ó how fast held peaks fade once their hold time is up:
   **Fast / Med / Slow** (only matters in the timed modes).
-- **Clear** ‚Äî wipe the held peaks and start fresh (handy in **Hold** mode).
+- **Clear** ó wipe the held peaks and start fresh (handy in **Hold** mode).
 
-The look-and-feel settings ‚Äî palettes, smoothing, glow, gridline, peak
-style/color, noise floor ‚Äî live in **Settings ‚Üí Visuals**. Those apply
+Hover any of these controls (or the row name) and the
+[parked Help balloon](#tooltips) shows a short note. It does not cover
+the slider or combo.
+
+The look-and-feel settings ó palettes, smoothing, glow, gridline, peak
+style/color, noise floor ó live in **Settings ? Visuals**. Those apply
 to **both** panes on a two-converter radio. **SUB RX floor / ceiling**
 is the extra Visuals pair for the second pane.
 
@@ -2419,39 +2474,39 @@ is the extra Visuals pair for the second pane.
 
 ## Meter panel
 
-A GPU-drawn **RX / TX meter** with four looks ‚Äî pick with the small
+A GPU-drawn **RX / TX meter** with four looks ó pick with the small
 **Arc | Bar | Ladder | Lyra** toggle in the panel's top-right corner
 (your choice is remembered):
 
-- **Horizon Arc** (default) ‚Äî a sweep dial against a fixed, calibrated
-  S-scale. The fill climbs through colour zones (cyan ‚Üí green ‚Üí amber ‚Üí
+- **Horizon Arc** (default) ó a sweep dial against a fixed, calibrated
+  S-scale. The fill climbs through colour zones (cyan ? green ? amber ?
   red over S9) with a glowing "comet head" at the current level, a thin
   **peak-hold** pip that holds then fades, and a faint **history trail**
   in the dial's belly showing the last few seconds (handy for watching
   QSB / a station rising). Big **S-unit** readout in the centre with the
   **dBm** and **SNR** lines beneath.
-- **Plasma Bar** ‚Äî a continuous level bar through the same colour zones,
+- **Plasma Bar** ó a continuous level bar through the same colour zones,
   with a bright leading edge, peak-hold cap, a glass reflection beneath,
   and the readout (S-units / dBm / SNR) along the top.
-- **Vertical Ladder** ‚Äî a compact multi-source column that shows several
+- **Vertical Ladder** ó a compact multi-source column that shows several
   readouts at once as labelled bars (e.g. PWR / SWR / ALC together on
-  transmit) instead of one big primary readout ‚Äî handy when you want to
+  transmit) instead of one big primary readout ó handy when you want to
   watch the whole picture at a glance.
-- **Sonar** ‚Äî PPI with a compass ring. The return rides the sweep all the
-  way round (afterglow of the last rotation). Same 0‚Ä¶1 as Arc. Replaces
+- **Sonar** ó PPI with a compass ring. The return rides the sweep all the
+  way round (afterglow of the last rotation). Same 0Ö1 as Arc. Replaces
   the earlier Radar face (saved style 3 becomes Sonar).
-- **Helios** ‚Äî sun plus a planet row on the **same 0‚Ä¶1** as Arc. On RX,
-  Earth holds S5‚ÄìS7, Jupiter is S9+, Saturn +15, Uranus +30, Pluto a
+- **Helios** ó sun plus a planet row on the **same 0Ö1** as Arc. On RX,
+  Earth holds S5ñS7, Jupiter is S9+, Saturn +15, Uranus +30, Pluto a
   tickle at +45, wormhole at +50. On TX the planets follow the watts
-  scale (rated max in Settings ‚Üí Meter); a small **MIC ¬∑ ALC ¬∑ GAIN**
+  scale (rated max in Settings ? Meter); a small **MIC ∑ ALC ∑ GAIN**
   line (cyan / green / red, no bars) sits under the poster. The bottom
-  readout is **TX PWR**, watts, **SWR** (`1.12:1`, or `‚Äî` below usable
+  readout is **TX PWR**, watts, **SWR** (`1.12:1`, or `ó` below usable
   power), then the planet name (e.g. WORMHOLE). SWR is green under 1.5,
   gold from 1.5, red at 2.0 and up. The big S / watts number stays.
-- **Cluster** ‚Äî cockpit arc of lamps plus segmented bars for the Ladder
+- **Cluster** ó cockpit arc of lamps plus segmented bars for the Ladder
   stack (S / NF / SNR on RX; PWR and the TX rows on TX). Theme cyan.
 
-Both styles also carry an optional **max-peak marker** ‚Äî a second, **red**
+Both styles also carry an optional **max-peak marker** ó a second, **red**
 "high-water mark" that latches the highest level reached and falls back
 *gently*, so a fleeting DX or QSB crest stays readable long after the fast
 yellow peak pip has dropped. The fast pip tracks recent activity; the red
@@ -2464,7 +2519,7 @@ before its gentle decay.
 
 **Separate RX / TX style (optional).** By default one style is used for
 both receive and transmit. Tick **Separate RX / TX meter style** in
-**Settings ‚Üí Meter** to use a different look on each ‚Äî for example
+**Settings ? Meter** to use a different look on each ó for example
 **Horizon Arc** while receiving and **Vertical Ladder** for a clean
 PWR/SWR read on transmit. Just like the source swap below, the style then
 changes automatically the instant you key up and back on unkey. The header
@@ -2473,28 +2528,28 @@ showing at that moment.
 
 What the meter shows:
 
-- **S-units** ‚Äî standard scale (S1‚Ä¶S9, then +20/+40/+60 dB over S9). The
-  scale follows the band: S9 = ‚àí73 dBm below 30 MHz, ‚àí93 dBm above, the
+- **S-units** ó standard scale (S1ÖS9, then +20/+40/+60 dB over S9). The
+  scale follows the band: S9 = -73 dBm below 30 MHz, -93 dBm above, the
   same convention major HF SDR software uses.
-- **dBm** ‚Äî the calibrated signal level.
-- **SNR** ‚Äî signal *above the noise floor* in dB (shows `‚Äî` when there's
+- **dBm** ó the calibrated signal level.
+- **SNR** ó signal *above the noise floor* in dB (shows `ó` when there's
   nothing above the floor). The faint band/marker on the meter is the
   current noise floor, so you can see at a glance how far a signal stands
-  out ‚Äî i.e. how readable it is, not just how strong.
+  out ó i.e. how readable it is, not just how strong.
 
 The meter reads the in-passband signal level from the DSP engine (the
 same source professional SDR software uses) and only moves while you're
-receiving (press **‚ñ∂ Start** first; it rests at S0 when idle).
+receiving (press **? Start** first; it rests at S0 when idle).
 
-> **Calibration:** the meter taps WDSP's in-passband `RXA_S_PK` level ‚Äî
-> the standard in-passband signal-strength point ‚Äî and maps it through
-> the HF/VHF S-unit scale (S9 = ‚àí73 dBm below 30 MHz, ‚àí93 dBm above). To make the
+> **Calibration:** the meter taps WDSP's in-passband `RXA_S_PK` level ó
+> the standard in-passband signal-strength point ó and maps it through
+> the HF/VHF S-unit scale (S9 = -73 dBm below 30 MHz, -93 dBm above). To make the
 > *absolute* dBm/S reading exact, trim it once in
 > **[Meter panel](#meter-panel)**: tune to a known reference
 > (WWV, or a signal generator at a known level) and adjust the **S-meter
 > calibration** offset until it matches. With this tap the trim is only a
 > few dB. On Hermes Lite 2 the meter subtracts **LNA gain**. On Protocol 2
-> it **adds ATT** plus the model's meter offset ‚Äî never LNA, which is
+> it **adds ATT** plus the model's meter offset ó never LNA, which is
 > inert on P2. Either way the reading stays true-to-source as you (or
 > Auto) move the front end; you can calibrate at any setting.
 > The relative movement, peak-hold, SNR, and
@@ -2504,12 +2559,12 @@ receiving (press **‚ñ∂ Start** first; it rests at S0 when idle).
 > sample between ticks, so a voice peak shows instead of the quiet
 > sample that happened to land on the tick. Factory peak-hold for that
 > needle is **700 ms** if you have not saved your own
-> (`Settings ‚Üí Meter`).
+> (`Settings ? Meter`).
 >
 > **Transmit meters** are fully wired. The wire / safety / telemetry
-> set ‚Äî **PWR** (forward power, watts), **SWR** (antenna match),
+> set ó **PWR** (forward power, watts), **SWR** (antenna match),
 > **ID** (PA bias current), **VDD** (PA supply), **Temp** (HL2
-> board) ‚Äî plus the full TX-chain dynamics set that taps every
+> board) ó plus the full TX-chain dynamics set that taps every
 > stage of the modulator chain in signal-flow order:
 >
 > | Picker entry | What it shows | Unit |
@@ -2517,15 +2572,15 @@ receiving (press **‚ñ∂ Start** first; it rests at S0 when idle).
 > | **MIC** | mic peak into the modulator | dBFS |
 > | **LEV** | leveler **output** level | dBFS |
 > | **LVL G** | leveler gain (how much it's boosting weak passages) | dB (typically positive) |
-> | **ALC** | ALC **output** level ‚Äî what the wire sees | dBFS |
+> | **ALC** | ALC **output** level ó what the wire sees | dBFS |
 > | **ALC G** | ALC gain reduction (how hard the limiter is working) | dB (typically negative or 0) |
-> | **ALC Œ£** | ALC_PK + ALC_GAIN ‚Äî what the wire **would** see if the ALC weren't acting | dBFS |
+> | **ALC S** | ALC_PK + ALC_GAIN ó what the wire **would** see if the ALC weren't acting | dBFS |
 >
 > All read live from the running TX chain the moment MOX engages,
-> and show "‚Äî" on RX. Each meter uses the reference's ballistic
+> and show "ó" on RX. Each meter uses the reference's ballistic
 > exactly: the DSP engine smooths internally over ~100 ms, and the
 > peak marker decays exponentially over ~500 ms (no UI-side
-> over-smoothing ‚Äî needles respond crisply to voice attack so
+> over-smoothing ó needles respond crisply to voice attack so
 > transients show their true peak). Set the active TX source (and
 > an optional secondary readout line, or a third line under that)
 > in **[Meter panel](#meter-panel)**. The panel auto-swaps from
@@ -2533,7 +2588,7 @@ receiving (press **‚ñ∂ Start** first; it rests at S0 when idle).
 > you can watch what you need without manual switching.
 >
 > **On CW** the meter swaps to your TX set and shows forward power
-> too ‚Äî for keyboard/macro (console) sending and for a paddle,
+> too ó for keyboard/macro (console) sending and for a paddle,
 > straight key, or external keyer into the radio. CW keys the PA
 > at the radio's gateware (so the wire doesn't go through the
 > normal MOX path), but Lyra still flips the meter for the duration
@@ -2541,8 +2596,8 @@ receiving (press **‚ñ∂ Start** first; it rests at S0 when idle).
 >
 > **Tip for dialing in the chain:** pick **MIC** as primary +
 > **ALC G** as secondary, key the mic, and adjust Mic Gain until
-> MIC peaks land near ‚àí6 dBFS with ALC G staying under 3 dB. Want
-> to see the leveler doing its work? Pick **LVL G** ‚Äî a positive
+> MIC peaks land near -6 dBFS with ALC G staying under 3 dB. Want
+> to see the leveler doing its work? Pick **LVL G** ó a positive
 > reading means the leveler is boosting a quiet passage to keep
 > your modulator level consistent.
 >
@@ -2550,71 +2605,71 @@ receiving (press **‚ñ∂ Start** first; it rests at S0 when idle).
 > multiband compressor + speech enhancements + parametric EQ +
 > tube plating) lands as a Lyra-native processor before the WDSP
 > TXA chain. Its per-band activity and total gain reduction will
-> arrive as additional Meter Panel sources at that time ‚Äî picker
+> arrive as additional Meter Panel sources at that time ó picker
 > values 10/11/12 are reserved for them now.
 
 ---
 
 ## TX panel
 
-The operating-time TX controls ‚Äî a single strip across one of the
-docks. Layout (left ‚Üí right):
+The operating-time TX controls ó a single strip across one of the
+docks. Layout (left ? right):
 
 ```
-[TX]  Drive ‚îÄ‚îÄ‚óè‚îÄ‚îÄ 25 %  Mic ‚îÄ‚îÄ‚óè‚îÄ‚îÄ +10 dB     [ VOX ] [ Tune ] [ MOX ]
+[TX]  Drive --?-- 25 %  Mic --?-- +10 dB     [ VOX ] [ Tune ] [ MOX ]
 ```
 
-(The full button cluster also carries **ATT** and **Prot** lamps ‚Äî see
+(The full button cluster also carries **ATT** and **Prot** lamps ó see
 [ATT on TX](#att-on-tx-rx-adc-protection) and
 [SWR protection](#swr-protection--tx-power-limiting). All five buttons
 share one tidy size, and each lamp always reflects the true on/off state
-no matter where you changed it ‚Äî front panel or Settings.)
+no matter where you changed it ó front panel or Settings.)
 
-- **TX Drive** (slider, 0‚Äì100 %, default 0) ‚Äî how hard the HL2
+- **TX Drive** (slider, 0ñ100 %, default 0) ó how hard the HL2
   drives its on-board PA. **0 % = no carrier even with PA enabled
-  and MOX keyed.** Start LOW (5‚Äì10 %) on a dummy load; raise gradually
+  and MOX keyed.** Start LOW (5ñ10 %) on a dummy load; raise gradually
   while watching the watt-meter. **Mouse-wheel** adjusts (Shift + wheel
   = 5 % steps). Live readback to the right shows the current %.
-- **Mic Gain** (slider, ‚àí90 dB to +40 dB, default 0 dB) ‚Äî input gain
-  into the WDSP TXA modulator (PanelGain1 ‚Äî the only operator-tunable
+- **Mic Gain** (slider, -90 dB to +40 dB, default 0 dB) ó input gain
+  into the WDSP TXA modulator (PanelGain1 ó the only operator-tunable
   software gain stage in the TX chain, before the bandpass / leveler /
   ALC / everything downstream). **0 dB is WDSP unity** = no boost vs
   the raw mic signal. Typical SSB voice runs **+10 to +20 dB**; ESSB
   with headroom **+25 to +35 dB**. The range matches the reference's
-  Default TX profile (‚àí90 deep-attenuate floor, +40 ceiling), so the
+  Default TX profile (-90 deep-attenuate floor, +40 ceiling), so the
   full operating travel is preserved. **Mouse-wheel** adjusts (Shift +
   wheel = 5 dB steps). Bidirectionally bound with the spin-box in
-  **Settings ‚Üí TX ‚Üí Mic + ALC** ‚Äî moving either updates both, so you
+  **Settings ? TX ? Mic + ALC** ó moving either updates both, so you
   can adjust on the fly here or type a precise value in Settings.
-  Watch the **ALC meter** as you raise ‚Äî back off when ALC engages
+  Watch the **ALC meter** as you raise ó back off when ALC engages
   hard (more than ~3 dB of gain reduction means you're driving past
   the limiter ceiling and creating splatter risk).
-- **VOX button** (labelled **VOX off** / **VOX** / **VOX ‚óè**) ‚Äî arms
+- **VOX button** (labelled **VOX off** / **VOX** / **VOX ?**) ó arms
   **voice-operated transmit**: when armed, speaking into the mic keys
   TX and TX drops after your voice stops (see
-  [Settings ‚Üí VOX](#settings--vox-voice-operated-transmit) for the
+  [Settings ? VOX](#settings--vox-voice-operated-transmit) for the
   threshold / timing / anti-VOX knobs). Gray = off; **green = armed**
-  (listening to your mic); **red ‚óè** = keying right now on your voice.
-  Click to arm / disarm ‚Äî bidirectional with the Settings ‚Üí VOX tab.
+  (listening to your mic); **red ?** = keying right now on your voice.
+  Click to arm / disarm ó bidirectional with the Settings ? VOX tab.
   VOX keys **voice modes only** (never CW), and **never overrides a
   manual or foot-switch key**. Clicking it off is an **instant kill**:
   it drops a VOX-held transmission immediately. Default OFF.
-- **Tune button** (labelled **Tune**) ‚Äî single-click gesture: arms a
+- **Tune button** (labelled **Tune**) ó single-click gesture: arms a
   1 kHz **tune carrier**
   AND keys MOX in one click. Click again to release MOX; the carrier
   auto-disarms on the next MOX-off edge for any reason (your click,
   the safety timeout, the FSM unwinding). When armed the button
   border glows amber. Carrier power follows the **Tune drive mode** you
-  pick in [Settings ‚Üí TX](#settings--tx-mic--alc-tr-sequencing--cos-fade)
-  (your TX Drive slider, a separate tune slider, or a fixed value ‚Äî see
+  pick in [Settings ? TX](#settings--tx-mic--alc-tr-sequencing--cos-fade)
+  (your TX Drive slider, a separate tune slider, or a fixed value ó see
   there), and is always held to your **Max TX drive** ceiling.
-- **MOX button** ‚Äî the keying button. Funnels through Lyra's TR-
+- **MOX button** ó the keying button. Funnels through Lyra's TR-
   sequenced FSM (the same one your **space-bar momentary** uses when
   no text widget has focus). Goes **bold red** the instant the wire-
   MOX bit settles after the TR-delay window. A short tap shorter
-  than the TR-delay (‚âà 65 ms by default) still flashes the button
+  than the TR-delay (ò 65 ms by default) still flashes the button
   **orange** for ~220 ms so you get visual feedback that your press
-  registered ‚Äî even if the FSM cancelled mid-keydown.
+  registered ó even if the FSM cancelled mid-keydown.
 
 What the button colours mean, at a glance:
 
@@ -2622,7 +2677,7 @@ What the button colours mean, at a glance:
 |---|---|
 | Gray | Idle (RX) |
 | **Orange flash** (~220 ms) | You just pressed; wire-MOX hasn't settled yet |
-| **Bold red** | Wire-MOX bit is high ‚Äî radio is keyed, RF flowing if PA + Drive permit |
+| **Bold red** | Wire-MOX bit is high ó radio is keyed, RF flowing if PA + Drive permit |
 
 TUN is a strict superset of MOX for tune-up: it does what MOX does
 PLUS injects the 1 kHz tune carrier. Use **MOX** when you want the
@@ -2633,21 +2688,21 @@ external watt-meter / bias-tune an external amp.
 
 > **Both buttons honour the safety knobs.** They route through the
 > same FSM that respects the **TR-sequencing delays** (see
-> [Settings ‚Üí TX](#settings--tx-mic--alc-tr-sequencing--cos-fade)) and the
+> [Settings ? TX](#settings--tx-mic--alc-tr-sequencing--cos-fade)) and the
 > **PA Enable** safety gate (see
-> [Settings ‚Üí Hardware ‚Üí Transmit](#transmit-pa-enable--safety-timeout--hardware-ptt)).
-> Carrier amplitude follows the **cos¬≤ fade envelope** on every
-> keydown and keyup ‚Äî no hard step, no click.
+> [Settings ? Hardware ? Transmit](#transmit-pa-enable--safety-timeout--hardware-ptt)).
+> Carrier amplitude follows the **cos≤ fade envelope** on every
+> keydown and keyup ó no hard step, no click.
 
 > **PA Enable is separate from MOX.** With PA disabled, keying MOX
 > or TUN gives you the relay click + the wire-MOX state but **zero
 > RF** (the gateware PA bias never engages). This is the safe state
-> for first-time bench work ‚Äî leave PA off until you're confident
+> for first-time bench work ó leave PA off until you're confident
 > in your Drive setting, fade defaults, and amp configuration.
 
-> **Foot switch / hand-mic PTT** ‚Äî the HL2's hardware PTT-input pin
+> **Foot switch / hand-mic PTT** ó the HL2's hardware PTT-input pin
 > is supported via an opt-in checkbox in
-> [Settings ‚Üí Hardware ‚Üí Transmit](#transmit-pa-enable--safety-timeout--hardware-ptt).
+> [Settings ? Hardware ? Transmit](#transmit-pa-enable--safety-timeout--hardware-ptt).
 > Default OFF for safety; tick it after a quick bench check on your
 > specific HL2 unit.
 
@@ -2656,27 +2711,27 @@ external watt-meter / bias-tune an external amp.
 ## Waterfall ID (TX callsign courtesy ID)
 
 Lyra can paint your callsign as a small image in the top of your
-transmitted SSB waterfall ‚Äî a **courtesy ID** the receiving station can
+transmitted SSB waterfall ó a **courtesy ID** the receiving station can
 read on their own waterfall. It's a visual nicety, not a substitute for
 identifying by voice.
 
 - **Arm it** with the **WF-ID** chip (top toolbar, **Options** group).
   Armed (amber) = it sends one ID now and then repeats every N minutes.
-- **Set it up** on the **TX panel ‚Üí Waterfall ID** section: the repeat
-  **interval**, the **Level** (how strong the image is in the passband ‚Äî
+- **Set it up** on the **TX panel ? Waterfall ID** section: the repeat
+  **interval**, the **Level** (how strong the image is in the passband ó
   keep it low so it doesn't dominate your audio), and a manual **Send**
   button for a one-shot ID.
 - **USB/LSB voice only.** In digital modes your call is already in the
   payload, so WF-ID is disabled there.
-- **Ham bands only.** The chip is dead ‚Äî and the ID can never fire, from
-  any tune source ‚Äî anywhere **outside an amateur allocation for your band
-  plan** (Settings ‚Üí Hardware region). So 11m / CB and, say, a US ham who
+- **Ham bands only.** The chip is dead ó and the ID can never fire, from
+  any tune source ó anywhere **outside an amateur allocation for your band
+  plan** (Settings ? Hardware region). So 11m / CB and, say, a US ham who
   spins onto **7.310** (the 41m broadcast band) can't raster a callsign
   where it doesn't belong. The check follows your **region** (US / IARU-R1
   / R3), so it uses the right band edges.
 - **Safe by design.** It re-arms **OFF** every session (so it can never
   auto-key on a fresh launch), and any band-edge crossing or mode change
-  disarms it ‚Äî a courtesy ID can't carry over into a context you didn't
+  disarms it ó a courtesy ID can't carry over into a context you didn't
   intend.
 
 > Right-click the **WF-ID** chip for this help; the same goes for **CTUN**.
@@ -2692,23 +2747,23 @@ the on-air signal is cleaner (less IMD). It is **not** a power booster.
 **Hardware.** Hermes Lite 2 / 2+ needs the **PureSignal coupler mod**
 on that radio. BrickSDR2 uses the radio's Protocol-2 feedback path
 (ADC0 pad). **Do not** turn this on unless that hardware is actually
-installed ‚Äî without a coupler you get garbage feedback and a worse
+installed ó without a coupler you get garbage feedback and a worse
 signal.
 
 **PS jack vs MAP RX2.** Plug the sampler return into the Brick3 rear
 **PS** jack. Lyra already uses that port when PureSignal is on. There
 is **no** Internal/EXT1 switch (Thetis does not have one either).
 MAP **RX2** is a receive jack, not the PS coupler. Do not retune MAP
-to ‚Äúfix‚Äù PureSignal.
+to ìfixî PureSignal.
 
 **Dummy load first.** Bring PS up into a **dummy load**, not the
 antenna. You need enough RF for the coupler to see (on a bare HL2 that
-is often **more than 2‚Äì3 W** ‚Äî typically closer to **5‚Äì8 W** / high
+is often **more than 2ñ3 W** ó typically closer to **5ñ8 W** / high
 drive).
 
 **Kill-test (before any antenna).** While keyed with PS armed into the
 dummy, force-kill Lyra (`taskkill /F` on `lyra.exe` / `python` is not
-the app ‚Äî kill **lyra.exe**). Confirm PA current / wattmeter **drops**
+the app ó kill **lyra.exe**). Confirm PA current / wattmeter **drops**
 within a few seconds. That proves the radio will not sit keyed if the
 PC dies.
 
@@ -2716,98 +2771,105 @@ PC dies.
 
 | Surface | What it is |
 |---|---|
-| **Settings ‚Üí TX** | **Attestation** checkbox (default **off**). Tick only if **this** radio has the coupler. Until then Arm stays inert. |
-| Header **Options ‚Üí PureSignal** | Opens the compact **PURESIGNAL** dock |
-| Header **Options ‚Üí Amp View** | Opens the **AMP VIEW** plot (last two chips on the Options row) |
+| **Settings ? TX** | **Coupler installed** (default **off**). First **ON** on the PureSignal dock sets this for you, same as Thetis. Uncheck to disable PS on a radio with no tap. Drive / watts cap / ATT-on-TX stay separate. |
+| Header **Options ? PureSignal** | Opens the compact **PURESIGNAL** dock |
+| Header **Options ? Amp View** | Opens the **AMP VIEW** plot (last two chips on the Options row) |
 | PureSignal dock **2-tone** | Two equal tones that **key MOX**. Same generator as the TX dock. Average power reads about half of TUN. |
-| PureSignal dock **Voice** | Male-voice shaped noise that **keys MOX**. The level spin next to it is **‚àí12 to +3 dB**. |
+| PureSignal dock **Voice** | Male-voice shaped noise that **keys MOX**. The level spin next to it is **-12 to +3 dB**. |
 
 ### Modes that force PureSignal off
 
-The **ON / Arm** chip follows the **focused** Mode combo (the VFO you
+The **ON** chip follows the **focused** Mode combo (the VFO you
 last clicked), not only RX1. SUB on RX2 in DIGU with RX1 still USB
 still turns PS off.
 
-Your **Arm** tick is remembered. Lyra just **holds the calibrator off**
-in the modes below; leave those modes and Arm comes back if it was on.
+Your **ON** state is remembered. Lyra just **holds the calibrator off**
+in the modes below; leave those modes and ON comes back if it was on.
 
 | Mode | PureSignal |
 |---|---|
-| **USB, LSB** | Available ‚Äî this is the usual phone / ESSB path |
+| **USB, LSB** | Available ó this is the usual phone / ESSB path |
 | **AM, SAM, DSB** | Available |
-| **DIGU, DIGL, DRM** | **Forced off** ‚Äî data / AFSK (PS can raise IMD) |
-| **CWL, CWU** | **Forced off** ‚Äî keyed CW; HL2 also uses CW state bits, not a voice envelope |
-| **FM** | **Forced off** ‚Äî constant-envelope; nothing for the coupler to linearize |
+| **DIGU, DIGL, DRM** | **Forced off** ó data / AFSK (PS can raise IMD) |
+| **CWL, CWU** | **Forced off** ó keyed CW; HL2 also uses CW state bits, not a voice envelope |
+| **FM** | **Forced off** ó constant-envelope; nothing for the coupler to linearize |
 
-**FM RPT** is still FM ‚Äî PS stays off. This list is **not** the same as
+**FM RPT** is still FM ó PS stays off. This list is **not** the same as
 TX-rack auto-bypass: the rack greys out in **DIGU / DIGL / CW**; **FM**
 still uses the mic rack, but PureSignal stays off.
 
 ### Compact PureSignal dock
 
-- **ON / Arm** ‚Äî arms the calibrator. The coupler path is live only
-  while **MOX is also on** and the focused mode is **not** on the
-  lock-out list above. The chip goes **off** in those modes even if
-  Arm is still ticked in Settings.
-- **2-tone** ‚Äî two equal tones into the transmit chain, and it keys
+Header **Options ? PureSignal** opens a **floating** strip. Where you
+put it **and how large you make it** are remembered when you close the
+chip or Lyra (same as Amp View and Diversity).
+
+- **ON** ó arms the calibrator (Thetis / DeskHPSDR one-switch). First
+  ON also records **Settings ? TX** coupler installed. The coupler
+  path is live only while **MOX is also on** and the focused mode is
+  **not** on the lock-out list above. The chip goes **off** in those
+  modes even if ON is still remembered. Uncheck the coupler box to
+  fully disable PS.
+- **2-tone** ó two equal tones into the transmit chain, and it keys
   MOX. Peak power matches TUN; the wattmeter reads **average**, so
-  expect about half the TUN reading (18‚Äì20 W TUN is often 8‚Äì11 W of
+  expect about half the TUN reading (18ñ20 W TUN is often 8ñ11 W of
   2-tone). Click again to unkey. The same button is on the TX dock.
-- **Voice** ‚Äî continuous noise shaped like a male voice: most of the
+- **Voice** ó continuous noise shaped like a male voice: most of the
   energy from about **300 Hz to 1 kHz**, consonants falling off through
   **3 kHz**. The transmit filter still sets the occupied width. It
   keys MOX. Click again to unkey. **Voice** is only on this dock.
   Only one of TUN, 2-tone, and Voice runs at a time; clicking another
   switches the generator without you having to unkey first. All three
   drop when MOX drops. Voice does **not** stay armed across restarts.
-- **Voice level** ‚Äî the spin beside **Voice**, **‚àí12 to +3 dB**.
-  **0** is a normal loud level. **+3** is the top. **‚àí12** is quiet.
+- **Voice level** ó the spin beside **Voice**, **-12 to +3 dB**.
+  **0** is a normal loud level. **+3** is the top. **-12** is quiet.
   The number is remembered. A continuous noise has no speech pauses,
-  so average PA power is higher than talking ‚Äî keep key-downs **short**,
+  so average PA power is higher than talking ó keep key-downs **short**,
   and use a **dummy load**. The wattmeter still stays under a full TUN
   carrier, because TUN is one full-scale tone and Voice is a shaped
   band. If the reading is only a couple of watts, turn the spin up.
-- **SUB** ‚Äî if Dual-RX was on, Lyra **pauses SUB for the keyed PS
+- **SUB** ó if Dual-RX was on, Lyra **pauses SUB for the keyed PS
   window** so DDC0/DDC1 can carry TX + feedback. Your saved SUB
   preference is **not** flipped off in Settings; SUB comes back when
   you unkey / disarm.
-- **Diversity** ‚Äî the mix drops for the same keyed window and comes
+- **Diversity** ó the mix drops for the same keyed window and comes
   back when you unkey. The ON switch stays where you left it.
-- **FB** chip ‚Äî glance **feedback level** (0‚Äì255-class count). Colour
+- **FB** chip ó glance **feedback level** (0ñ255-class count). Colour
   while armed **and** keyed:
-  - **Teal** ‚Äî too low (below 129): raise drive / coupler coupling, or
+  - **Teal** ó too low (below 129): raise drive / coupler coupling, or
     the auto-att is still hunting down.
-  - **Green** ‚Äî the working window **129‚Äì181** (aim near **~152**).
-  - **Red** ‚Äî too hot (above 181): auto-att should pad down; if it
+  - **Green** ó the working window **129ñ181** (aim near **~152**).
+  - **Red** ó too hot (above 181): auto-att should pad down; if it
     stays red, drop drive.
-  - **Muted** ‚Äî not armed+keyed (idle).
-- **ATT** chip ‚Äî the **auto-att pad** Lyra last used (dB). On **HL2**
+  - **Muted** ó not armed+keyed (idle).
+- **ATT** chip ó the **auto-att pad** Lyra last used (dB). On **HL2**
   this is the **TX step attenuator** (same writer as ATT-on-TX). On
-  **Brick** this is the **ADC0** receive pad (0‚Äì31), **not** the
+  **Brick** this is the **ADC0** receive pad (0ñ31), **not** the
   ATT-31 PROT lamp. Lyra **keeps the last pad across PTT and per TX
   band** (20 m can sit at 8 dB while 40 m stays 0) so the next key
   on that band does not re-hunt from the seed.
-- **Reset** ‚Äî restart the calibrator. Use after a stuck state, not as
+- **Reset** ó restart the calibrator. Use after a stuck state, not as
   a daily ritual. Engine chips (**st / cal / D0 / D1**) live on
   **Amp View**, not this strip. **D0/D1 both ~0** with drive up
   usually means **not enough RF into the coupler**.
 
 Auto-att only **steps** when the engine says a new calibration attempt
-happened **and** FB is outside 129‚Äì181. It should **not** slam ATT on
+happened **and** FB is outside 129ñ181. It should **not** slam ATT on
 every keyup.
 
 ### Amp View
 
-Same PS engine, bigger picture ‚Äî modeled on the usual HPSDR AmpView
-plot (live `GetPSDisp` curve).
+Same PS engine, bigger picture ó modeled on the usual HPSDR AmpView
+plot (live `GetPSDisp` curve). The floating window keeps the **size
+and place** you last used after a chip-close or a restart.
 
 - The plot **keeps moving** while you transmit (plasma-style trace).
-- **Snap** ‚Äî captures the peak marker (`GetPk`). It is **not** a
+- **Snap** ó captures the peak marker (`GetPk`). It is **not** a
   retune of SetPk. SetPk follows the radio (HL2 **0.233**, Hermes-class
   P2 / 100D / Brick3 **0.2899**, G2 **0.6121**) and is stored per-rig;
   Amp View can still nudge it. Use Snap to mark
   where the peaks sat; the plot still runs.
-- **Hold** ‚Äî **freezes the plot only**. Telemetry chips still update.
+- **Hold** ó **freezes the plot only**. Telemetry chips still update.
 - Extra chips (same GetPSInfo words as the compact dock, plus more):
   **txrx, mag, phc, phs, sln.chk, rxs, dg.cnt**, plus **FB** (same
   colour rules) and **ATT**. **sln.chk** / **dg.cnt** go **amber**
@@ -2815,20 +2877,20 @@ plot (live `GetPSDisp` curve).
 
 ### Typical dummy-load session
 
-1. Settings ‚Üí TX ‚Üí tick attestation for **this** radio.
-2. Dummy load, PA on, drive low, then raise until the wattmeter is in
-   the **5‚Äì8 W** class on a bare HL2 (Brick often wants similar or a
+1. Dummy load, PA on, drive low, then raise until the wattmeter is in
+   the **5ñ8 W** class on a bare HL2 (Brick often wants similar or a
    bit more until ADC0 auto-att settles).
-3. Stay in **USB / LSB / AM / SAM / DSB**. Open **PureSignal**, Arm **ON**.
-   (FM, CW, and DIG force Arm off ‚Äî you will not see a live coupler.)
-4. Key **Voice** or **2-tone** (or TUN / MOX + speech). **Voice**
+2. Stay in **USB / LSB / AM / SAM / DSB**. Open **PureSignal**, press **ON**.
+   (First ON records the coupler. FM, CW, and DIG force ON off ó you
+   will not see a live coupler.)
+3. Key **Voice** or **2-tone** (or TUN / MOX + speech). **Voice**
    fills the voice band and is the easier stimulus when 2-tone is
-   light on the coupler. Watch **FB** go teal ‚Üí green. **ATT** may
+   light on the coupler. Watch **FB** go teal ? green. **ATT** may
    step a few times, then hold.
-5. Open **Amp View** if you want the curve. Snap / Hold as needed.
-6. Unkey ‚Äî FB goes idle/muted; **ATT stays** at the last pad.
-7. Next keyup should land **near** the previous FB, not a full hunt.
-8. Kill-test once, then antenna when you are ready.
+4. Open **Amp View** if you want the curve. Snap / Hold as needed.
+5. Unkey ó FB goes idle/muted; **ATT stays** at the last pad.
+6. Next keyup should land **near** the previous FB, not a full hunt.
+7. Kill-test once, then antenna when you are ready.
 
 > **ANAN-7000DLE / 8000DLE / Orion MkII / Anvelina-Pro3** are in tester
 > hands. TX is not on-air validated (dummy-load arm + drive ceiling). Do
@@ -2839,9 +2901,9 @@ plot (live `GetPSDisp` curve).
 ## TX DSP rack (EQ + Speech + Combinator + Plating)
 
 Lyra ships four native, operator-tunable DSP stages that sit on the mic
-audio **before** the WDSP TXA modulator ‚Äî your own EQ, speech-conditioning,
+audio **before** the WDSP TXA modulator ó your own EQ, speech-conditioning,
 multiband-compressor and plate-reverb rack, done Lyra-native. They run in
-chain order **Speech ‚Üí EQ ‚Üí Combinator ‚Üí Plating**. Each lives in its own
+chain order **Speech ? EQ ? Combinator ? Plating**. Each lives in its own
 dockable / collapsible
 panel (show/hide from the window's dock menu; drag, float and resize like
 any Lyra panel), and your layout is saved with the rest of your window
@@ -2852,119 +2914,119 @@ state.
 Every item in the rack is **independently bypassable**, and bypass means
 exactly what you'd hope:
 
-> **When an item is OFF it leaves the mic audio untouched ‚Äî that stage's
+> **When an item is OFF it leaves the mic audio untouched ó that stage's
 > processing is skipped entirely (a true pass-through), bit-for-bit.**
 
-This matches the reference's behaviour ‚Äî its TX EQ and compressor are
+This matches the reference's behaviour ó its TX EQ and compressor are
 manual on/off, and off means "not applied." Three things to keep in mind
 so you're never surprised:
 
 - **The EQ ships ON.** Its default layout includes a gentle high-pass and
   a high-shelf that shape the audio *even at 0 dB gain*. For a genuinely
-  flat, unprocessed mic path, turn the EQ's **ON** button off ‚Äî don't just
+  flat, unprocessed mic path, turn the EQ's **ON** button off ó don't just
   zero the gains.
 - **The rack is pre-modulator.** Turning rack items off does **not**
   bypass the radio's transmit DSP: the always-on **ALC** limiter (splatter
   protection) and your selected **TX bandwidth** filter always run
-  downstream ‚Äî plus the Leveler / PHROT if you've enabled them in
-  [Settings ‚Üí TX](#settings--tx-mic--alc--leveler-tr-sequencing--cos-fade).
+  downstream ó plus the Leveler / PHROT if you've enabled them in
+  [Settings ? TX](#settings--tx-mic--alc--leveler-tr-sequencing--cos-fade).
   "Item off" means clean *through that item*, not clean *to the antenna*.
 - **Default states differ.** The **EQ ships ON**; **TX Speech, the
   Combinator and Plating ship OFF** (they materially process the audio, so
   they wait for you to enable them).
 - **Digital modes auto-bypass the whole rack.** In **DIGU / DIGL** Lyra
   automatically skips the entire native rack (EQ + Speech + Combinator +
-  Plating) so FT8 / JS8 / etc. transmit unshaped ‚Äî you don't have to switch
+  Plating) so FT8 / JS8 / etc. transmit unshaped ó you don't have to switch
   anything off. (This auto-gate is a Lyra convenience; the reference leaves
   it to you to untick manually or load a digital profile.) The panels show
-  this at a glance: in **DIGU / DIGL** ‚Äî and in **CW**, where there's no mic
-  audio to shape ‚Äî each rack panel's **ON** lamp greys out, its controls dim,
+  this at a glance: in **DIGU / DIGL** ó and in **CW**, where there's no mic
+  audio to shape ó each rack panel's **ON** lamp greys out, its controls dim,
   and an amber **"bypassed (MODE)"** hint appears in the header. It's purely
   cosmetic: your settings are untouched and the panels re-light the instant
   you return to a voice mode (USB / LSB / AM / FM).
 
-### TX EQ ‚Äî 10-band parametric
+### TX EQ ó 10-band parametric
 
 A draggable response curve over a live spectrum analyzer.
 
-- **Bands** ‚Äî drag a node to set its **frequency + gain**; **mouse-wheel**
+- **Bands** ó drag a node to set its **frequency + gain**; **mouse-wheel**
   over the selected node sets **Q** (width). Each band has a **Type** chip
   that cycles Peak / Low-shelf / High-shelf / Low-pass / High-pass /
   Bandpass / Notch. The default layout opens with a 60 Hz high-pass and a
-  high-shelf; that high-pass ‚Äî like any band ‚Äî can be dragged down to the
+  high-shelf; that high-pass ó like any band ó can be dragged down to the
   **20 Hz** frequency floor or up.
 - **Tile row** under the curve shows each band's #, type, freq and gain/Q.
   **Right-click a tile** to reset just that one band.
-- **Top bar** ‚Äî **ON** (bypass; see above) ¬∑ **Makeup** output trim
-  (¬± dB) ¬∑ **Reset** (flatten *all* bands back to their defaults) ¬∑
-  collapse ‚ñº.
-- **Analyzer behind the curve** ‚Äî the **Spec** button cycles
-  **Off ‚Üí Spectrum ‚Üí RTA** (a line/fill spectrum, or log-spaced 1/N-octave
+- **Top bar** ó **ON** (bypass; see above) ∑ **Makeup** output trim
+  (± dB) ∑ **Reset** (flatten *all* bands back to their defaults) ∑
+  collapse ?.
+- **Analyzer behind the curve** ó the **Spec** button cycles
+  **Off ? Spectrum ? RTA** (a line/fill spectrum, or log-spaced 1/N-octave
   band bars). **Acc** adds a **red peak-hold** overlay; **right-click Acc**
   for the hang preset: **Live** (tracks the instantaneous signal, no hold) /
   **Fast** / **Medium** / **Slow** / **Hold** (never decays). **B/A**
   overlays the pre-EQ ("before") trace in **white** against the post-EQ
   **cyan** so you can see exactly what the EQ did. On an HL2+ the mic codec free-
-  runs, so the analyzer animates on receive too ‚Äî you can shape your EQ
+  runs, so the analyzer animates on receive too ó you can shape your EQ
   while just listening, no need to key up (it's analysed, not
   transmitted, until you actually key).
 
-### RX EQ ‚Äî receive parametric EQ
+### RX EQ ó receive parametric EQ
 
-The receive-side twin of the TX EQ ‚Äî the **same 10-band panel and the same
+The receive-side twin of the TX EQ ó the **same 10-band panel and the same
 controls** (drag a node for frequency + gain, wheel for Q, Type chips, the
 tile row, Makeup, Reset, and the analyzer behind the curve), applied to what
-you **hear** instead of to your mic. Open it from the **RX DSP ‚Üí RX EQ** chip
+you **hear** instead of to your mic. Open it from the **RX DSP ? RX EQ** chip
 on the header strip; it pops as a movable window and your layout is
 remembered, exactly like the TX DSP panels.
 
-- **What it shapes** ‚Äî the receive audio after WDSP, so it colours the
+- **What it shapes** ó the receive audio after WDSP, so it colours the
   headphone/speaker output *and* anything bridged out (recording, VAC, a
   digital-mode app).
-- **Graph width tracks the RX bandwidth** ‚Äî the curve spans the receive
+- **Graph width tracks the RX bandwidth** ó the curve spans the receive
   passband actually in use, so the bands sit where the audio is. Change your
   RX filter width and the EQ rescales to match.
-- **ON / bypass** ‚Äî the top-bar **ON** button bypasses the RX EQ in **any**
+- **ON / bypass** ó the top-bar **ON** button bypasses the RX EQ in **any**
   mode. It additionally **auto-bypasses in the digital data modes (DIGU /
   DIGL)** so decoders always get flat audio; it stays available in CW and SSB.
-- **Separate from TX** ‚Äî the RX EQ is a standalone listening setting (its own
+- **Separate from TX** ó the RX EQ is a standalone listening setting (its own
   bands + bypass + makeup, remembered across sessions). It is **not** part of
-  a TX profile ‚Äî switching TX profiles never touches your receive EQ.
+  a TX profile ó switching TX profiles never touches your receive EQ.
 
-### TX Speech ‚Äî Noise Gate ‚Üí Auto-AGC ‚Üí De-esser
+### TX Speech ó Noise Gate ? Auto-AGC ? De-esser
 
 Three independent stages, processed in that order, each with its own
 **ON** toggle. **All three default OFF**, so the panel changes nothing
 until you enable a stage.
 
-- **Noise Gate** (first) ‚Äî gates shack background noise between words.
-  **Threshold** (default ‚àí45 dBFS), **Range/Depth** (how far it attenuates
+- **Noise Gate** (first) ó gates shack background noise between words.
+  **Threshold** (default -45 dBFS), **Range/Depth** (how far it attenuates
   when closed, default 60 dB) and **Hold** (default 120 ms). It freezes the
   Auto-AGC gain while closed so pauses don't "breathe."
-- **Auto-AGC** ‚Äî an input leveller that rides quiet and loud passages
+- **Auto-AGC** ó an input leveller that rides quiet and loud passages
   toward a target level (**Target**, **Max-gain** cap). This is distinct
   from the WDSP output **Leveler** in
-  [Settings ‚Üí TX](#settings--tx-mic--alc--leveler-tr-sequencing--cos-fade).
-- **De-esser** ‚Äî a frequency-selective compressor that tames harsh
+  [Settings ? TX](#settings--tx-mic--alc--leveler-tr-sequencing--cos-fade).
+- **De-esser** ó a frequency-selective compressor that tames harsh
   sibilance ("s" / "sh"). **Frequency** (where it listens), **Threshold**
   and **Range** (maximum ducking).
 
-### TX Combinator ‚Äî 5-band multiband compressor
+### TX Combinator ó 5-band multiband compressor
 
 The last native stage (after the EQ). It splits the mic into five bands
 with 24 dB/oct crossovers, compresses each independently, sums them, and
-optionally auto-balances the bands ‚Äî the classic "broadcast / ESSB"
+optionally auto-balances the bands ó the classic "broadcast / ESSB"
 multiband sound. **Default OFF.** Lyra does **not** expose a separate
-WDSP CFC control ‚Äî the Combinator **is** the multiband compressor.
+WDSP CFC control ó the Combinator **is** the multiband compressor.
 
-- **ON** ‚Äî engages the stage (top-bar button). Off = true pass-through.
-- **Global controls:** **Mix** (wet/dry ‚Äî 100 % = fully processed),
+- **ON** ó engages the stage (top-bar button). Off = true pass-through.
+- **Global controls:** **Mix** (wet/dry ó 100 % = fully processed),
   **Attack** / **Release**, **Ratio** (one ratio, all bands), **X-Over**
   (shifts the whole band split), and global **Thresh** / **Makeup** that
   every band rides on top of.
-- **SBC (Spectral Balance Control)** ‚Äî when engaged, automatically balances
+- **SBC (Spectral Balance Control)** ó when engaged, automatically balances
   the level *between* the bands; **Speed** sets how aggressively it works.
-- **Per-band** ‚Äî pick a band (**LOW / LO-MID / MID / HI-MID / HIGH**) and
+- **Per-band** ó pick a band (**LOW / LO-MID / MID / HI-MID / HIGH**) and
   set its **Thresh** offset and **Gain** (makeup), or switch the band off.
   The five colour-matched meters show each band's gain reduction live while
   you transmit.
@@ -2973,21 +3035,21 @@ The panel mirrors a hardware multiband processor's layout; the shipped
 default is N8SDR's own preset. It auto-bypasses in DIGU/DIGL with the rest
 of the rack.
 
-### TX Plating ‚Äî plate reverb (ESSB air)
+### TX Plating ó plate reverb (ESSB air)
 
 The last native stage (after the Combinator). A plate-class reverb for the
-ESSB "broadcast air" sound ‚Äî a subtle wet tail that adds space without
+ESSB "broadcast air" sound ó a subtle wet tail that adds space without
 washing out the voice. **Default OFF.** Bandplan-constrained operators
 (contest, crowded DX) just leave it off.
 
-- **ON** ‚Äî engages the stage. Off = true pass-through.
-- **Preset picker** ‚Äî **W5UDX** and **N8SDR** load the two ship presets
+- **ON** ó engages the stage. Off = true pass-through.
+- **Preset picker** ó **W5UDX** and **N8SDR** load the two ship presets
   (the eight reverb params); your **Mix** is left untouched (it's a
   personal wet-level).
 - **Controls:** **Pre-Delay** (gap before the tail), **Decay** (tail
   length / RT60), **Damp** (how fast the tail's highs roll off), **Size**
   (plate size), **Density** + **Diffusion** (echo smoothness), **Bass** /
-  **Treble** (wet-tail tone), and **Mix** ‚Äî the reverb amount, **capped at
+  **Treble** (wet-tail tone), and **Mix** ó the reverb amount, **capped at
   15 %** (the useful ESSB range) and shipped at **7 %**.
 
 It sits before the always-on ALC limiter, so the reverb tail is caught by
@@ -2998,40 +3060,40 @@ the limiter; it auto-bypasses in DIGU/DIGL with the rest of the rack.
 ## Voice keyer & recording
 
 The voice keyer is the phone-mode counterpart to the CW macro bank: record
-your standard messages once ‚Äî a CQ call, a contest exchange, a "please stand
-by" ‚Äî and send them on the air from a labelled button or an **F-key**. It
+your standard messages once ó a CQ call, a contest exchange, a "please stand
+by" ó and send them on the air from a labelled button or an **F-key**. It
 also doubles as a recorder for **what you hear** (RX), so you can grab a
 weak signal or an odd bit of traffic to a WAV file.
 
-Open it from the **Voice Keyer** chip in the header **Options** group ‚Äî it's
+Open it from the **Voice Keyer** chip in the header **Options** group ó it's
 a floating panel you can dock or leave floating, laid out like the CW
 console's macro chips.
 
 **Recording a message**
 
-1. Pick the source with the **Mic / RX** toggle ‚Äî **Mic** records your voice
+1. Pick the source with the **Mic / RX** toggle ó **Mic** records your voice
    through the mic (for a keyer clip), **RX** records the receiver audio
    you're listening to.
 2. Press **REC**. If you set a **record countdown** (see Settings below), the
-   button shows **‚è± 5‚Ä¶ ‚è± 4‚Ä¶** so you can get set before capture starts ‚Äî
+   button shows **? 5Ö ? 4Ö** so you can get set before capture starts ó
    click it again to cancel.
-3. Press **Stop**. The clip is saved, auto-named ("Message 1"‚Ä¶), and appears
+3. Press **Stop**. The clip is saved, auto-named ("Message 1"Ö), and appears
    as a labelled row.
 
-**Managing clips** ‚Äî each row has an edit mode (rename, assign an **F-key**,
+**Managing clips** ó each row has an edit mode (rename, assign an **F-key**,
 set a per-clip **gain** trim, or **delete** with the trash-can). **Import
 WAV** pulls in a clip you recorded elsewhere; the footer shows the storage
 folder (clips live as 48 kHz WAV in `%APPDATA%\Lyra\clips\`).
 
 **Playing a clip two ways**
 
-- **‚ñ∂ Review** plays the clip **locally** through your speakers ‚Äî it does
+- **? Review** plays the clip **locally** through your speakers ó it does
   **not** transmit. Use it to check a recording before you send it.
-- **‚ñ∂ OTA** (or the clip's **F-key** in a voice mode) **transmits** the clip.
+- **? OTA** (or the clip's **F-key** in a voice mode) **transmits** the clip.
 
-**Transmitting on the air (opt-in)** ‚Äî OTA transmit is gated behind the
+**Transmitting on the air (opt-in)** ó OTA transmit is gated behind the
 amber **Enable TX** toggle at the top of the panel, **off by default**. Until
-you arm it, the keyer can only Review locally ‚Äî so you can build and audition
+you arm it, the keyer can only Review locally ó so you can build and audition
 your clips with no risk of keying up. With it armed, a clip is injected at
 the **mic input with MOX**, so it runs your full TX DSP chain (EQ, speech,
 compression, ALC) and is **PureSignal-safe** exactly like your live voice.
@@ -3039,14 +3101,14 @@ The **Bypass DSP** toggle sends the clip as-recorded instead. The keyer keys
 with its own priority and **never overrides** a manual, foot-switch, or VOX
 key.
 
-**Gain** is adjustable three ways ‚Äî a global keyer level, the per-clip trim,
-and the input level while recording ‚Äî and the OTA level is **live while
+**Gain** is adjustable three ways ó a global keyer level, the per-clip trim,
+and the input level while recording ó and the OTA level is **live while
 you're transmitting**, so you can ride it up or down mid-message.
 
-**Recording options (Settings ‚Üí Audio ‚Üí "Voice keyer recording")**
+**Recording options (Settings ? Audio ? "Voice keyer recording")**
 
-- **Maximum length** ‚Äî caps any single recording (default **5 minutes**).
-- **Record countdown** ‚Äî **Off / 5 s / 10 s**, the "get set" timer shown on
+- **Maximum length** ó caps any single recording (default **5 minutes**).
+- **Record countdown** ó **Off / 5 s / 10 s**, the "get set" timer shown on
   the REC button.
 
 ---
@@ -3054,55 +3116,55 @@ you're transmitting**, so you can ride it up or down mid-message.
 ## Session recorder (RX audio + snapshots + MP4)
 
 Where the voice keyer grabs short clips, the **session recorder** captures a
-whole listening session ‚Äî the **receive audio** to a WAV, plus **timed
-snapshots of the panadapter/waterfall** ‚Äî into one timestamped folder. You
+whole listening session ó the **receive audio** to a WAV, plus **timed
+snapshots of the panadapter/waterfall** ó into one timestamped folder. You
 can later turn that folder into a single **MP4** where the snapshots play as a
 slideshow over the audio, handy for sharing a band opening or an unusual
 signal.
 
-**Open it from the `‚è∫ Recorder` chip in the header**, between the *RX DSP* and
+**Open it from the `? Recorder` chip in the header**, between the *RX DSP* and
 *Options* groups. Click it to pop out the **Recorder** panel (a floating tool
 window). While a recording is running, that same chip turns into a red
-**`‚óè REC hh:mm:ss`** timer so you always know at a glance that it's rolling ‚Äî
+**`? REC hh:mm:ss`** timer so you always know at a glance that it's rolling ó
 click it to reopen the panel, where **Stop** lives.
 
 **The Recorder panel**
 
-- **‚óè Rec / ‚ñ† Stop** ‚Äî start or stop a session.
+- **? Rec / ¶ Stop** ó start or stop a session.
 - The **timer** shows elapsed time.
-- **Snapshots** ‚Äî a checkbox plus a **/min** rate. Off = audio-only (no
+- **Snapshots** ó a checkbox plus a **/min** rate. Off = audio-only (no
   images). The rate also lives in Settings and stays in sync.
-- **‚öô** ‚Äî jumps to **Settings ‚Üí Recording** for the folder, limits, and the
+- **?** ó jumps to **Settings ? Recording** for the folder, limits, and the
   saved-sessions list.
 
 > **You have to be on the air to record.** Recording needs live receive
-> audio, so **Record does nothing while the radio stream is stopped** ‚Äî press
-> **‚ñ∂ Start** in the header first. (Otherwise you'd just capture silence.)
+> audio, so **Record does nothing while the radio stream is stopped** ó press
+> **? Start** in the header first. (Otherwise you'd just capture silence.)
 > RX WAV works on Protocol 1 and Protocol 2. Snapshots try a Vulkan
 > framebuffer grab first, then a screen grab, then a widget grab.
 
-### Settings ‚Üí Recording
+### Settings ? Recording
 
-- **Recordings folder** ‚Äî where sessions are saved (default
+- **Recordings folder** ó where sessions are saved (default
   `%USERPROFILE%\Lyra\Recordings`, never the install folder under Program
   Files). **Browse** to pick your own, **Default** to go back.
-- **Snapshots** ‚Äî master on/off and the capture **rate** (per minute).
-- **Auto-split** ‚Äî start a fresh audio file every **N minutes** and/or every
+- **Snapshots** ó master on/off and the capture **rate** (per minute).
+- **Auto-split** ó start a fresh audio file every **N minutes** and/or every
   **N MB** (both default **off**). Useful for very long sessions.
-- **Hard stop after** ‚Äî an automatic stop (default **10 min**). This is the
-  "did I walk away and leave it running?" guard ‚Äî set it to *off* only if you
+- **Hard stop after** ó an automatic stop (default **10 min**). This is the
+  "did I walk away and leave it running?" guard ó set it to *off* only if you
   really mean to record unattended.
-- **Storage cap** ‚Äî a ceiling on the whole recordings folder (default
+- **Storage cap** ó a ceiling on the whole recordings folder (default
   **5 GB**). When you're over it, Lyra **refuses to start a new recording**
   rather than silently deleting anything; tick **Auto-delete oldest** if you'd
   prefer a rolling "keep the newest" behaviour instead.
-- **Recorded sessions** ‚Äî a radio-button list of what you've saved (name +
+- **Recorded sessions** ó a radio-button list of what you've saved (name +
   size), with **Convert to MP4**, **Open folder**, **Rename**, and
   **Delete**. The line underneath shows how many sessions you have and how
   much of the cap they use (it turns red when you're over).
 
-**What's in a session folder** ‚Äî the raw pieces, always kept: `audio_001.wav`
-(and `_002‚Ä¶` if it split), `snap_0001.png`, `snap_0002.png`‚Ä¶ and a small
+**What's in a session folder** ó the raw pieces, always kept: `audio_001.wav`
+(and `_002Ö` if it split), `snap_0001.png`, `snap_0002.png`Ö and a small
 `session.json` that records when each snapshot was taken. The MP4 (if you make
 one) lands here too as `session.mp4`.
 
@@ -3114,7 +3176,7 @@ lines up with the audio), with the receive audio underneath. An audio-only
 session (snapshots off) exports as a `session.m4a` instead.
 
 The conversion runs **in the background at low priority as a separate
-program**, so it never interrupts your receive audio ‚Äî you can keep operating
+program**, so it never interrupts your receive audio ó you can keep operating
 while it works; a progress bar tracks it.
 
 - **It needs ffmpeg.** Lyra doesn't bundle it. Put **`ffmpeg.exe`** next to
@@ -3123,17 +3185,17 @@ while it works; a progress bar tracks it.
   download from **ffmpeg.org/download**. Until Lyra finds it, that box shows
   **"not found"** and Convert is disabled.
 - **Transmit is locked out while converting**, and Convert won't start while
-  you're transmitting ‚Äî the encoder and the radio don't fight over the moment.
+  you're transmitting ó the encoder and the radio don't fight over the moment.
 
 ### Is it legal to record?
 
-For most operators, yes ‚Äî but you own the local details. Amateur radio is an
+For most operators, yes ó but you own the local details. Amateur radio is an
 **open service** (there's no expectation of privacy on the ham bands the way
 there is on a phone call), so recording the traffic **you receive** for your
-own use ‚Äî a QSO, a band opening, a contest run ‚Äî is normal and generally fine.
+own use ó a QSO, a band opening, a contest run ó is normal and generally fine.
 Two common-sense cautions: some regions have their own rules about recording,
 and **before you publish** a recording (post a video, share a clip) it's
-courteous ‚Äî and in some places required ‚Äî to have the **consent** of the other
+courteous ó and in some places required ó to have the **consent** of the other
 operators you recorded. This isn't legal advice; when in doubt, check your
 own country's amateur regulations.
 
@@ -3144,139 +3206,139 @@ own country's amateur regulations.
 Set the mode to **CWU** or **CWL** and your tuned carrier sits on the
 marker, offset into the passband by your **CW Pitch** (the single pitch
 shared by the RX beat note, the marker, the keyed carrier, and the
-sidetone ‚Äî set it on the Tuning panel or the CW console). The HL2's
+sidetone ó set it on the Tuning panel or the CW console). The HL2's
 gateware makes the carrier envelope and the hardware sidetone; Lyra just
 tells it when to key. There are **three ways to key**:
 
-**1 ‚Äî Paddle / straight key (into the HL2 KEY jack).** The radio's
+**1 ó Paddle / straight key (into the HL2 KEY jack).** The radio's
 built-in iambic keyer reads your paddle and keys the carrier + sidetone
-on its own ‚Äî the host stays out of the timing, so it's crisp regardless
-of PC load. Speed, weight, iambic A/B, and reverse are in **Settings ‚Üí
+on its own ó the host stays out of the timing, so it's crisp regardless
+of PC load. Speed, weight, iambic A/B, and reverse are in **Settings ?
 CW**. This is also where an **external keyer or Winkeyer** goes: plug its
-**KEY output** into the HL2 KEY jack and turn **Iambic OFF** in Settings ‚Üí
-CW ‚Äî the keyer already does its own timing, so the radio passes the key
+**KEY output** into the HL2 KEY jack and turn **Iambic OFF** in Settings ?
+CW ó the keyer already does its own timing, so the radio passes the key
 straight through (leaving Iambic ON would re-key it as a paddle). A
 Winkeyer's USB/COM port is for its own config app (WK3tools, your logger),
 not Lyra.
 
-**1b ‚Äî CW key over a COM port.** If your straight key, bug, or external
+**1b ó CW key over a COM port.** If your straight key, bug, or external
 keyer's key line is wired to a **serial port pin** instead of the KEY jack,
-turn on **Settings ‚Üí CW ‚Üí "CW key over COM port"**, pick the port and the
+turn on **Settings ? CW ? "CW key over COM port"**, pick the port and the
 key line (**CTS** or **DSR**), and it keys Lyra's CW. It's off by default.
 Because a host-polled serial line adds a little timing jitter, the KEY jack
-above is the better route for a paddle or high-speed sending ‚Äî this option
+above is the better route for a paddle or high-speed sending ó this option
 is best for a straight key or a keyer that times itself.
 
-**2 ‚Äî Keyboard + macros (the CW console).** Click the **CW** chip on the
+**2 ó Keyboard + macros (the CW console).** Click the **CW** chip on the
 top toolbar to pop open the floating **CW Console** (it floats by default
-and remembers where you put it ‚Äî only open it when you want it). It works
+and remembers where you put it ó only open it when you want it). It works
 only in CWU/CWL; outside CW the send controls dim, so switch to CW first.
-The **WPM** slider sets the speed; **Esc** or the red **Stop ¬∑ Esc** button
+The **WPM** slider sets the speed; **Esc** or the red **Stop ∑ Esc** button
 aborts whatever is sending. The bottom **type-and-send** line keys a line
-live ‚Äî type and press **Enter**. Lyra also has a separate **RX CW
+live ó type and press **Enter**. Lyra also has a separate **RX CW
 decoder** panel (the **CW Dec** toolbar chip) that reads the other station
-and can drop their call straight into your macros ‚Äî see
-[Reading CW ‚Äî the RX decoder](#reading-cw--the-rx-decoder).
+and can drop their call straight into your macros ó see
+[Reading CW ó the RX decoder](#reading-cw--the-rx-decoder).
 
-The console's centerpiece is the **macro bank** ‚Äî named, click-to-send CW
+The console's centerpiece is the **macro bank** ó named, click-to-send CW
 memories:
 
-- **Send a macro** ‚Äî click its chip, *or* press its **F-key** (F1‚ÄìF12).
+- **Send a macro** ó click its chip, *or* press its **F-key** (F1ñF12).
   The F-keys work anywhere in Lyra while you're in CW (you don't have to
   click into the console first), like a contest keyer. The chip lights and
-  shows "sending‚Ä¶" until the keyed text finishes; **Esc**/**Stop** kills it.
+  shows "sendingÖ" until the keyed text finishes; **Esc**/**Stop** kills it.
 - **Defaults** ship for the common calls (CQ, CQ contest, His call, Reply,
-  Exchange, TU 73, AGN?, QRZ?). Below the **‚îÄ‚îÄ My macros ‚îÄ‚îÄ** divider is
+  Exchange, TU 73, AGN?, QRZ?). Below the **-- My macros --** divider is
   *your* space: click **+ Add macro** to build your own; they save
   automatically and survive restarts.
 - **Repeat** (the toggle + seconds box) re-sends the *last* macro you fired
-  every N seconds ‚Äî handy for calling CQ. Stop also clears Repeat.
+  every N seconds ó handy for calling CQ. Stop also clears Repeat.
 - **Edit** (top-right) flips every chip into editable **name + text**
-  fields with a delete (‚úï); click **Done** when finished.
+  fields with a delete (?); click **Done** when finished.
 
-**Tokens ‚Äî fill-in-the-blanks for your macros.** Instead of fixed text, a
+**Tokens ó fill-in-the-blanks for your macros.** Instead of fixed text, a
 macro can contain tokens in `{BRACES}` that expand when you send:
 
-- **About the contact** (from the console's **contact row** ‚Äî His call /
+- **About the contact** (from the console's **contact row** ó His call /
   Name / RST / #): `{CALL}` `{NAME}` `{RST}` `{#}`. Copy the other
-  station's call into **His call** ‚Äî type it, or grab it straight from the
-  [CW decoder](#reading-cw--the-rx-decoder) ‚Äî set RST/serial, and one
+  station's call into **His call** ó type it, or grab it straight from the
+  [CW decoder](#reading-cw--the-rx-decoder) ó set RST/serial, and one
   "Reply" macro works for every QSO. `{MYCALL}` is your own call from
-  Settings ‚Üí Hardware.
-- **Your personal tokens** ‚Äî reusable facts about *you* that you set once.
+  Settings ? Hardware.
+- **Your personal tokens** ó reusable facts about *you* that you set once.
   In **Edit** mode, under **My tokens**, add a name + value (e.g.
   `{ME}` = Rick, `{PWR}` = 25 watts, `{QTH}` = Hamilton OH, `{RIG}`,
   `{ANT}`). Then any macro using `{ME}` / `{PWR}` / `{QTH}` fills in
   automatically. (The five built-in names above are reserved.)
-- **`{LOG}` ‚Äî an *action* token, not text.** Drop `{LOG}` into a macro and
-  it is **stripped from the keyed Morse** (never sent on the air) ‚Äî instead
+- **`{LOG}` ó an *action* token, not text.** Drop `{LOG}` into a macro and
+  it is **stripped from the keyed Morse** (never sent on the air) ó instead
   it logs the current QSO to a linked **SDRLogger+** when the macro is sent.
   Put it on the end of your sign-off (`TU 73 {MYCALL} ee {LOG}`) to log as
   you say 73, or make a macro that is *only* `{LOG}` for a one-click
   "log it" button that keys nothing. It does something only when the
   **[SDRLogger+ Combo link](#sdrlogger-combo-link)** is on; otherwise it's
   harmlessly ignored.
-- **Click to insert** ‚Äî the **token palette** sits just above the send
+- **Click to insert** ó the **token palette** sits just above the send
   line. Click into a macro's text field (in Edit mode) or the send line,
-  then click a token chip to drop it in at the cursor ‚Äî no need to type the
+  then click a token chip to drop it in at the cursor ó no need to type the
   braces. Built-in tokens are **amber**, your personal ones **cyan**, and
   the **`{LOG}`** action token is **yellow** (it lights up only when your
-  cursor is in a macro's text field ‚Äî it doesn't belong on the live send
+  cursor is in a macro's text field ó it doesn't belong on the live send
   line).
 
-**3 ‚Äî From a logger over TCI.** A TCI logging/contest program can key CW
-through Lyra ‚Äî see [CW keying over TCI](#cw-keying-over-tci).
+**3 ó From a logger over TCI.** A TCI logging/contest program can key CW
+through Lyra ó see [CW keying over TCI](#cw-keying-over-tci).
 
-**Break-in (Settings ‚Üí CW):**
+**Break-in (Settings ? CW):**
 
-- **QSK** (default) ‚Äî full break-in: the gateware keys the carrier and you
+- **QSK** (default) ó full break-in: the gateware keys the carrier and you
   stay on receive *between* elements, so you hear the band right up to the
   next dit. The panadapter stays on the RX waterfall and you can watch
   your own dits/dahs land on the marker.
-- **Semi** ‚Äî the radio holds transmit through the character and drops back
+- **Semi** ó the radio holds transmit through the character and drops back
   to RX after a short hang.
-- **Manual** ‚Äî you hold a foot switch (PTT) to put the radio in transmit
+- **Manual** ó you hold a foot switch (PTT) to put the radio in transmit
   and key with your paddle inside it; release the foot switch to return to
   RX.
 
-**Sidetone level** ‚Äî the **CW MON** slider on the **Audio panel** (it
+**Sidetone level** ó the **CW MON** slider on the **Audio panel** (it
 appears only in CW) sets how loud you hear your own keying. It's the
 hardware-generated CW sidetone and is independent of the **MON** monitor
 used for SSB.
 
-### Reading CW ‚Äî the RX decoder
+### Reading CW ó the RX decoder
 
-Lyra has a built-in CW reader ‚Äî this stays in Lyra (it is **not** an Apps
+Lyra has a built-in CW reader ó this stays in Lyra (it is **not** an Apps
 companion). Click the **CW Dec** chip on the top toolbar
 to pop open the floating **CW Decoder** (it floats and remembers where you
-put it). It reads **only in CWU/CWL** ‚Äî outside CW the detector controls
+put it). It reads **only in CWU/CWL** ó outside CW the detector controls
 dim and a "switch to CW to decode" note shows.
 
 The decoder is a faithful port of **fldigi's** CW receiver (the W1HKJ
 open-source Morse engine), so if you know fldigi's CW behaviour, this is it.
 
-> **Quick copy ‚Äî the 60-second recipe.** The one thing that matters is
+> **Quick copy ó the 60-second recipe.** The one thing that matters is
 > putting the signal *on your pitch*; the rest is defaults.
 >
-> 1. **CW Dec** chip ‚Üí set mode **CWU/CWL**.
-> 2. **Land the note on your CW pitch** ‚Äî by ear, or turn on the
+> 1. **CW Dec** chip ? set mode **CWU/CWL**.
+> 2. **Land the note on your CW pitch** ó by ear, or turn on the
 >    [zero-beat needle](#zero-beat-markers--dead-tune-a-carrier) and centre
->    it. There's **no AFC**, so this is the whole game ‚Äî a signal on pitch
+>    it. There's **no AFC**, so this is the whole game ó a signal on pitch
 >    copies, off-pitch doesn't.
-> 3. **Set Speed** near the fist (‚âà18 rag-chew, 30+ contest) and leave
->    **Tracking on** ‚Äî it learns and follows the real speed from there.
-> 4. **Only if copy is rough:** narrow **Bandwidth** to ~80‚Äì100 Hz to shake
+> 3. **Set Speed** near the fist (ò18 rag-chew, 30+ contest) and leave
+>    **Tracking on** ó it learns and follows the real speed from there.
+> 4. **Only if copy is rough:** narrow **Bandwidth** to ~80ñ100 Hz to shake
 >    a close neighbour; flip **Matched filter** on for a steady signal in
 >    QRM; turn **Squelch** on and set it (watch the **Signal bar**) just
 >    under the signal peaks to kill `*` noise between stations.
-> 5. **Answer in one move** ‚Äî double-click their call in the text ‚Üí **His
+> 5. **Answer in one move** ó double-click their call in the text ? **His
 >    call**, and a `{CALL}` "Reply" macro is ready. Turn on **Match TX speed
 >    to RX WPM** to send back at their pace.
 
 **Tune the signal onto your CW pitch.** The decoder listens at the same
 single **CW Pitch** the rest of the radio uses, so just put the signal's
 beat note where you normally hear it and the decoder is on it. There is
-**no AFC** (same as fldigi) ‚Äî you tune the signal to your pitch and it
+**no AFC** (same as fldigi) ó you tune the signal to your pitch and it
 copies at that pitch; the **Bandwidth** control gives you the tolerance
 for small drift.
 
@@ -3291,66 +3353,66 @@ string prints as `*` (fldigi's "noise" character) rather than a wrong guess.
 **Grab a call or name into your macros.** Worked a station you want to
 answer? Pull their call straight out of the decoded text:
 
-- **Double-click a word** ‚Üí it goes to **His call**.
-- **Right-click a word** ‚Üí a menu offers **‚Üí His Call** or **‚Üí Name**.
-- Or drag-select and click the **‚Üí His Call** / **‚Üí Name** chips.
+- **Double-click a word** ? it goes to **His call**.
+- **Right-click a word** ? a menu offers **? His Call** or **? Name**.
+- Or drag-select and click the **? His Call** / **? Name** chips.
 
 That fills the CW console's **contact row**, so a "Reply" macro built from
-`{CALL}` / `{NAME}` instantly addresses that station ‚Äî no typing. And if the
+`{CALL}` / `{NAME}` instantly addresses that station ó no typing. And if the
 **[SDRLogger+ Combo link](#sdrlogger-combo-link)** is on, that same grab is
 pushed to SDRLogger+: the call drops into its log entry, its callbook lookup
 fires, and the operator's first name comes back to fill your `{NAME}` token
-‚Äî so one double-click on the decoded call sets up both the reply *and* the
+ó so one double-click on the decoded call sets up both the reply *and* the
 log.
 
-**Match TX speed to RX WPM** (under **Keyer**) ‚Äî turn this on and your
+**Match TX speed to RX WPM** (under **Keyer**) ó turn this on and your
 keyer's send speed follows the speed you're *copying*, so you answer at the
 other operator's pace automatically. The current keyer speed shows beside
 it.
 
-**The detector knobs.** These are exactly fldigi's CW controls ‚Äî nothing
+**The detector knobs.** These are exactly fldigi's CW controls ó nothing
 more, nothing less. The shipped defaults (Speed 18, Tracking on, Matched
 filter off, Bandwidth 150 Hz, Squelch off) are fldigi's own defaults and
 copy well on typical signals; reach for the rest only when copy is rough:
 
-- **Speed** ‚Äî the WPM the decoder *starts* from, set with the **¬± chips**
+- **Speed** ó the WPM the decoder *starts* from, set with the **± chips**
   (or type a value). It's a seed, not a lock: with **Tracking** on the
   decoder learns the sender's real speed from the first few characters and
   the header **WPM** follows. Set it near the signal you're working (say 18
   for a rag-chew, 30+ for contest CW) so it locks in faster.
-- **Tracking** ‚Äî the adaptive speed follower. **On** (default) the decoder
+- **Tracking** ó the adaptive speed follower. **On** (default) the decoder
   measures dot/dash lengths from validated element pairs and tracks a
-  drifting or uneven fist automatically ‚Äî the right setting for hand-sent
+  drifting or uneven fist automatically ó the right setting for hand-sent
   CW. Turn it **off** to pin the decoder to your **Speed** value when you
   want it to ignore a ragged or interfering fist.
-- **Matched filter** ‚Äî swaps the decoder's front-end low-pass for a tighter
+- **Matched filter** ó swaps the decoder's front-end low-pass for a tighter
   **matched filter** whose bandwidth follows the speed (fldigi sizes it at
-  5 √ó WPM). **On** gives cleaner element edges and better copy on a single
+  5 ◊ WPM). **On** gives cleaner element edges and better copy on a single
   steady signal in QRM; **off** (default) uses the plain **Bandwidth**
   filter, which is more forgiving of drift and speed changes. When it's on,
   the Bandwidth slider reads **"auto"** because the filter width is derived
   from the speed.
-- **Bandwidth** ‚Äî the width of the detection low-pass, in Hz (default 150).
-  Narrow it toward ~80‚Äì100 Hz to reject a close neighbour and tighten the
+- **Bandwidth** ó the width of the detection low-pass, in Hz (default 150).
+  Narrow it toward ~80ñ100 Hz to reject a close neighbour and tighten the
   spacing between letters; widen it for fast CW or a drifting signal.
   Disabled while Matched filter is on.
-- **Squelch** ‚Äî an on/off **chip** plus a level slider. Off (default) the
+- **Squelch** ó an on/off **chip** plus a level slider. Off (default) the
   decoder always tries to copy. On, it gates on fldigi's own signal metric
-  (an SNR-style 0‚Äì100 reading): raise the level to stop it printing `*`
+  (an SNR-style 0ñ100 reading): raise the level to stop it printing `*`
   noise between stations, lower it if a weak signal isn't being read. The
-  slider is greyed while the chip is off (no squelching ‚Äî the decoder runs
+  slider is greyed while the chip is off (no squelching ó the decoder runs
   wide open). Because that metric is measured *against the noise floor*, one
-  setting holds across bands ‚Äî it's already "auto-levelling," so a value that
+  setting holds across bands ó it's already "auto-levelling," so a value that
   works stays working when the band noise rises or falls.
-- **Signal bar.** Just under the slider is a live **Signal** meter ‚Äî the cyan
+- **Signal bar.** Just under the slider is a live **Signal** meter ó the cyan
   fill is the decoder's current SNR reading, and (when Squelch is on) the amber
   tick marks your threshold. This is the tool for setting the level: watch the
   bar while a signal comes and goes, then set the threshold **just under the
   signal peaks** so it clears the between-station noise without choking the
-  copy. (Keep it a touch low ‚Äî the same signal that feeds the print also feeds
+  copy. (Keep it a touch low ó the same signal that feeds the print also feeds
   the speed tracking, so too-high a squelch starves both.)
 
-> **Tip.** There's no AFC ‚Äî tune the signal onto your CW pitch on the
+> **Tip.** There's no AFC ó tune the signal onto your CW pitch on the
 > panadapter and leave it there; **Tracking** handles fist and speed, and
 > **Bandwidth** gives you the tolerance for small drift.
 
@@ -3361,52 +3423,52 @@ copy well on typical signals; reach for the rest only when copy is rough:
 If you run a **manual antenna tuner** (the kind you set by hand with
 Input / Output / Inductor controls), the **Tuner** panel remembers your
 settings so you can return to a known-good match without starting from
-scratch. Open it from the header ‚Äî **Options: ‚Üí Tuner**. It's a floating
-panel; drag it anywhere. (Pure tuning memory ‚Äî it doesn't drive or read your
+scratch. Open it from the header ó **Options: ? Tuner**. It's a floating
+panel; drag it anywhere. (Pure tuning memory ó it doesn't drive or read your
 tuner, it just remembers what *you* dialled in.)
 
-**Pick your antenna.** Three antenna slots across the top ‚Äî **Beam /
-Dipole / Vertical** by default; rename any of them (Settings ‚Üí Tuner) to
+**Pick your antenna.** Three antenna slots across the top ó **Beam /
+Dipole / Vertical** by default; rename any of them (Settings ? Tuner) to
 match your station. Pick the one you're using; each antenna keeps its own
 set of saved points.
 
 **Live SWR.** The pill in the header shows your real **SWR** while you
-transmit, colour-coded ‚Äî **green** ‚â§ 1.5, **amber** 1.6‚Äì2.4, **red** ‚â• 2.5
-‚Äî so you can watch the match as you adjust the tuner. It reads "‚Äî" until
+transmit, colour-coded ó **green** = 1.5, **amber** 1.6ñ2.4, **red** = 2.5
+ó so you can watch the match as you adjust the tuner. It reads "ó" until
 you key up. The **Meter** panel also shows SWR on transmit (larger needle
 / bar) if the Tuner pill is hard to read.
 
 **Reading the panel.** The big tiles show the **Input / Output / Inductor**
 settings for the nearest stored point to where you're tuned:
 
-- **Green "exact match"** ‚Äî you're sitting on a saved frequency; the tiles
+- **Green "exact match"** ó you're sitting on a saved frequency; the tiles
   are exactly what you set last time. Dial in those three numbers and you're
   matched.
-- **Amber "nearest ‚Ä¶"** ‚Äî you're between saved points; the tiles show the
-  closest one, with a **¬±x.x kHz** badge telling you how far off it is
-  (**+** = the saved point is *above* you on the band, **‚àí** = *below*). It's
-  a starting position ‚Äî set those numbers, then fine-tune to your SWR.
-- The list below shows just the points that **bracket** your dial ‚Äî the one
+- **Amber "nearest Ö"** ó you're between saved points; the tiles show the
+  closest one, with a **±x.x kHz** badge telling you how far off it is
+  (**+** = the saved point is *above* you on the band, **-** = *below*). It's
+  a starting position ó set those numbers, then fine-tune to your SWR.
+- The list below shows just the points that **bracket** your dial ó the one
   just below and the one just above (and the exact one if you're on it). No
-  endless scrolling: the complete table lives in **Settings ‚Üí Tuner**.
+  endless scrolling: the complete table lives in **Settings ? Tuner**.
 
 **Saving a point.** When the amber banner says nothing's stored near you (or
 you've improved a match), click **Store this freq** (or **Add current
 freq**), type your Input / Output / Inductor numbers (whatever your tuner
-shows ‚Äî they're free text), and **Save**. Storing on a frequency you already
+shows ó they're free text), and **Save**. Storing on a frequency you already
 have overwrites that point.
 
-**Editing / deleting.** Click **‚úé** to edit. Then **click a single row** to
+**Editing / deleting.** Click **?** to edit. Then **click a single row** to
 make just that row editable (so you can't fat-finger a neighbour); change a
-cell and click away to save. The **‚àí** button on that row asks **‚úì / ‚úó**
-before it deletes. For bulk maintenance ‚Äî add, rename antennas, delete,
-clear, or set the "nearest match" window (how close counts as *exact*) ‚Äî use
-**Settings ‚Üí Tuner**.
+cell and click away to save. The **-** button on that row asks **? / ?**
+before it deletes. For bulk maintenance ó add, rename antennas, delete,
+clear, or set the "nearest match" window (how close counts as *exact*) ó use
+**Settings ? Tuner**.
 
-**Collapse** (**‚ñ∏ / ‚ñæ**) tucks the panel down to just the SWR pill and the
+**Collapse** (**? / ?**) tucks the panel down to just the SWR pill and the
 match tiles for a compact at-a-glance reminder.
 
-> The match is by **dial (carrier) frequency** ‚Äî it reads the same in USB or
+> The match is by **dial (carrier) frequency** ó it reads the same in USB or
 > LSB, which is correct: an antenna tuner matches the RF frequency, not the
 > sideband.
 
@@ -3416,61 +3478,61 @@ match tiles for a compact at-a-glance reminder.
 
 Your radio's reference oscillator (the HL2's TCXO) is a hair off, so a signal
 on a *known* frequency lands a few hertz from where the dial says. Frequency
-calibration measures that error against a rock-solid reference ‚Äî a time
-station like **WWV**, **WWVH** or **CHU** ‚Äî and nudges every RX **and** TX
+calibration measures that error against a rock-solid reference ó a time
+station like **WWV**, **WWVH** or **CHU** ó and nudges every RX **and** TX
 frequency by a tiny factor so the dial reads true.
 
-> **`1.00000000 = no correction`** ‚Äî exactly how the radio tunes out of the
+> **`1.00000000 = no correction`** ó exactly how the radio tunes out of the
 > box. You can always get back there, so you can't paint yourself into a
 > corner. Most HL2 boards are within a hertz or two on the HF bands and never
 > need this; it's here for the operator who wants the dial spot-on, or who
 > works a mode where a few Hz matters.
 
-There are two ways in, and they run the **same measurement** ‚Äî pick whichever
+There are two ways in, and they run the **same measurement** ó pick whichever
 you like:
 
 ### The guided panel (Freq Cal chip)
 
-Open **Options: ‚Üí Freq Cal** in the header. A floating instrument appears:
+Open **Options: ? Freq Cal** in the header. A floating instrument appears:
 
 1. **Tap a time station chip** (only the ones your region can actually hear
-   are shown ‚Äî see [Band plan (Region)](#band-plan-region)). Lyra saves your
+   are shown ó see [Band plan (Region)](#band-plan-region)). Lyra saves your
    current dial and mode, switches to **USB**, and tunes about 1 kHz below the
    carrier so you hear it as a steady ~1 kHz tone.
 2. Watch the **hero readout**: the carrier marker walks across a centre-null
    scale and the big **"Hz off"** number colours green as the error nulls
-   toward zero. `SNR ‚úì` means the carrier is strong enough to trust.
+   toward zero. `SNR ?` means the carrier is strong enough to trust.
 3. Press **Apply** to take the suggested correction. **Stop** (or closing the
    panel) puts your dial and mode back exactly where they were.
 
-### Settings ‚Üí Calibration (no visual)
+### Settings ? Calibration (no visual)
 
 Same flow without the moving dial, plus the manual controls:
 
-- **Time station** dropdown ‚Äî pick one and Lyra auto-tunes USB and starts
+- **Time station** dropdown ó pick one and Lyra auto-tunes USB and starts
   measuring, just like the panel. Or type an **exact frequency** by hand for a
   station that isn't listed.
 - **Measure** arms/disarms; **Apply suggested correction** takes the reading.
-- **Set correction** ‚Äî type a factor by hand (e.g. copy a known-good value
+- **Set correction** ó type a factor by hand (e.g. copy a known-good value
   from another app as a starting point).
-- **Reset to 1.0** ‚Äî always returns to how the radio tunes today.
-- **Restore previous** ‚Äî one-level undo of the last change.
+- **Reset to 1.0** ó always returns to how the radio tunes today.
+- **Restore previous** ó one-level undo of the last change.
 
 ### Good to know
 
 - **USB on every band.** Use USB even on 2.5 / 5 MHz where you'd normally run
   LSB. WWV is AM, and calibrating in USB on every band keeps the sign of the
   correction consistent.
-- **Filter and sample rate.** Use a normal SSB filter (**RX BW ‚âà 2.4‚Äì4 kHz**)
-  so the ~1 kHz carrier sits well inside the passband ‚Äî a tight CW filter can
+- **Filter and sample rate.** Use a normal SSB filter (**RX BW ò 2.4ñ4 kHz**)
+  so the ~1 kHz carrier sits well inside the passband ó a tight CW filter can
   clip it. **Sample rate makes no difference**: the measurement reads the
   demodulated audio, not the raw spectrum.
 - **No Reset needed to re-calibrate.** Apply *composes* onto whatever
   correction is already in effect, so measuring again from a non-1.0 factor is
-  exact in one shot ‚Äî it won't push you back toward 1.0.
+  exact in one shot ó it won't push you back toward 1.0.
 - **Restore previous holds one level.** It remembers the single value in effect
   before your last change. Reset moves your current correction *into* that slot
-  (it doesn't erase it), so Reset then Restore-previous brings it back ‚Äî but a
+  (it doesn't erase it), so Reset then Restore-previous brings it back ó but a
   Reset followed by a fresh Apply overwrites the slot with 1.0.
 - **The correction is stored per install** and applied inside the one frequency
   choke point every tune path funnels through, so RIT/XIT, CTUN, split and
@@ -3482,7 +3544,7 @@ Same flow without the moving dial, plus the manual controls:
 
 ## Profiles (TX/RX chain presets)
 
-A **profile** is a named snapshot of your operator TX/RX *signal chain* ‚Äî
+A **profile** is a named snapshot of your operator TX/RX *signal chain* ó
 recalled as a single unit so you can flip between, say, an SSB-voice
 setup and an FT8/digital setup without re-touching a dozen controls. This
 is the openHPSDR "TX profile" idea, done Lyra-native.
@@ -3495,138 +3557,140 @@ RX and TX gains; the **VAC source** (VAC1 enable, auto-enable-for-digital,
 and the VAC RX/TX gains); AGC mode; auto-mute-on-TX; and the TX
 safety-timeout (minutes + bypass). Because mic source *and* VAC enable are
 both stored, one profile can flip you from a TCI/voice setup to a
-VAC/digital setup as a unit ‚Äî see
+VAC/digital setup as a unit ó see
 [Digital modes over VAC](#digital-modes-over-vac-virtual-audio-cable).
 
 **What a profile deliberately does NOT store:**
 
-- **The operating mode / sideband.** A profile is a pure signal chain ‚Äî
+- **The operating mode / sideband.** A profile is a pure signal chain ó
   recalling one (manually, at startup, *or* via auto-recall) **never
   changes your mode or which sideband you're on**. It applies the chain
   and leaves you exactly where you were tuned.
 - **Safety / input-method settings that are global by design:** PA enable,
   hardware-PTT-input enable, and the space-bar-PTT toggle all live in
-  [Settings ‚Üí Hardware](#settings--hardware) and are *never* swept by a
+  [Settings ? Hardware](#settings--hardware) and are *never* swept by a
   profile (you don't want a recalled preset silently arming your PA or
   changing how you key).
 - **EQ, Speech, the Combinator and Plating** now ship as live TX DSP panels
   (see [TX DSP rack](#tx-dsp-rack-eq--speech--combinator--plating)), but
-  their settings are **not yet swept into profiles** ‚Äî that field lands
+  their settings are **not yet swept into profiles** ó that field lands
   with a future profile update, and older saved profiles migrate forward
   automatically. A separate monitor output remains **reserved** for the
   same reason. (VAC1 and VAC2 enable, auto-digital, gains, and latency
   are stored in the profile. Audio *device* names stay global station
   setup, not per-profile, since they're machine-specific.)
 
-### The Profiles dock (front panel ‚Äî quick recall)
+### The Profiles dock (front panel ó quick recall)
 
 A small dockable bar (show/hide it from the window's dock menu, like the
-TX or Display panels). It has just three things:
+TX or Display panels). Hover the name, picker, modified dot, or Save and
+the [parked Help balloon](#tooltips) explains that control. It has just
+three things:
 
-- **Profile dropdown** ‚Äî pick a saved profile to recall it instantly.
-- **‚óè modified dot** ‚Äî lights **orange** when your live chain differs from
+- **Profile dropdown** ó pick a saved profile to recall it instantly.
+- **? modified dot** ó lights **orange** when your live chain differs from
   the active profile (i.e. you've changed something worth saving); grey
   when they match. Hover it for which profile it's comparing against.
-- **Save** ‚Äî opens the **Save Profile** dialog: either *overwrite the
-  active profile* with your current settings, or *give it a new name* ‚Äî
+- **Save** ó opens the **Save Profile** dialog: either *overwrite the
+  active profile* with your current settings, or *give it a new name* ó
   and (optionally) tick which **mode family** should auto-recall it. That
   last part means you can set up a chain for the mode you're on and save
   it as a brand-new bound profile without ever opening Settings.
 
-### Settings ‚Üí Profiles (the full editor)
+### Settings ? Profiles (the full editor)
 
-The complete manager lives in **Settings ‚Üí Profiles**:
+The complete manager lives in **Settings ? Profiles**:
 
-- A **list** of your profiles ‚Äî each with a **radio button**; click one to
+- A **list** of your profiles ó each with a **radio button**; click one to
   select it. The active (on-air) profile shows a green **`ACTIVE`** badge;
   the startup default is tagged `[default]`.
-- **Save** (overwrite active), **Save As‚Ä¶** (capture current settings to a
-  new name), **Load** (recall the selected profile), **Rename‚Ä¶**,
-  **Delete**, and **Set Default**. Bind FM / CW / ‚Ä¶ in the table below if
+- **Save** (overwrite active), **Save AsÖ** (capture current settings to a
+  new name), **Load** (recall the selected profile), **RenameÖ**,
+  **Delete**, and **Set Default**. Bind FM / CW / Ö in the table below if
   you want that family's chain every launch. **Set Default** is only the
-  last fallback ‚Äî see [What happens at startup](#what-happens-at-startup).
-- A status line showing the active profile and a `‚óè modified` flag.
-- **View & quick edit** ‚Äî under the list, a panel shows the selected
+  last fallback ó see [What happens at startup](#what-happens-at-startup).
+- A status line showing the active profile and a `? modified` flag.
+- **View & quick edit** ó under the list, a panel shows the selected
   profile's core chain (**RX/TX bandwidth**, **RX low**, **TX low**, **Lock TX/RX BW**,
   **mic source / gain / boost**, **AGC**, **Leveler**, **PHROT**,
   **auto-mute on TX**). Change any of them and click **Apply changes** to
   save them back into that profile; **Revert** discards your edits. A
-  `‚óè You have unsaved changes` notice appears while edits are pending. This
-  edits the **saved** profile only ‚Äî it does **not** change what's on the
+  `? You have unsaved changes` notice appears while edits are pending. This
+  edits the **saved** profile only ó it does **not** change what's on the
   air; click **Load** to apply it live. **RX low** and **TX low** are
   stored separately. With the lock checked they stay equal, and turning
   the lock on copies the RX low into the TX low. With the lock off a
   profile can hold different lows (TX at 50 Hz, RX at 150 Hz). An older
   profile that only stored one low loads that value on both sides.
-- **Auto-recall by mode family** ‚Äî one dropdown per family:
+- **Auto-recall by mode family** ó one dropdown per family:
   **CW, SSB, Digital, AM, SAM, DSB, FM**. Bind a profile to a family and
   it's recalled automatically whenever you switch into a mode in that
-  family. Sidebands collapse on purpose ‚Äî **USB and LSB both map to SSB**,
-  **CWU/CWL ‚Üí CW**, **DIGU/DIGL ‚Üí Digital** (the chain is identical
+  family. Sidebands collapse on purpose ó **USB and LSB both map to SSB**,
+  **CWU/CWL ? CW**, **DIGU/DIGL ? Digital** (the chain is identical
   regardless of sideband), while AM / SAM / DSB / FM each stand alone. Set
   a family to **(none)** to disable auto-recall for it.
-- **Companion app** ‚Äî optionally launch a digital-mode program (VarAC,
-  MSHV, WSJT-X, ‚Ä¶) when you **explicitly select** this profile from the
+- **Companion app** ó optionally launch a digital-mode program (VarAC,
+  MSHV, WSJT-X, Ö) when you **explicitly select** this profile from the
   front dock or the **Load** button. Tick **Launch a program when this
   profile is selected**, set a friendly **name**, **Browse** to the
   `.exe`/`.bat`/`.cmd`, add any command-line **arguments**, and a **start
   delay** (a couple of seconds lets Lyra's CAT server and VAC come up
   first). **Test launch** tries it now. It fires *only* on an explicit pick
-  ‚Äî never on the mode-family auto-recall above, and never at startup ‚Äî and
+  ó never on the mode-family auto-recall above, and never at startup ó and
   it never closes the app for you when you switch away (close it yourself).
   This binding is **per-PC only**: it lives on your machine, is never
-  written into the profile, and is never exported in a shared `.lyra` ‚Äî a
+  written into the profile, and is never exported in a shared `.lyra` ó a
   shared profile carries the DSP chain only, never "run this program."
 
 ### How to create a profile
 
 A profile is a **snapshot of the chain that is on the air right now**.
 Set Lyra the way you want to operate, then save that snapshot under a
-name. Mode is **not** in the snapshot ‚Äî pick USB / FM / DIGU first if
+name. Mode is **not** in the snapshot ó pick USB / FM / DIGU first if
 you care which family you bind to.
 
-1. **Show the Profiles dock** (window dock menu ‚Äî same place as TX /
-   Display) or open **Settings ‚Üí Profiles**.
-2. **Dial the live chain** ‚Äî mic source and gain, RX/TX bandwidth and
+1. **Show the Profiles dock** (window dock menu ó same place as TX /
+   Display) or open **Settings ? Profiles**.
+2. **Dial the live chain** ó mic source and gain, RX/TX bandwidth and
    lock, AGC, VAC on/off and gains, Tune-drive, TX drive, auto-mute on
    TX, safety timeout. Use a dummy load if you need to hear TX. EQ /
    Speech / Combinator / Plating are **not** in the profile yet; leave
    those as panel settings.
 3. **Give it a name:**
-   - Dock **Save** ‚Üí type a **new name** (do not overwrite unless you
+   - Dock **Save** ? type a **new name** (do not overwrite unless you
      mean to replace the active profile). Optionally tick a **mode
      family** so that family auto-recalls this chain.
-   - Or Settings ‚Üí Profiles ‚Üí **Save As‚Ä¶** (same capture, from the
+   - Or Settings ? Profiles ? **Save AsÖ** (same capture, from the
      full editor).
-4. **Bind it** (if you skipped the tick in step 3): in Settings ‚Üí
-   Profiles, use **Auto-recall by mode family** ‚Äî e.g. map **SSB** to
+4. **Bind it** (if you skipped the tick in step 3): in Settings ?
+   Profiles, use **Auto-recall by mode family** ó e.g. map **SSB** to
    your Voice profile and **Digital** to your FT8 profile.
 5. **Optional:** **Set Default** only if this should be the first-run
    fallback when nothing else applies. Day-to-day startup prefers a
-   family binding, then last-used ‚Äî see below.
-6. **Check it:** change something on the air (the dock **‚óè** goes
+   family binding, then last-used ó see below.
+6. **Check it:** change something on the air (the dock **?** goes
    orange), then pick the profile from the dropdown or **Load**. The
    chain should snap back. **Do not Load while keyed.**
 
-To **copy** an existing profile, Load it, tweak, **Save As‚Ä¶** under a
+To **copy** an existing profile, Load it, tweak, **Save AsÖ** under a
 new name. To **update** one you already use, Load it, tweak, dock
-**Save** ‚Üí overwrite the active name (or Settings **Save**).
+**Save** ? overwrite the active name (or Settings **Save**).
 
 First-time Voice vs Digital pair: build Voice on USB with your mic,
 save as `"Voice"` bound to **SSB**; switch to DIGU, set TCI/VAC and a
 wider filter, save as `"Digital"` bound to **Digital**. After that,
-USB ‚Üî DIGU swaps the whole chain and leaves your frequency alone.
+USB ? DIGU swaps the whole chain and leaves your frequency alone.
 
 ### What happens at startup
 
-Mode is restored from prefs first (USB, FM, ‚Ä¶). Then Lyra loads **one**
+Mode is restored from prefs first (USB, FM, Ö). Then Lyra loads **one**
 profile, in this order:
 
-1. **Mode-family binding** ‚Äî if last session left you in FM and FM is
+1. **Mode-family binding** ó if last session left you in FM and FM is
    bound to an FM profile, that profile loads (Default can stay an SSB
    chain; it does not override the binding).
-2. **Last used** ‚Äî the profile you last loaded, if it still exists.
-3. **Set Default** ‚Äî only when there is no binding and no last-used
+2. **Last used** ó the profile you last loaded, if it still exists.
+3. **Set Default** ó only when there is no binding and no last-used
    name (typical first run).
 
 A mode-family binding also fires when you **change** mode during the
@@ -3636,15 +3700,15 @@ that same mode.
 ### Good to know
 
 - **Recall is blocked while transmitting.** Loading a profile is a no-op
-  while you're keyed ‚Äî Lyra never switches mic source or bandwidth mid-TX
+  while you're keyed ó Lyra never switches mic source or bandwidth mid-TX
   (the same safety rule that governs every chain change). Drop PTT, then
   recall.
-- **Switching is always operator-driven** ‚Äî you Load from the dock,
+- **Switching is always operator-driven** ó you Load from the dock,
   change mode into a bound family, or get the startup pick above.
   Lyra never picks a profile based on who you're working.
 - A typical setup: a **"Voice"** profile bound to SSB (your mic, mic gain,
   speech bandwidth) and a **"Digital"** profile bound to Digital (TCI mic
-  source, flat gain, wide filter) ‚Äî then changing mode from USB to DIGU
+  source, flat gain, wide filter) ó then changing mode from USB to DIGU
   flips the whole chain for you, but leaves you on the frequency and
   sideband you chose.
 
@@ -3652,23 +3716,23 @@ that same mode.
 
 ## Auto-starting apps at launch
 
-**Settings ‚Üí Hardware ‚Üí "Startup ‚Äî launch apps when Lyra opens"** lets you
+**Settings ? Hardware ? "Startup ó launch apps when Lyra opens"** lets you
 have companion programs open automatically after Lyra is ready (FFTW
 cache loaded, radio layer up, CAT / TCI listening). They do **not**
 launch during the first-run "optimizing" splash.
 
-- **SDRLogger+** ‚Äî Lyra's companion logger. If it's installed, the status
+- **SDRLogger+** ó Lyra's companion logger. If it's installed, the status
   reads *installed* and you can tick **Auto-start with Lyra**; the button
   launches it now. If it isn't installed, the button opens the download
   page so you can grab it.
-- **Two generic slots** ‚Äî tick the box, **Browse** to any program
+- **Two generic slots** ó tick the box, **Browse** to any program
   (`.exe`/`.bat`/`.cmd`), and it starts with Lyra too.
 
 These are **per-PC** settings, kept on your machine and never written into
-an exported profile. Launches are fire-and-forget ‚Äî closing Lyra never
+an exported profile. Launches are fire-and-forget ó closing Lyra never
 closes the apps; close them yourself. (This is separate from the per-profile
 **Companion app** above, which fires only when you *select* that profile,
-and from **Settings ‚Üí Apps**, which is the named list behind the header
+and from **Settings ? Apps**, which is the named list behind the header
 **Apps** chip.)
 
 ---
@@ -3678,28 +3742,30 @@ and from **Settings ‚Üí Apps**, which is the named list behind the header
 A compact strip showing current **HF propagation** conditions from
 [HamQSL](https://www.hamqsl.com/) (N0NBH's solar data):
 
-- **SFI** (Solar Flux Index), **A** (A-index), **K** (K-index) ‚Äî each
+- **SFI** (Solar Flux Index), **A** (A-index), **K** (K-index) ó each
   colour-coded green / amber / red so you can read conditions at a glance
-  (higher SFI is better; lower A and K are better). Hover the **SFI** box
-  for the full picture ‚Äî sunspot number, X-ray level, solar wind, and when
-  HamQSL last updated.
-- **A 10-band heat-map** ‚Äî `160` through `6` m, each tinted **green
+  (higher SFI is better; lower A and K are better). Hover the **SFI**,
+  **A**, or **K** box for the full picture ó sunspot number, X-ray level,
+  solar wind, and when HamQSL last updated. That tip pops **just under
+  the box**, not in the parked Help balloon.
+- **A 10-band heat-map** ó `160` through `6` m, each tinted **green
   (Good)**, **amber (Fair)**, **red (Poor)**, or **gray (no prediction)**.
-  Hover a band for its rating. **Click a chip** to tune **VFO A** to
+  Hover a band and the rating pops **just under that chip** (Good / Fair /
+  Poor, day or night). **Click a chip** to tune **VFO A** to
   that band's current stored frequency (the slot the Band panel would
   land on). It does not step the 1 / 2 / 3 stack.
 
-The ratings are shown for **your current day or night** ‚Äî Lyra works out
+The ratings are shown for **your current day or night** ó Lyra works out
 whether it's daylight at your location and picks HamQSL's day or night
 figures accordingly. For that to be right, set your **grid square** (or
 manual lat/lon) in
-[Settings ‚Üí Hardware ‚Üí Operator / Station](#operator--station); without a
+[Settings ? Hardware ? Operator / Station](#operator--station); without a
 location it assumes daytime. HamQSL doesn't predict **160 m** or **6 m**,
 so those two always show gray.
 
 The data is fetched when Lyra starts and refreshed about every 15 minutes
 (the day/night split updates on its own as the sun rises and sets). It's
-read-only and needs no account or key ‚Äî just an internet connection. If
+read-only and needs no account or key ó just an internet connection. If
 the feed can't be reached, the last-known figures stay on screen and the
 SFI tooltip notes the error.
 
@@ -3707,7 +3773,7 @@ SFI tooltip notes the error.
 panel lets you chase a single NCDXF beacon station through the rotation.
 Pick a station (e.g. **4U1UN**) from the dropdown and Lyra automatically
 tunes (in CW) to whichever of the five beacon bands that station is
-transmitting on *right now* ‚Äî 20 ‚Üí 17 ‚Üí 15 ‚Üí 12 ‚Üí 10 m ‚Äî re-checking every
+transmitting on *right now* ó 20 ? 17 ? 15 ? 12 ? 10 m ó re-checking every
 second and hopping with it through the 3-minute cycle. It's a quick way to
 hear how one station is propagating across the bands. Set it to **Off** to
 stop; your choice is remembered between sessions. (While following, Lyra
@@ -3715,7 +3781,7 @@ re-tunes on its own, so manual tuning won't "stick" until you turn Follow
 off.)
 
 If you don't want the panel, close it like any other (the **View** menu
-re-opens it). It's a dock ‚Äî drag, float, or tab it wherever you like.
+re-opens it). It's a dock ó drag, float, or tab it wherever you like.
 
 ---
 
@@ -3724,41 +3790,41 @@ re-opens it). It's a dock ‚Äî drag, float, or tab it wherever you like.
 Lyra can watch for nearby **lightning**, high **wind**, and **severe-storm
 warnings**, and show flashing badges in the header so you know to think
 about your antennas. Turn it on and configure it in
-**[Settings ‚Üí Weather](#settings--weather)**.
+**[Settings ? Weather](#settings--weather)**.
 
-> ‚ö† **Advisory only.** These alerts are a convenience, **not** a substitute
+> ? **Advisory only.** These alerts are a convenience, **not** a substitute
 > for official warnings or your own judgment. You must accept a short
 > disclaimer before enabling them.
 
-**What you'll see** ‚Äî badges appear toward the right of the header when an
+**What you'll see** ó badges appear toward the right of the header when an
 alert is active, and **flash** on the most serious tier:
 
-- **‚ö° Lightning** ‚Äî shows the closest strike distance + compass bearing.
-  Yellow ‚âà far, orange ‚âà mid, **red = close** (flashing).
-- **üí® Wind** ‚Äî shows gust (or sustained) speed. The badge appears only
-  once wind **reaches the thresholds you set** (Settings ‚Üí Weather):
+- **? Lightning** ó shows the closest strike distance + compass bearing.
+  Yellow ò far, orange ò mid, **red = close** (flashing).
+- **?? Wind** ó shows gust (or sustained) speed. The badge appears only
+  once wind **reaches the thresholds you set** (Settings ? Weather):
   **orange** when sustained or gust crosses your value, **red = extreme**
   (your value + 15, flashing). In calm air below your thresholds there's
   no wind badge at all.
-- **‚ö† Severe** ‚Äî an NWS thunderstorm/severe warning is active (red,
+- **? Severe** ó an NWS thunderstorm/severe warning is active (red,
   flashing). Hover for the headline.
 
 **Where the data comes from** depends on which sources you enable
-(Settings ‚Üí Weather): **Blitzortung** (global lightning, free),
+(Settings ? Weather): **Blitzortung** (global lightning, free),
 **NWS / weather.gov** (wind + severe + live station wind, free, US), and
 your own **Ambient Weather** or **Ecowitt** station (needs that account's
-keys). Lyra needs your **location** to know what's "nearby" ‚Äî set your
-grid square in [Settings ‚Üí Hardware ‚Üí Operator / Station](#operator--station).
+keys). Lyra needs your **location** to know what's "nearby" ó set your
+grid square in [Settings ? Hardware ? Operator / Station](#operator--station).
 
-**Notifications** ‚Äî optionally a desktop pop-up and an audible chime when
+**Notifications** ó optionally a desktop pop-up and an audible chime when
 an alert first crosses a tier (with a cool-down so it doesn't nag). Lyra's
-own weather pop-ups are titled **"Lyra ‚Äî ‚Ä¶"** so you can tell them apart
+own weather pop-ups are titled **"Lyra ó Ö"** so you can tell them apart
 from other notifiers (your Ambient app, a Windows weather widget, etc.).
 The wind pop-up only fires when your **local** readings cross your
 thresholds; an area **NWS High/Extreme Wind Warning** pops a toast only if
-you opt in (**"Pop NWS High/Extreme Wind Warnings"**, off by default ‚Äî the
+you opt in (**"Pop NWS High/Extreme Wind Warnings"**, off by default ó the
 badge still reflects it either way). Toggle the desktop/chime options in
-Settings ‚Üí Weather, and use **Send test alert** there to see the badges
+Settings ? Weather, and use **Send test alert** there to see the badges
 light up.
 
 ---
@@ -3769,8 +3835,8 @@ Lyra checks GitHub for new releases so you don't miss one.
 
 - A quiet check runs a few seconds after launch. If a newer version
   exists, you get a one-time pop-up (**Open release page / Remind me later
-  / Skip this version**) and an **‚¨Ü** indicator stays in the toolbar.
-- Check whenever you like: **Help ‚Üí Check for Updates‚Ä¶**.
+  / Skip this version**) and an **?** indicator stays in the toolbar.
+- Check whenever you like: **Help ? Check for UpdatesÖ**.
 - Downloads are on the project's GitHub Releases page; grab the new
   installer and run it over the top.
 
@@ -3778,33 +3844,33 @@ Lyra checks GitHub for new releases so you don't miss one.
 
 ## Backing up & sharing your settings
 
-Everything lives on the **Settings ‚Üí Backup & Restore** tab (the File menu's
-**Export settings‚Ä¶** / **Import settings‚Ä¶** do the same jobs).
+Everything lives on the **Settings ? Backup & Restore** tab (the File menu's
+**Export settingsÖ** / **Import settingsÖ** do the same jobs).
 
-Lyra can save your **entire configuration** ‚Äî panel layout, saved layouts,
+Lyra can save your **entire configuration** ó panel layout, saved layouts,
 and every preference (visuals, mode/bandwidths, TX chain, CW, spots,
-weather‚Ä¶) ‚Äî to a single portable `.lyra` file, and it keeps **automatic
+weatherÖ) ó to a single portable `.lyra` file, and it keeps **automatic
 dated snapshots** so you always have a known-good setup to fall back to.
 
-**Export** ‚Äî *Export to a file‚Ä¶* writes a `.lyra` you choose. Keep it as a
+**Export** ó *Export to a fileÖ* writes a `.lyra` you choose. Keep it as a
 backup, or hand it to another operator for your exact setup.
 
-**Snapshots** ‚Äî Lyra drops an **automatic snapshot every N launches** (set
+**Snapshots** ó Lyra drops an **automatic snapshot every N launches** (set
 the cadence and how many to keep on the tab; 0 launches turns auto off).
-*Save snapshot now‚Ä¶* takes one on demand and lets you name it ‚Äî named
+*Save snapshot nowÖ* takes one on demand and lets you name it ó named
 snapshots are kept until you delete them; automatic ones roll over. Pick one
-from the list and **Restore selected‚Ä¶**, **Export selected‚Ä¶** (copy it out to
-a USB stick or cloud folder), or **Restore from file‚Ä¶** for a `.lyra` you
+from the list and **Restore selectedÖ**, **Export selectedÖ** (copy it out to
+a USB stick or cloud folder), or **Restore from fileÖ** for a `.lyra` you
 saved earlier.
 
-Snapshots live in your Windows app-data folder ‚Äî the tab shows the exact
+Snapshots live in your Windows app-data folder ó the tab shows the exact
 path and an **Open folder** button. Crucially, that folder **survives an
 uninstall / reinstall** (and the registry reset), so if Lyra ever gets wiped,
-do a fresh install, go to Backup & Restore ‚Üí **Restore from file‚Ä¶**, and pick
+do a fresh install, go to Backup & Restore ? **Restore from fileÖ**, and pick
 your last snapshot out of that folder to get your setup back. (Copying that
 folder somewhere safe now is a good habit.)
 
-**Selective restore ‚Äî the important part.** Restoring doesn't have to be
+**Selective restore ó the important part.** Restoring doesn't have to be
 all-or-nothing. When you restore, Lyra shows a **checklist of sections**
 (Audio & VAC, TX audio chain, CW, Calibration & meters, Spots, Display,
 Panel layout, and so on). Tick only the groups you want back; everything
@@ -3814,26 +3880,26 @@ sideways, you can roll back **just that part** without disturbing the rest.
 window.)
 
 **Safe to share.** A backup never includes your **radio's address** or the
-**graphics backend** ‚Äî those are per-machine, so a file is always safe to
+**graphics backend** ó those are per-machine, so a file is always safe to
 move to another PC or send to a friend.
 
 **Share just a layout.** The same tab has a **Share a layout** group for when
-you only want to pass along your *screen arrangement* ‚Äî where the panadapter,
-meters, tuning, and other panels sit ‚Äî not your settings. **Export layout‚Ä¶**
+you only want to pass along your *screen arrangement* ó where the panadapter,
+meters, tuning, and other panels sit ó not your settings. **Export layoutÖ**
 saves it to a small **`.lyralayout`** file (post it with a screenshot on
-Discord, or email a friend your setup); **Import layout‚Ä¶** drops a
+Discord, or email a friend your setup); **Import layoutÖ** drops a
 `.lyralayout` someone sent you straight onto your screen. Only the layout
-travels ‚Äî never your settings, radio address, or window size ‚Äî so a shared
-layout lands cleanly on any display. Importing applies it live; use **View ‚Üí
-Layouts ‚Üí Save current layout to** a slot afterward if you want to keep it.
+travels ó never your settings, radio address, or window size ó so a shared
+layout lands cleanly on any display. Importing applies it live; use **View ?
+Layouts ? Save current layout to** a slot afterward if you want to keep it.
 
 ---
 
 ## Operating with an external amplifier (hot-switch protection)
 
 If you're driving an external solid-state HF linear amplifier from
-the HL2, **read this section first.** Hot-switching ‚Äî applying RF
-into a T/R relay that hasn't finished switching ‚Äî can destroy a SS
+the HL2, **read this section first.** Hot-switching ó applying RF
+into a T/R relay that hasn't finished switching ó can destroy a SS
 linear's PA. Lyra has two layers of protection against this; they're
 load-bearing, not cosmetic, and the defaults are chosen for typical
 1 kW SS HF linears.
@@ -3843,31 +3909,31 @@ load-bearing, not cosmetic, and the defaults are chosen for typical
 | Layer | Knob | What it does |
 |---|---|---|
 | 1. **Scheduling** | RF Delay (default 50 ms) | After the wire-MOX bit goes hot, Lyra waits 50 ms before allowing any RF onto the antenna. Gives the external amp's T/R relay time to fully close. |
-| 2. **Amplitude shape** | Fade-In Duration (default 50 ms) | Even WITHIN the RF Delay window, the host-side I/Q amplitude rises smoothly from zero via a cos¬≤ envelope. Redundant protection against any residual MOX-bit / relay timing skew. |
+| 2. **Amplitude shape** | Fade-In Duration (default 50 ms) | Even WITHIN the RF Delay window, the host-side I/Q amplitude rises smoothly from zero via a cos≤ envelope. Redundant protection against any residual MOX-bit / relay timing skew. |
 
-Both knobs live on **[Settings ‚Üí TX](#settings--tx-mic--alc-tr-sequencing--cos-fade)**.
+Both knobs live on **[Settings ? TX](#settings--tx-mic--alc-tr-sequencing--cos-fade)**.
 
 ### Workflow before the first on-air keying
 
 The discipline that's saved more amps than anyone wants to admit:
 
 1. **Dummy load on the antenna port.** Until you've confirmed the
-   full chain works the way you expect, the HL2 talks to a 50 Œ©
+   full chain works the way you expect, the HL2 talks to a 50 O
    resistor, not your antenna. A dummy load tolerates hot-switching;
    a relay-bypassed antenna won't.
 2. **External amp OFF / bypassed.** First-RF goes to the dummy load
    straight from the HL2's on-board PA (a few watts). Confirm
    wattmeter behaviour, panadapter trace, and that TUN / MOX both
    ramp cleanly.
-3. **PA Enable OFF in [Settings ‚Üí Hardware ‚Üí Transmit](#transmit-pa-enable--safety-timeout--hardware-ptt).**
-   Run through your keying ergonomics first ‚Äî TUN button, MOX
-   button, space-bar, drive-slider movement ‚Äî with **no actual RF**.
+3. **PA Enable OFF in [Settings ? Hardware ? Transmit](#transmit-pa-enable--safety-timeout--hardware-ptt).**
+   Run through your keying ergonomics first ó TUN button, MOX
+   button, space-bar, drive-slider movement ó with **no actual RF**.
    You should hear the HL2 relays click and see the wire-MOX state
    flip; the wattmeter should read zero.
-4. **PA Enable ON, Drive low (5‚Äì10 %).** Key TUN once. Watch the
+4. **PA Enable ON, Drive low (5ñ10 %).** Key TUN once. Watch the
    wattmeter trace ramp up smoothly over ~50 ms, hold steady, then
    ramp down smoothly. **No clicks, no spikes** at either edge.
-5. **Verify your [Settings ‚Üí TX](#settings--tx-mic--alc-tr-sequencing--cos-fade) values match your amp.**
+5. **Verify your [Settings ? TX](#settings--tx-mic--alc-tr-sequencing--cos-fade) values match your amp.**
    The defaults are bench-safe for typical 1 kW SS linears.
    If your amp's documentation specifies a T/R relay settle time
    greater than 30 ms, **leave RF Delay and Fade-In Duration at
@@ -3883,30 +3949,30 @@ The discipline that's saved more amps than anyone wants to admit:
 
 ### What to tune (and what NOT to tune)
 
-| If you're seeing‚Ä¶ | Tune this | NOT this |
+| If you're seeingÖ | Tune this | NOT this |
 |---|---|---|
-| Amp T/R relay arcing on key-up | **Space MOX Delay** (and Fade-Out Duration must stay ‚â§ Space MOX Delay) | Don't touch RF Delay ‚Äî keyup arcing is a different problem from keydown hot-switching |
-| Amp shows symptoms of hot-switching on key-DOWN | **RF Delay** (raise it) ‚Äî match your amp's T/R relay settle spec | Don't reduce Fade-In Duration as a "fix" ‚Äî it's the second protective layer |
-| Audible click in your monitor at keydown | **Fade-In Duration** ‚Äî should be ‚â• ~30 ms for clean SSB-band sound | Don't extend RF Delay just to remove a click ‚Äî that's the amplitude envelope's job |
-| Audible click in your monitor at keyup | **Fade-Out Duration** (raise it up to Space MOX Delay) | Don't extend Space MOX Delay just for a click ‚Äî that lengthens the re-key window too |
+| Amp T/R relay arcing on key-up | **Space MOX Delay** (and Fade-Out Duration must stay = Space MOX Delay) | Don't touch RF Delay ó keyup arcing is a different problem from keydown hot-switching |
+| Amp shows symptoms of hot-switching on key-DOWN | **RF Delay** (raise it) ó match your amp's T/R relay settle spec | Don't reduce Fade-In Duration as a "fix" ó it's the second protective layer |
+| Audible click in your monitor at keydown | **Fade-In Duration** ó should be = ~30 ms for clean SSB-band sound | Don't extend RF Delay just to remove a click ó that's the amplitude envelope's job |
+| Audible click in your monitor at keyup | **Fade-Out Duration** (raise it up to Space MOX Delay) | Don't extend Space MOX Delay just for a click ó that lengthens the re-key window too |
 
 ### When Lyra is killed mid-transmit (process crash, power glitch)
 
 The HL2 gateware has its own watchdog: no EP2 keepalive frames for
-N seconds (gateware-specific, typically ~1 sec) ‚Üí gateware drops PA
+N seconds (gateware-specific, typically ~1 sec) ? gateware drops PA
 bias. This is your last-resort safety if Lyra dies while keyed.
 
 **But it's slow.** A second of stuck carrier into an antenna is
-enough to embarrass yourself or worse. The discipline above ‚Äî
-dummy-load ‚Üí external-amp-off ‚Üí progressively widen ‚Äî exists
+enough to embarrass yourself or worse. The discipline above ó
+dummy-load ? external-amp-off ? progressively widen ó exists
 because the gateware watchdog isn't fast enough to substitute for
 operator-side discipline.
 
 ---
 
-## Settings ‚Üí Hardware
+## Settings ? Hardware
 
-The **Hardware** tab (Settings ‚Äî **Ctrl+,**) holds your station identity
+The **Hardware** tab (Settings ó **Ctrl+,**) holds your station identity
 and connects to the radio + optional station hardware.
 
 ### Operator / Station
@@ -3914,11 +3980,11 @@ and connects to the radio + optional station hardware.
 Your identity and location, used by the weather alerts (and, in time, the
 solar panel and logging):
 
-- **Callsign** ‚Äî your call (stored uppercase).
-- **Grid square** ‚Äî your Maidenhead locator (e.g. `EN82`, `EN82dk`). When
-  it's valid, Lyra computes your latitude/longitude from it ‚Äî shown live
+- **Callsign** ó your call (stored uppercase).
+- **Grid square** ó your Maidenhead locator (e.g. `EN82`, `EN82dk`). When
+  it's valid, Lyra computes your latitude/longitude from it ó shown live
   in **Computed lat/lon**.
-- **Manual lat / lon (¬∞)** ‚Äî a fallback if you'd rather not use a grid (or
+- **Manual lat / lon (∞)** ó a fallback if you'd rather not use a grid (or
   don't have one). Used only when the grid is blank/invalid.
 
 Grid wins when it's valid; otherwise the manual lat/lon is used. Either way
@@ -3926,88 +3992,88 @@ that's the location the weather sources use for "nearby."
 
 ### Band plan (Region)
 
-**Region** ‚Äî your IARU region (**US / IARU Region 2**, **IARU Region 1**,
+**Region** ó your IARU region (**US / IARU Region 2**, **IARU Region 1**,
 **IARU Region 3**, or **None**). This selects which amateur band-plan the
 panadapter overlay draws. Set it to **None** to turn the whole overlay off.
 
-**Country** ‚Äî an optional refinement under Region, for the bands where a
+**Country** ó an optional refinement under Region, for the bands where a
 country's allocation differs from its IARU region (today this is **60 m**).
 Leave it on **Auto (use region)** and you get the region default; pick your
 country to override just the bands that differ:
 
-- **Auto** ‚Äî US gets the five fixed **60 m channels**; IARU R1 / R3 get the
-  contiguous **WRC-15 band (5351.5‚Äì5366.5 kHz)**.
-- **United Kingdom** ‚Äî replaces 60 m with the UK's own set of permitted
+- **Auto** ó US gets the five fixed **60 m channels**; IARU R1 / R3 get the
+  contiguous **WRC-15 band (5351.5ñ5366.5 kHz)**.
+- **United Kingdom** ó replaces 60 m with the UK's own set of permitted
   segments (per the RSGB / Ofcom band plan), which differ from the plain
   WRC-15 band.
-- **Canada** ‚Äî full 160 m‚Äì6 m Canadian mode boundaries (per RAC), including
+- **Canada** ó full 160 mñ6 m Canadian mode boundaries (per RAC), including
   Canada's own **five fixed 60 m channels** (Canada is in IARU Region 2 but
   channelizes 60 m rather than using the WRC-15 band).
 
 The overlay paints a thin strip across the **top of the panadapter**:
 
-- **Sub-band segments** ‚Äî a coloured bar showing the mode allocations in
+- **Sub-band segments** ó a coloured bar showing the mode allocations in
   view: **CW** (blue), **digital** (magenta), **SSB** (green), **FM**
   (orange). The label (CW / DIG / SSB / FM) shows when the segment is wide
   enough on screen.
-- **60 m channel markers** ‚Äî on the US 60 m band the five channels show as
-  labelled **CH1‚ÄìCH5** bars. The labels are always visible (the channels are
+- **60 m channel markers** ó on the US 60 m band the five channels show as
+  labelled **CH1ñCH5** bars. The labels are always visible (the channels are
   narrow), and you can **click a channel to QSY** straight to its USB dial
   frequency.
-- **Digital landmarks** ‚Äî small **‚ñº** markers at the common calling
+- **Digital landmarks** ó small **?** markers at the common calling
   frequencies (**FT8 / FT4 / WSPR / PSK**), gold. **Click a marker to tune
   straight to it** (and Lyra switches to the suggested mode).
-- **NCDXF beacon markers** ‚Äî the five International Beacon Project
+- **NCDXF beacon markers** ó the five International Beacon Project
   frequencies, in cyan. **Hover one** and the tooltip shows the station
   that's transmitting *right now* (the 18 worldwide beacons rotate every
-  10 seconds) ‚Äî e.g. "Now: 4U1UN ‚Äî United Nations, NY". Click to QSY
+  10 seconds) ó e.g. "Now: 4U1UN ó United Nations, NY". Click to QSY
   there in CW.
-- **Band-edge warning lines** ‚Äî red dashed lines at each band's edges, so
+- **Band-edge warning lines** ó red dashed lines at each band's edges, so
   you can see at a glance when you're tuning toward the edge of an
   allocation.
-- **License-class edges (US)** ‚Äî *(optional, off by default)* amber dashed
+- **License-class edges (US)** ó *(optional, off by default)* amber dashed
   markers at the US phone sub-band boundaries where each license class
-  (**Extra / Advanced / General / Tech**) gains privileges ‚Äî e.g. the 20 m
+  (**Extra / Advanced / General / Tech**) gains privileges ó e.g. the 20 m
   phone edges at 14.150 (Extra) / 14.175 (Advanced) / 14.225 (General).
   A passive reference so you can see where your class's limits fall; it's
   US-only (nothing draws for other regions). You are responsible for
   knowing your own class limits.
 
 Each layer has its own checkbox here so you can show only what you want
-(all on by default except the license-class edges). **Segment colors** ‚Äî
+(all on by default except the license-class edges). **Segment colors** ó
 the four swatch buttons (CW / DIG / SSB / FM) let you recolor each mode
 category; click a swatch to pick a color, or choose the original color to
 clear the override.
 
-**Warn on transmit out of band** *(on by default)* ‚Äî a separate safety
+**Warn on transmit out of band** *(on by default)* ó a separate safety
 option, independent of the visual layers above, so turning the overlay
 lines off to declutter never disables it. When you key up, if any part of
 your **transmit signal** falls outside your region's amateur allocation,
 Lyra shows a large, pulsing warning banner across the panadapter:
 
-- It checks your **occupied bandwidth**, not just the dial frequency ‚Äî
+- It checks your **occupied bandwidth**, not just the dial frequency ó
   Lyra works out where your signal actually reaches from your mode and TX
   filter. So a wide signal that spills past a band edge warns even when the
   carrier reads in band (e.g. a 6 kHz USB signal at 14.345 reaches 14.351,
-  1 kHz over the 20 m edge, and warns ‚Äî while 4 kHz at the same dial does
+  1 kHz over the 20 m edge, and warns ó while 4 kHz at the same dial does
   not).
-- It **re-checks live while you're transmitting** ‚Äî if you roll the dial or
+- It **re-checks live while you're transmitting** ó if you roll the dial or
   change bandwidth mid-transmit and cross the edge, the banner appears
   immediately, and clears the moment you're back in band or un-key.
-- It uses your **actual transmit frequency** ‚Äî VFO B when you're in split.
+- It uses your **actual transmit frequency** ó VFO B when you're in split.
 - On **60 m** (channel-only in the US and Canada) it also warns when you're
   **off channel** (parked between the five channels) or when your signal is
-  **too wide for the 2.8 kHz channel** ‚Äî so set TX bandwidth to 2.8 kHz or
+  **too wide for the 2.8 kHz channel** ó so set TX bandwidth to 2.8 kHz or
   narrower on 60 m.
 - If you enable the **11 m / CB band** and tune within it, the banner stays
-  silent there ‚Äî you're deliberately on a non-amateur band, so Lyra doesn't
+  silent there ó you're deliberately on a non-amateur band, so Lyra doesn't
   nag you about the amateur allocations.
-- On an enabled **Xvtr** slot (2 m / 70 cm / 23 cm, ‚Ä¶) the HF amateur table
-  is skipped ‚Äî that table never listed VHF/UHF, so it used to false-alarm
+- On an enabled **Xvtr** slot (2 m / 70 cm / 23 cm, Ö) the HF amateur table
+  is skipped ó that table never listed VHF/UHF, so it used to false-alarm
   on every transverter key-up. The banner still fires if your signal walks
-  past the slot‚Äôs RF low/high.
+  past the slotís RF low/high.
 
-> The band plan is **advisory only** ‚Äî the HL2 is unlocked and Lyra will
+> The band plan is **advisory only** ó the HL2 is unlocked and Lyra will
 > transmit anywhere you tune; **nothing here inhibits transmit**. Sub-band
 > boundaries vary by license class and country and change over time; verify
 > against your own regulator. The overlay and the warning are aids, not a
@@ -4026,62 +4092,62 @@ utility ranges. Each station shows as a small tick + name:
 - **Hover** a station for its frequency, language, target area, and on-air
   status; **click it to tune there in AM**.
 
-Turn it on in **Settings ‚Üí Bands ‚Üí SW Database**:
+Turn it on in **Settings ? Bands ? SW Database**:
 
-- **Enable EiBi shortwave overlay** ‚Äî master on/off (off by default).
-- **Update database now** ‚Äî downloads the current season's schedule
+- **Enable EiBi shortwave overlay** ó master on/off (off by default).
+- **Update database now** ó downloads the current season's schedule
   (~3 MB) from eibispace.de. **You must do this once** before anything
-  appears ‚Äî the data isn't bundled (EiBi's licence is free but
+  appears ó the data isn't bundled (EiBi's licence is free but
   no-redistribution). Re-run it when the season changes (roughly April and
   October).
-- **Load CSV file‚Ä¶** ‚Äî the fallback if the download fails. eibispace.de's
+- **Load CSV fileÖ** ó the fallback if the download fails. eibispace.de's
   security certificate expires periodically, which can block the in-app
   download; when that happens, download the `sked-<season>.csv` from the
   EiBi website in your browser, then point Lyra at it with this button.
   (Lyra copies it into its own folder, so you can delete the download
   afterward.)
-- **Hide off-air** ‚Äî show only stations broadcasting now (on by default).
-- **Show in all bands** ‚Äî by default the overlay is hidden inside the
+- **Hide off-air** ó show only stations broadcasting now (on by default).
+- **Show in all bands** ó by default the overlay is hidden inside the
   amateur bands (so it doesn't clutter ham operating); tick this to show it
   everywhere.
-- **Minimum transmitter power** ‚Äî hide the weak stations; show only
-  ‚â•50/100/250 kW transmitters to cut clutter.
+- **Minimum transmitter power** ó hide the weak stations; show only
+  =50/100/250 kW transmitters to cut clutter.
 
-> EiBi schedules are a planning aid ‚Äî actual broadcasts vary with
+> EiBi schedules are a planning aid ó actual broadcasts vary with
 > propagation, season, and last-minute changes. A cyan station may be
 > inaudible (wrong band conditions) and you may hear stations the database
-> doesn't list. Data ¬© the EiBi project (eibispace.de).
+> doesn't list. Data © the EiBi project (eibispace.de).
 
 ### Radio
 
-Find and connect to your radio ‚Äî an HL2 / HL2+ (Protocol 1) or a Protocol-2
-radio (BrickSDR2 / **Brick3SDR** / ANAN G2 / ANAN-10‚Äì200D P2). **Discover**
+Find and connect to your radio ó an HL2 / HL2+ (Protocol 1) or a Protocol-2
+radio (BrickSDR2 / **Brick3SDR** / ANAN G2 / ANAN-10ñ200D P2). **Discover**
 scans the LAN, **Open** connects to the selected radio (or just
 **double-click** it), **Close** disconnects, and the status line shows what
 you're connected to. The **connected radio is shown green and bold** in the
 list, so with several radios it's obvious which one is live. Lyra remembers
-the last radio and shows it here on launch. (The toolbar **‚ñ∂ Start / ‚ñ† Stop**
+the last radio and shows it here on launch. (The toolbar **? Start / ¶ Stop**
 does the same thing.)
 
 **One radio at a time.** If the HL2 (or any other row) is already open,
 **Open** will not start Brick3 until you **Close** the live radio first.
-That is not a Brick3 limitation ‚Äî Lyra has a single RX/TX path. Hover Open
+That is not a Brick3 limitation ó Lyra has a single RX/TX path. Hover Open
 while another radio is live: the tooltip says so; clicking Open repeats it
 in the status line.
 
 **Protocol 1 Hermes (not HermesLite)** is a Brick or classic ANAN still on
-the old FPGA. **Open is refused** ‚Äî that is not a bug. Flash **Protocol 2**
+the old FPGA. **Open is refused** ó that is not a bug. Flash **Protocol 2**
 and Open the P2 row. Brick FPGA help: **Anton (linoobs)** on Discord. See
 [Supported radios](#supported-radios).
 
 **Multiple radios.** Keep as many radios in the list as you like and switch
-between them: select one (or double-click) ‚Üí **Open**; to change radios,
+between them: select one (or double-click) ? **Open**; to change radios,
 **Close** the current one first, then Open another. Lyra connects to one
 radio at a time. To keep **separate settings per radio** (model, filter,
-audio path, band memory, calibration‚Ä¶) use the **Rig** menu ‚Äî see
+audio path, band memory, calibrationÖ) use the **Rig** menu ó see
 [Multiple radios & switching rigs](#multiple-radios--switching-rigs).
 
-- **Add by IP** ‚Äî type a radio's address (e.g. `192.168.1.50`) and click
+- **Add by IP** ó type a radio's address (e.g. `192.168.1.50`) and click
   **Add** for a radio **Discover** can't reach: a fixed-IP HL2, one on a
   different subnet, or a network where broadcast is blocked. Lyra sends a
   direct probe to that address and fills in the real board / gateware / RX
@@ -4089,18 +4155,18 @@ audio path, band memory, calibration‚Ä¶) use the **Rig** menu ‚Äî see
 - **Discover** now broadcasts two ways (the limited and the subnet-directed
   broadcast), so it finds radios on networks where one form is blocked.
 
-- **Auto-start radio on launch** (checkbox, default **ON**) ‚Äî when on,
+- **Auto-start radio on launch** (checkbox, default **ON**) ó when on,
   Lyra connects to the last radio automatically at startup (the historical
   behaviour). Untick it to have Lyra open without connecting; you then
-  click **‚ñ∂ Start** when you're ready.
+  click **? Start** when you're ready.
 
-- **P2 radio model** ‚Äî pick the marketed model for the selected Protocol 2
+- **P2 radio model** ó pick the marketed model for the selected Protocol 2
   row. **Brick3SDR** is the ANAN-100D / Angelia class (2 ADC, classic Alex
-  ANT 1/2/3). **BrickSDR** is Hermes-class (one ADC, fixed jack ‚Äî hide the
+  ANT 1/2/3). **BrickSDR** is Hermes-class (one ADC, fixed jack ó hide the
   Alex row). **ANAN-100D** in the list is the same wire class as Brick3SDR
   if you prefer the Apache name.
 
-- **Antenna / RX ADC / RX input / HPF bypass** ‚Äî live on an **open**
+- **Antenna / RX ADC / RX input / HPF bypass** ó live on an **open**
   Protocol 2 radio that actually has those jacks. **RX input** (TRX /
   BYPS / EXT 1 / XVTR) **is** selectable on Brick3SDR and ANAN-100D once
   that radio is Open; it stays grey while an HL2 session is still running
@@ -4111,36 +4177,36 @@ audio path, band memory, calibration‚Ä¶) use the **Rig** menu ‚Äî see
 ### Transmit (PA enable + safety timeout + hardware PTT)
 
 The deliberate-arm safety gates for getting on the air. Both are
-intentionally OUT of the operating-time TX panel ‚Äî they're set-and-
+intentionally OUT of the operating-time TX panel ó they're set-and-
 forget config you arm once when you're ready to transmit, not knobs
 you touch between QSOs.
 
-- **Enable PA** (checkbox, default **OFF**) ‚Äî toggles the HL2 gateware's
+- **Enable PA** (checkbox, default **OFF**) ó toggles the HL2 gateware's
   PA bias. With this OFF, keying MOX or TUN gives you the relay click
   and the wire-MOX state but **zero RF** (the gateware never biases
   the PA). With this ON, MOX + non-zero Drive % produces real RF. **The
   safest first-time-on-the-air bench gate**: leave OFF for relay /
   panadapter / wattmeter wiring checks; turn ON only after you're
   confident in your Drive setting, fade defaults, and amp configuration.
-  Lyra defensively clears PA on every stream close and open ‚Äî restart
+  Lyra defensively clears PA on every stream close and open ó restart
   Lyra and PA is OFF again, no matter where you left it.
 - **TX safety timeout** (spin box, default **600 s = 10 min**, range
-  60 ‚Äì 1200 s) ‚Äî if the radio stays continuously keyed past this
+  60 ñ 1200 s) ó if the radio stays continuously keyed past this
   duration, the FSM auto-releases MOX through the normal keyup
-  sequence (no shortcut on the wire ‚Äî full TR-delay unwind, ATT-on-TX
+  sequence (no shortcut on the wire ó full TR-delay unwind, ATT-on-TX
   restore, the works). A pop-up toast notes the auto-release.
-- **Bypass safety timeout** (checkbox, default OFF) ‚Äî for long-form
+- **Bypass safety timeout** (checkbox, default OFF) ó for long-form
   AM ragchews or slow CW beacons where the 10-minute default is
   genuinely too short. Bypass disables the timer entirely. **Use
-  with intent** ‚Äî a stuck PTT or a software fault now has no host-
+  with intent** ó a stuck PTT or a software fault now has no host-
   side rescue (the HL2 gateware watchdog is still in play, but
   treats EP2 keepalive as the only liveness signal).
 - **Enable hardware PTT input (foot switch / hand mic)** (checkbox,
-  **default OFF**) ‚Äî when ticked, the HL2's hardware PTT-input pin
+  **default OFF**) ó when ticked, the HL2's hardware PTT-input pin
   is read on every status frame and an edge (press / release) is
   forwarded to MOX, so a foot switch, hand-mic PTT, or external
   mic-button keys Lyra just like the on-screen MOX button.
-  **‚ö† Bench-verify before enabling.** Some HL2 units (notably most
+  **? Bench-verify before enabling.** Some HL2 units (notably most
   observed HL2+ / AK4951 units) carry a non-zero PTT-input level at
   RX rest, so an always-on forwarder would mis-read it as a press
   and produce a phantom-TX surge the moment you launch Lyra.
@@ -4148,57 +4214,57 @@ you touch between QSOs.
   with a scope or with the foot-switch unplugged that the pin
   reads stable 0 at rest, then tick this box. If your foot-switch
   press doesn't key after enabling, the issue is upstream of Lyra
-  (HL2 connector / switch / cable / wiring) ‚Äî Lyra can't paper
+  (HL2 connector / switch / cable / wiring) ó Lyra can't paper
   over a dirty level at rest.
 - **RX resume delay after unkey** (spin box, default **50 ms**, range
-  0 ‚Äì 500 ms) ‚Äî how long RX audio stays muted *after* you unkey, so the
+  0 ñ 500 ms) ó how long RX audio stays muted *after* you unkey, so the
   transmit tail still working through the receiver's DSP pipeline drains
   out as silence and the T/R relay settles before you hear RX again.
   Removes the "thud" and the quick echo of your own voice on unkey.
   Raise it if you still hear a bump or echo; lower it for snappier
   break-in. **0** resumes RX instantly (the old behaviour). Works with
-  the **Auto-mute RX while transmitting** option above ‚Äî the auto-mute
+  the **Auto-mute RX while transmitting** option above ó the auto-mute
   holds RX silent *during* TX, this delays the *return* to RX after.
 
-> **Why these are in Hardware, not in TX:** Settings ‚Üí TX is for
+> **Why these are in Hardware, not in TX:** Settings ? TX is for
 > *timing* knobs you might tune to match an external amp's switching
-> spec. Settings ‚Üí Hardware ‚Üí Transmit is the *arm/disarm* surface
-> for "ready to actually radiate" ‚Äî different operational gesture,
-> different cognitive bucket. Both honour each other: PA off ‚áí no
+> spec. Settings ? Hardware ? Transmit is the *arm/disarm* surface
+> for "ready to actually radiate" ó different operational gesture,
+> different cognitive bucket. Both honour each other: PA off ? no
 > RF regardless of timing, and the timing knobs are inert when PA
 > is off.
 
 ### External band-following (filter board / USB-BCD)
 
 The external filter board (OC) and the USB-BCD amp band-code output now
-live on their own tab ‚Äî see [Settings ‚Üí Filters / BCD](#settings--filters--bcd).
+live on their own tab ó see [Settings ? Filters / BCD](#settings--filters--bcd).
 
 ### Navigation (USB encoder / HID wheel)
 
 Windows only. For a USB knob that shows up as a **HID mouse** (the same
-class as Setup ‚Üí Navigation Raw Input in other HPSDR apps). This is **not**
-MIDI ‚Äî a MIDI surface uses a [sidecar](#midi-controllers-sidecar).
+class as Setup ? Navigation Raw Input in other HPSDR apps). This is **not**
+MIDI ó a MIDI surface uses a [sidecar](#midi-controllers-sidecar).
 
-- **Snap VFO wheel to Step** ‚Äî default **off**. First notch lands on the
-  grid in that direction, then steps. `14.228.200` at 500 Hz ‚Üí
+- **Snap VFO wheel to Step** ó default **off**. First notch lands on the
+  grid in that direction, then steps. `14.228.200` at 500 Hz ?
   `14.228.500` (up) or `14.228.000` (down). Off = add the step
   (`14.228.700`).
-  - **VFO LED, not on a digit**, and **USB encoder** ‚Üí that VFO's Tuning
+  - **VFO LED, not on a digit**, and **USB encoder** ? that VFO's Tuning
     **Step** (VFO A and VFO B each have their own).
-  - **Panadapter wheel** ‚Üí Display **Panafall** step.
+  - **Panadapter wheel** ? Display **Panafall** step.
   - Wheel **on a digit** always steps that place. Panadapter **click**
     still uses Display **Exact / 100 Hz**.
-- **USB encoder / HID mouse wheel tunes the VFO** ‚Äî master enable (off
+- **USB encoder / HID mouse wheel tunes the VFO** ó master enable (off
   until you pick a device).
-- Device list ‚Äî every attached HID mouse. Pick the knob, not your
+- Device list ó every attached HID mouse. Pick the knob, not your
   pointing mouse. **Refresh** re-scans if you plugged it in after opening
   Settings.
-- **Wheel test** ‚Äî the idle box flashes red on each notch from the
+- **Wheel test** ó the idle box flashes red on each notch from the
   *selected* device even if the master enable is still off, so you can
   identify the right row first.
-- **Listen when Lyra is not focused** ‚Äî keep the encoder live while you
+- **Listen when Lyra is not focused** ó keep the encoder live while you
   work in a logger. Only that HID device; the desktop mouse is unchanged.
-- **Wheel only adjusts VFO** (default on) ‚Äî the encoder does not also
+- **Wheel only adjusts VFO** (default on) ó the encoder does not also
   scroll the panadapter.
 
 Each notch moves the **focused** VFO by the Tuning-panel **Step** (CW
@@ -4211,62 +4277,62 @@ Lyra runs without a console window, so if something misbehaves there's no
 black terminal to copy errors from. Instead, Lyra keeps a **diagnostic
 log** you can read, copy, and send to us.
 
-- **Help ‚Üí Show Log‚Ä¶** opens the log viewer ‚Äî a scrolling view of this
-  session's diagnostic messages with **Copy all**, **Save‚Ä¶**, and **Open
+- **Help ? Show LogÖ** opens the log viewer ó a scrolling view of this
+  session's diagnostic messages with **Copy all**, **SaveÖ**, and **Open
   log folder** buttons. It updates live while open.
 - **Enable verbose debug logging** (here in Diagnostics, also a checkbox
   in the log viewer) turns on detailed capture. Leave it **off** for
-  normal use ‚Äî the log then keeps only warnings and errors and stays
+  normal use ó the log then keeps only warnings and errors and stays
   small. Turn it **on** when you're chasing a problem: enable it,
   reproduce the issue, then Copy or Save the log.
 - A copy of the log is always written to a file on disk
-  (`‚Ä¶/N8SDR/Lyra-cpp/logs/lyra-log.txt`, reachable via **Open log
-  folder**), refreshed each launch ‚Äî so even a crash leaves a trace.
+  (`Ö/N8SDR/Lyra-cpp/logs/lyra-log.txt`, reachable via **Open log
+  folder**), refreshed each launch ó so even a crash leaves a trace.
 
 **To capture a log for a bug report:**
 
-1. Open **Help ‚Üí Show Log‚Ä¶**.
+1. Open **Help ? Show LogÖ**.
 2. Tick **Verbose debug logging** (bottom-left of the viewer). Leave the
    window open.
-3. **Reproduce the problem** ‚Äî make it happen, and let it run for 30‚Äì60
+3. **Reproduce the problem** ó make it happen, and let it run for 30ñ60
    seconds so it's well captured.
-4. Click **Save‚Ä¶** (pick a filename like `lyra-log.txt`) ‚Äî or **Copy all**
+4. Click **SaveÖ** (pick a filename like `lyra-log.txt`) ó or **Copy all**
    and paste it into your message.
 5. Send the log with a one-line note of what it was doing and what you
    expected instead.
 
-### Lyra won't start / hangs at launch ‚Äî Safe Boot
+### Lyra won't start / hangs at launch ó Safe Boot
 
 Almost all "it just spins and never shows a window" cases are a **wedged
-audio device** ‚Äî most often a virtual audio cable (VoiceMeeter, VB-Cable)
+audio device** ó most often a virtual audio cable (VoiceMeeter, VB-Cable)
 that Windows has left in a bad state. Lyra enumerates audio devices
 *before* the window appears, and a stuck device can fault right there, so
 you never see anything. Lyra now guards that step and leaves a breadcrumb
-in the log. There are two layers to get you back in ‚Äî the first is automatic:
+in the log. There are two layers to get you back in ó the first is automatic:
 
 - **Automatic recovery (no action needed).** If a launch doesn't finish, the
   next one steps the graphics backend down to a safer one; and if startup
-  *still* fails once it's reached the software renderer ‚Äî meaning the fault
-  isn't graphics at all ‚Äî Lyra **resets just your panel layout to the
+  *still* fails once it's reached the software renderer ó meaning the fault
+  isn't graphics at all ó Lyra **resets just your panel layout to the
   default** and tries again. Every other setting (callsign, radio, DSP,
   profiles) is kept, and you'll see a one-time notice explaining what
   happened. This clears the most common "won't launch after an upgrade"
   case on its own; your real graphics backend is restored on the next launch.
 - **Launch with `--safe`** (or set the environment variable `LYRA_SAFE=1`).
   Safe Boot uses **software graphics**, **skips audio-device enumeration**,
-  **doesn't auto-connect**, and comes up in the **default panel layout** ‚Äî so
+  **doesn't auto-connect**, and comes up in the **default panel layout** ó so
   a wedged audio device, GPU driver, or a bad remembered layout can't block
   startup. It's fully non-destructive: your saved layout is left untouched
   and returns on your next normal launch. Change the offending setting, then
   restart normally.
 - If it *still* won't start, the log at
-  `‚Ä¶/N8SDR/Lyra-cpp/logs/lyra-log.txt` shows how far startup got ‚Äî attach it
+  `Ö/N8SDR/Lyra-cpp/logs/lyra-log.txt` shows how far startup got ó attach it
   to a bug report (see below).
-- **Last resort ‚Äî clear Lyra's saved settings** (rarely needed now that
+- **Last resort ó clear Lyra's saved settings** (rarely needed now that
   recovery is automatic; this forgets your layout/preferences but always
   un-sticks a bad remembered state). In a Command Prompt:
   `reg delete "HKCU\Software\N8SDR\Lyra-cpp" /f`, then launch Lyra again for a
-  clean first-run. Your backup snapshots survive this ‚Äî restore one afterward
+  clean first-run. Your backup snapshots survive this ó restore one afterward
   to get your settings back (the layout section stays off, so the bad layout
   won't come back with them).
 
@@ -4275,48 +4341,48 @@ or restart/reset the virtual audio cable, then launch Lyra normally.
 
 ### Getting help / reporting a bug
 
-Testers and bug reports are welcome ‚Äî Lyra is in active development.
+Testers and bug reports are welcome ó Lyra is in active development.
 
 - **Discord (preferred for questions & quick help):**
-  [discord.gg/BwjsQvjcSc](https://discord.gg/BwjsQvjcSc) ‚Äî questions, feature
+  [discord.gg/BwjsQvjcSc](https://discord.gg/BwjsQvjcSc) ó questions, feature
   ideas, and getting unstuck.
 - **Bug reports:** file a
   [GitHub issue](https://github.com/N8SDR1/Lyra-SDR-cpp/issues) (or post in
-  Discord). Attach the **log as a text file** (use **Save‚Ä¶** in the log
-  viewer ‚Äî don't worry about the on-disk copy, the saved `.txt` is easiest
+  Discord). Attach the **log as a text file** (use **SaveÖ** in the log
+  viewer ó don't worry about the on-disk copy, the saved `.txt` is easiest
   to attach).
 
 To make a report actionable, please include:
 
-- **The diagnostic log** ‚Äî saved as a `.txt` and attached (see the capture
+- **The diagnostic log** ó saved as a `.txt` and attached (see the capture
   steps above).
-- **Lyra version** ‚Äî **Help ‚Üí About**, or the installer filename.
+- **Lyra version** ó **Help ? About**, or the installer filename.
 - **Windows version** (e.g. Windows 11 23H2) and your **PC basics** (CPU,
   RAM) if it's a performance or audio-glitch issue.
-- **Your radio** ‚Äî **HL2 or HL2+**, and your gateware version if you know
+- **Your radio** ó **HL2 or HL2+**, and your gateware version if you know
   it.
-- **What you did and what happened** ‚Äî the steps to reproduce, and what you
+- **What you did and what happened** ó the steps to reproduce, and what you
   expected instead.
 
 ---
 
-## Settings ‚Üí Filters / BCD
+## Settings ? Filters / BCD
 
 Everything that makes an **external band-following accessory follow your
 tuning** lives here. On an **HL2 / HL2+** there are **two analog-voltage
-paths** plus OC filters ‚Äî they are not the same pin. Protocol 2 radios
+paths** plus OC filters ó they are not the same pin. Protocol 2 radios
 (Brick SDR, ANAN) do not use the Pico I2C analog path.
 
-If you only need ‚Äúwhat do I turn on for *my* Hermes Lite,‚Äù start at
+If you only need ìwhat do I turn on for *my* Hermes Lite,î start at
 [Which Hermes Lite station is mine?](#which-hermes-lite-station-is-mine)
 (Band dock **RF1** / **Alt**, N2ADR, GPA100 / J4, basic vs IO-board
 transverter). This tab is the pin-level detail.
 
 | Path | Pin | How Lyra turns it on | Same as |
 |------|-----|----------------------|---------|
-| Gateware Band Volts | **J3** (fan PWM / GPIO04_Fan) | **HL2 Band Volts on J3** checkbox | DeskHPSDR RX ‚Üí *HL2 Band Volts / Dither Bit*; MI0BOT Thetis *HL2 Band Volts* |
-| Pico analog (stock `n2adr_basic`) | **J4 pin 8** | Always on Protocol 1 ‚Äî Lyra writes TX Hz over I2C **0x1D** (I2C2) | Thetis / Quisk / SparkSDR (same Pico TX-freq writes; OC is filters only) |
-| N2ADR LPF relays | J16 ‚Üí I2C **0x20** | **Enable N2ADR / IO board** | DeskHPSDR `filter_board = N2ADR` |
+| Gateware Band Volts | **J3** (fan PWM / GPIO04_Fan) | **HL2 Band Volts on J3** checkbox | DeskHPSDR RX ? *HL2 Band Volts / Dither Bit*; MI0BOT Thetis *HL2 Band Volts* |
+| Pico analog (stock `n2adr_basic`) | **J4 pin 8** | Always on Protocol 1 ó Lyra writes TX Hz over I2C **0x1D** (I2C2) | Thetis / Quisk / SparkSDR (same Pico TX-freq writes; OC is filters only) |
+| N2ADR LPF / J16 OC | P1: J16 ? I2C **0x20**. P2: HP **[1401]** (`OC<<1`) | **Enable N2ADR / IO board** | DeskHPSDR `filter_board` / `high_priority[1401]` |
 
 USB-BCD stays off until you pick a cable. Turn N2ADR off if you have no filter board (analog still follows).
 
@@ -4327,35 +4393,55 @@ any analog burst still queued from the previous band, and only
 coalesces a hop after BYTE0 is on the wire. A leftover 80 m write
 cannot leave **J4 pin 8** on the 80 m voltage after you hop to 20 m.
 
-### Filter board ‚Äî OC Control (J16 pins)
+### Filter board ó OC Control (J16 pins)
 
 The HL2's **J16 open-collector (OC) pins** drive an external band-pass
 filter board (N2ADR or compatible) so its filters follow the band
-you're on ‚Äî front-end protection against strong out-of-band signals (a
+you're on ó front-end protection against strong out-of-band signals (a
 nearby AM broadcaster, say). Gateware relays those bits over I2C
 (addr **0x20**). Stock Jim Ahlstrom Pico firmware (`n2adr_basic`) PWM
-on **J4 pin 8** follows **TX frequency** written over I2C **0x1D** ‚Äî not
+on **J4 pin 8** follows **TX frequency** written over I2C **0x1D** ó not
 the OC bits. Analog on **J3** is the separate Band Volts checkbox.
 
-- **Enable N2ADR / IO board (OC / LPF relays, not analog)** ‚Äî
-  turns OC band-switching on (HL2 / HL2+ only; default on). Off = OC
-  idle. Pico TX-Hz analog still runs on Protocol 1. Harmless with no
-  board. **J3** analog is Band Volts, further down.
-- **Live pins** (top-right) ‚Äî the seven cells light to show which J16
+- **OC accessory** (Off / N2ADR / Custom) ó what J16 is for, **per
+  rig**. Same idea as Thetis **Ext Control** / DeskHPSDR **OC**: the
+  host emits the pin ticks **you** set. It does **not** auto-choose
+  Yaesu BCD for a Brick or ANAN DB9. Hermes Lite defaults to N2ADR;
+  Brick / ANAN default **Off** (onboard filters are Alex).
+  - **Off** ó emit 0. Table is kept.
+  - **N2ADR** ó stamp the stock HF LPF map. Xvtr rows stay empty.
+    Editing a tick promotes to **Custom**.
+  - **Custom** ó emit the grid as you ticked it.
+  **Example Yaesu AñD** is only a starting grid (pins 1ñ4 = A/B/C/D).
+  Verify against *your* amp and cable (ANAN OC is often inverted;
+  Brick 2 vs Brick 3 DB9 pin order differs). Then edit.
+  Protocol 1 (HL2) sends J16 via I2C **0x20**. Protocol 2 sends the
+  same 7 bits on high-priority **[1401]**. Pico analog is Protocol 1
+  only. **J3** analog is Band Volts, further down.
+- **N2ADR pin example** (on the tab, and as column tips): pin 1 = 160 m,
+  2 = 80 m, 3 = 60/40 m, 4 = 30/20 m, 5 = 17/15 m, 6 = 12/10 m,
+  7 = 3 MHz HPF (RX on 80ñ10 m). 6 m = all off. Xvtr empty = J16 idle;
+  copy 10 m (RX 6+7, TX 6) if the HL2 LPF must stay on the IF.
+- **Live pins** (top-right) ó the seven cells light to show which J16
   pins are being driven **right now**, on the wire. They follow the band
   as you tune and flip to the transmit pattern while you're keyed.
-- **The per-band grid** ‚Äî one row per band, with a **J16 Receive pins**
-  block (green) and a **J16 Transmit pins** block (red), pins 1‚Äì7 each.
-  Tick a pin to drive it on that band for RX and/or TX. Edits apply and
-  save immediately. This is the heart of it: the grid is what tells the
-  board which filter to select on each band.
-- **N2ADR preset** ‚Äî loads the standard N2ADR filter-board pin map (the
-  default). **Clear all** ‚Äî blanks every band (start from scratch).
-- **Allow hot switching** ‚Äî lets transmit-pin edits take effect while
-  you're transmitting. Off (default) is safer ‚Äî edits apply on the next
+- **The per-band grid** ó one row per amateur band (160 mñ6 m), then
+  **named Xvtr chips** under that.
+  Each row has **J16 Receive pins** (green) and **J16 Transmit pins**
+  (red), pins 1ñ7. Tick a pin to drive it on that band or chip. The live
+  row is highlighted. Edits apply and save immediately.
+- **Xvtr rows default empty (all pins off).** Selecting a Mini / 2 m
+  chip then idles J16 so an **XPA125 on HF** does not stay on the 10 m
+  IF pattern. If the **N2ADR LPF** must follow the radioís IF, copy the
+  10 m ticks onto that Xvtr row.
+- **Reload N2ADR HF** ó same as picking N2ADR in the combo (HF only).
+  **Example Yaesu AñD** ó optional starting ticks only; then edit.
+  **Clear all** ó blanks HF and Xvtr and switches to Custom.
+- **Allow hot switching** ó lets transmit-pin edits take effect while
+  you're transmitting. Off (default) is safer ó edits apply on the next
   key.
 
-> ‚ö† **Pre-antenna gate.** Before you key RF into a filter board, verify
+> ? **Pre-antenna gate.** Before you key RF into a filter board, verify
 > the pins in the grid match your board's physical wiring, at low power,
 > **on every band**. Wrong pins = wrong filter for the band =
 > out-of-band emissions or a blown LPF relay.
@@ -4365,96 +4451,99 @@ the OC bits. Analog on **J3** is the separate Band Volts checkbox.
 For each of the seven pins you can choose **when** its transmit pattern
 engages, and whether it also gates an external PA:
 
-- **Transmit action** ‚Äî the condition that counts as "transmit" for that
+- **Transmit action** ó the condition that counts as "transmit" for that
   pin: **Mox**, **Tune**, **2-Tone**, or any combination (default
   **Mox / Tune / 2-Tone** = engage on all three).
-- **PA¬∑RX / PA¬∑TX** ‚Äî mark a pin as feeding an external power amplifier's
+- **PA∑RX / PA∑TX** ó mark a pin as feeding an external power amplifier's
   enable on receive and/or transmit.
 
-**Split pins (per-VFO)** is reserved ‚Äî it activates with the second
+**Split pins (per-VFO)** is reserved ó it activates with the second
 receiver (RX2).
 
-### USB-BCD (linear-amp band switching)
+### USB-BCD (PC FTDI cable ó same as Thetis)
 
-Drives a Yaesu-style **BCD band code** out an FTDI cable so an external
-linear amp's auto-bandswitch follows Lyra's band. Tick **Enable
-USB-BCD**, choose your **BCD cable**, and the **BCD output** readout shows
-the current code. Two bands have no standard BCD code of their own, with an
+Thetis **USB/BCD Cable** is the only place those programs auto-write
+Yaesu band codes, and it is an **FTDI dongle on the PC**, not the radio
+DB9. Lyra matches that. Tick **Enable USB-BCD**, choose the cable, and
+the readout shows the code. For a Brick/ANAN accessory jack, use the
+**OC grid** (tick pins), not this cable.
+
+Two bands have no standard BCD code of their own, with an
 option to borrow the adjacent band's filter:
 
-- **60 m uses the 40 m filter (BCD 3)** ‚Äî sends the 40 m code on 60 m
+- **60 m uses the 40 m filter (BCD 3)** ó sends the 40 m code on 60 m
   instead of bypassing.
-- **11 m uses the 10 m filter (BCD 9)** ‚Äî sends the 10 m code on the
+- **11 m uses the 10 m filter (BCD 9)** ó sends the 10 m code on the
   11 m / CB band (the appropriate adjacent filter) instead of bypassing.
 
-> ‚ö† **Operate only within the maximum power and band limits permitted by
+> ? **Operate only within the maximum power and band limits permitted by
 > your country / region's regulations.** This control selects an amp
 > filter; it does not change what you are licensed to transmit.
 
-> ‚ö† **Verify before you key.** Confirm the wiring and do a low-power test
-> on each band before transmitting at full power ‚Äî the wrong code can
+> ? **Verify before you key.** Confirm the wiring and do a low-power test
+> on each band before transmitting at full power ó the wrong code can
 > route TX through the wrong filter.
 
 (If the FTDI driver, `ftd2xx.dll`, isn't installed, this section says so
-instead ‚Äî install the FTDI D2XX driver to use USB-BCD.)
+instead ó install the FTDI D2XX driver to use USB-BCD.)
 
-### Band Volts on J3 (fan PWM) ‚Äî leave off for Pico / J4
+### Band Volts on J3 (fan PWM) ó leave off for Pico / J4
 
 **Do not tick this** for stock Pico analog, M0AWS DB9 BAND, or a
 GP100/GPA100 on **J4 pin 8**. That path is Protocol 1 TX-Hz on I2C
-**0x1D** (always sent) ‚Äî matching Thetis/Quisk. The N2ADR checkbox is
+**0x1D** (always sent) ó matching Thetis/Quisk. The N2ADR checkbox is
 OC/LPF only.
 
 Use this checkbox **only** if the amp is jumpered to **IO-board J3**
 (the fan header / GPIO04_Fan). Tick **HL2 Band Volts on J3 / fan-PWM
-pin (dither bit)**. That is Protocol-1 C0=0x00 C3 bit 3 ‚Äî the same bit
+pin (dither bit)**. That is Protocol-1 C0=0x00 C3 bit 3 ó the same bit
 DeskHPSDR and MI0BOT Thetis use. Off (default) leaves J3 as a cooling
 fan.
 
-> ‚ö† **Trade-off:** while this is on, J3 outputs band voltage **instead
+> ? **Trade-off:** while this is on, J3 outputs band voltage **instead
 > of** fan-speed control. Gateware must include the fan/band-volts
-> block (HL2 wiki Band-Volts, typically ‚â•72p5). Stock ak4951 builds
+> block (HL2 wiki Band-Volts, typically =72p5). Stock ak4951 builds
 > without that block hold the pin low, so the checkbox does nothing.
 
 Stop and Start the radio after you enable it so the dither bit is
 seeded on the first C&C frame. This is independent of N2ADR OC/LPFs
-and of HL2+ AK4951 serial band-follow (HardRock-50 / AH-4 ‚Äî no setting
+and of HL2+ AK4951 serial band-follow (HardRock-50 / AH-4 ó no setting
 needed here).
 
-## Settings ‚Üí Audio
+## Settings ? Audio
 
 Where Lyra sends received audio:
 
-- **HL2 audio jack (AK4951)** ‚Äî the default on HL2+ hardware. Audio is
+- **HL2 audio jack (AK4951)** ó the default on HL2+ hardware. Audio is
   decoded on the PC, sent back to the radio, and played from the HL2's own
   headphone jack. Single-crystal, lowest latency, bypasses the PC sound
   card.
-- **PC sound device** ‚Äî pick any output Windows offers (sound card,
+- **PC sound device** ó pick any output Windows offers (sound card,
   headphones, a virtual audio cable to WSJT-X / FLDigi, etc.).
 
 Pick your output device here; everyday **Mute** and **Vol** stay on the
-[Audio panel](#audio-panel). This choice is saved **per rig** ‚Äî each radio
+[Audio panel](#audio-panel). This choice is saved **per rig** ó each radio
 remembers its own output path and device across rig switches (see
 [Multiple radios & switching rigs](#multiple-radios--switching-rigs)).
 
-**RX filter low** and **TX filter low** ‚Äî the low cutoff for the
-SSB / DIG audio bandpass, one spin each. Range **0‚Äì500 Hz**, default
+**RX filter low** and **TX filter low** ó the low cutoff for the
+SSB / DIG audio bandpass, one spin each. Range **0ñ500 Hz**, default
 **100 Hz**. The same controls sit on the
 [Filters panel](#filters-panel), under the bandwidth combos. With
 **Lock TX/RX BW** on, the two lows track and turning the lock on
 copies the RX low into the TX low. With the lock off they stay apart.
 
-- **100‚Äì200 Hz** suppresses 50/60 Hz mains coupling on the mic path
-  and reduces low-end rumble on receive ‚Äî safe choice for narrow
+- **100ñ200 Hz** suppresses 50/60 Hz mains coupling on the mic path
+  and reduces low-end rumble on receive ó safe choice for narrow
   comms.
-- **50‚Äì70 Hz** preserves chest-resonance / low-end body for
-  ESSB-style wide audio ‚Äî verify your station isn't picking up
+- **50ñ70 Hz** preserves chest-resonance / low-end body for
+  ESSB-style wide audio ó verify your station isn't picking up
   mains hum at very low cuts.
 - **0 Hz** opens the filter all the way down to the carrier (no
-  low cut) ‚Äî some operators want this for ultra-wide ESSB into a
+  low cut) ó some operators want this for ultra-wide ESSB into a
   clean RF environment.
 
-Applies to **SSB and DIG modes only** (USB / LSB / DIGU / DIGL ‚Äî
+Applies to **SSB and DIG modes only** (USB / LSB / DIGU / DIGL ó
 the asymmetric passband case). CW is pitch-centred and AM / DSB /
 FM are symmetric around DC; those modes ignore this setting.
 
@@ -4467,13 +4556,13 @@ is the spin, not that drag.
 > [profile](#profiles-txrx-chain-presets) stores its own RX + TX
 > bandwidth + filter-low edge and applies them on recall (manual or
 > per-mode-family auto-recall). This control is the live value used
-> when no profile is active ‚Äî save it into a profile to make it stick
+> when no profile is active ó save it into a profile to make it stick
 > per setup.
 
 ### Virtual Audio Cable (VAC1)
 
-VAC1 bridges audio between Lyra and a PC sound device ‚Äî typically a
-**virtual audio cable** (VB-Audio CABLE, VAC, etc.) ‚Äî so a digital-mode
+VAC1 bridges audio between Lyra and a PC sound device ó typically a
+**virtual audio cable** (VB-Audio CABLE, VAC, etc.) ó so a digital-mode
 or soundcard program can hear Lyra's receive audio and feed Lyra its
 transmit audio. As of **v0.3.0** both directions run on one full-duplex
 audio stream, and receive audio is automatically muted out of the cable
@@ -4482,38 +4571,38 @@ end-to-end digital-mode wiring see
 [Digital modes over VAC](#digital-modes-over-vac-virtual-audio-cable); the
 controls here are:
 
-- **Enable VAC1 (RX‚ÜíPC and PC‚ÜíTX)** ‚Äî master switch; powers the VAC
+- **Enable VAC1 (RX?PC and PC?TX)** ó master switch; powers the VAC
   engine (receive into the cable, and the input path if you also arm it
-  as the mic). **Enable is not the same as ‚ÄúTX from VAC.‚Äù**
-- **Use VAC1 as TX source** ‚Äî same as **Settings ‚Üí TX ‚Üí Mic source =
+  as the mic). **Enable is not the same as ìTX from VAC.î**
+- **Use VAC1 as TX source** ó same as **Settings ? TX ? Mic source =
   PC Soundcard (VAC1)**. Greyed out when Mic source is **TCI** so a
   logger/digital app using TCI audio is not stolen.
-- **Auto-enable for digital modes (disable for others)** ‚Äî when ticked,
+- **Auto-enable for digital modes (disable for others)** ó when ticked,
   VAC1 turns on automatically **only** for DIGU / DIGL and **off** for
   every other mode (including USB). USB with this ticked will **stop**
   VAC even if Enable looks on.
-- **Driver** ‚Äî the audio backend (PortAudio host API: **WASAPI**,
+- **Driver** ó the audio backend (PortAudio host API: **WASAPI**,
   DirectSound, MME, or WDM-KS) the VAC devices live under. **WASAPI is the
   right choice for virtual cables.** Changing the driver repopulates the
   Output and Input device lists below with that backend's devices;
   existing selections carry over by name where the device still exists.
-- **Output device** ‚Äî the PC output Lyra sends RX audio to (the cable's
+- **Output device** ó the PC output Lyra sends RX audio to (the cable's
   playback endpoint your digital app records from). Pick the **virtual
-  cable, not your speakers**. `(none)` leaves the RX‚ÜíPC direction off.
-- **VAC RX gain** ‚Äî trims the level of the RX audio Lyra feeds into the
+  cable, not your speakers**. `(none)` leaves the RX?PC direction off.
+- **VAC RX gain** ó trims the level of the RX audio Lyra feeds into the
   cable.
-- **Input device** ‚Äî the PC input Lyra reads transmit audio from (the
+- **Input device** ó the PC input Lyra reads transmit audio from (the
   cable's recording endpoint your digital app plays into). Used **only
-  when Settings ‚Üí TX ‚Üí Mic source = "PC Soundcard (VAC1)"**. `(none)`
-  leaves the PC‚ÜíTX direction off.
-- **VAC TX gain** ‚Äî preamp on the captured PC mic audio before it enters
+  when Settings ? TX ? Mic source = "PC Soundcard (VAC1)"**. `(none)`
+  leaves the PC?TX direction off.
+- **VAC TX gain** ó preamp on the captured PC mic audio before it enters
   the transmit chain.
-- **Combine input (mono)** ‚Äî sum the captured left + right channels to
+- **Combine input (mono)** ó sum the captured left + right channels to
   mono (use when the app puts its modulator audio on a single channel).
 
 > **For a full receive-and-transmit bridge, select BOTH an Output and an
-> Input device** ‚Äî leaving either on `(none)` disables that direction.
-> Transmit also requires **Settings ‚Üí TX ‚Üí Mic source = "PC Soundcard
+> Input device** ó leaving either on `(none)` disables that direction.
+> Transmit also requires **Settings ? TX ? Mic source = "PC Soundcard
 > (VAC1)"**; with the mic source on anything else (the codec mic, or TCI)
 > a VAC transmit produces **no power**. The
 > [Digital modes over VAC](#digital-modes-over-vac-virtual-audio-cable)
@@ -4526,10 +4615,10 @@ VAC2 is a **second** full-duplex cable, independent of VAC1, and carries
 second decoder on VAC2 (RX2). Enable **SUB** so VAC2 has RX2; with SUB
 off the cable stays open but **silent**.
 
-- **Enable VAC2** ‚Äî starts the second PortAudio stream (`vac2/*` keys).
-- **Use VAC2 as TX source** ‚Äî same as **Mic source = PC Soundcard (VAC2)**.
+- **Enable VAC2** ó starts the second PortAudio stream (`vac2/*` keys).
+- **Use VAC2 as TX source** ó same as **Mic source = PC Soundcard (VAC2)**.
   Mutually exclusive with VAC1 TX and with **TCI** audio (TCI always wins).
-- Device / gain / buffer / latency / Combine / Mute-will-mute ‚Äî same
+- Device / gain / buffer / latency / Combine / Mute-will-mute ó same
   meanings as VAC1, on a separate device pair (e.g. CABLE-C / CABLE-D).
 
 If both VAC1 and VAC2 have **Auto-enable for digital** on, TX prefers
@@ -4537,37 +4626,37 @@ If both VAC1 and VAC2 have **Auto-enable for digital** on, TX prefers
 only VAC2 auto-digital is live.
 
 VAC2 **enable / auto-digital / gains / latency / buffer size** save with
-the active TX/RX profile (same as VAC1). Device names stay in Settings ‚Üí
+the active TX/RX profile (same as VAC1). Device names stay in Settings ?
 Audio. Recalling a pre-VAC2 profile leaves VAC2 off.
 
 ---
 
-## Settings ‚Üí DSP (filter type)
+## Settings ? DSP (filter type)
 
-This tab sets the DSP **filter type** per mode family ‚Äî and it is
+This tab sets the DSP **filter type** per mode family ó and it is
 deliberately the only DSP knob here. If you've used Thetis you'll
-remember its **DSP ‚Üí Options** page full of buffer-size, filter-size
+remember its **DSP ? Options** page full of buffer-size, filter-size
 (taps) and FFT-mode controls; Lyra does not copy that, on purpose.
 
 ### What the control does
 
-For each mode family ‚Äî **Phone** (SSB / AM / SAM / DSB), **FM**,
-**CW** (RX only), and **Digital** (DIGU / DIGL / DRM) ‚Äî you pick the
+For each mode family ó **Phone** (SSB / AM / SAM / DSB), **FM**,
+**CW** (RX only), and **Digital** (DIGU / DIGL / DRM) ó you pick the
 filter type for RX and (where applicable) TX:
 
-- **Linear Phase** *(default)* ‚Äî the cleanest, perfectly symmetric
+- **Linear Phase** *(default)* ó the cleanest, perfectly symmetric
   filter response. This is what every install ships with, and what
   Lyra has always used.
-- **Low Latency** ‚Äî a *minimum-phase* filter that trims the filter's
+- **Low Latency** ó a *minimum-phase* filter that trims the filter's
   group delay (the built-in delay every sharp filter adds). Useful
   where round-trip timing matters: digital modes (VarAC / WSJT-X
   acking faster) and CW monitoring. The trade-off is a little phase
-  asymmetry ‚Äî most operators won't hear it on SSB.
+  asymmetry ó most operators won't hear it on SSB.
 
 It's **opt-in**: out of the box every cell is Linear Phase, so an
 upgrade changes nothing. Flip a family to Low Latency only if you
 want it. The choice applies automatically when you change mode and is
-remembered across sessions. **CW transmit** has no entry ‚Äî CW keying
+remembered across sessions. **CW transmit** has no entry ó CW keying
 is handled by the keyer, not a TX filter.
 
 ### Why Lyra doesn't have Thetis's buffer / taps / FFT options
@@ -4578,65 +4667,65 @@ CPU-versus-latency trade-offs you had to balance by hand on slower
 machines.
 
 Lyra is a native **Qt 6 / C++23** application built for **modern
-hardware** ‚Äî multi-core CPUs, plenty of RAM, and a **Vulkan** GPU
+hardware** ó multi-core CPUs, plenty of RAM, and a **Vulkan** GPU
 rendering pipeline. It simply runs the DSP at a high-quality fixed
 buffer all the time, so there is no trade-off left to make: you get
 low latency *and* sharp filters at once, with no tuning required. The
 one setting that still changes the *feel* on a fast machine is filter
-*type* (group delay) ‚Äî which is exactly what this tab exposes.
+*type* (group delay) ó which is exactly what this tab exposes.
 Everything Thetis made you tune for performance, Lyra handles
 automatically.
 
-## Settings ‚Üí TX (Mic + ALC + Leveler, TR sequencing + cos¬≤ fade)
+## Settings ? TX (Mic + ALC + Leveler, TR sequencing + cos≤ fade)
 
-> **‚ö† Read [Operating with an external amplifier](#operating-with-an-external-amplifier-hot-switch-protection) FIRST**
+> **? Read [Operating with an external amplifier](#operating-with-an-external-amplifier-hot-switch-protection) FIRST**
 > if you're driving a solid-state HF linear from the HL2. The TR-
 > sequencing + fade defaults on this tab are **hot-switch-safe** for
 > typical 1 kW SS linears; reducing them without knowing your amp's
 > T/R relay settle spec can damage the PA. Tooltips on the most
 > dangerous knobs carry the warning; don't dismiss it.
 
-**Layout (v0.2.x ¬ß15.28 polish):** the tab is now organized in **two
-columns** with cyan column headers at the top ‚Äî **TIMING** (left:
-TR Sequencing + Amplitude Envelope + Tune ‚Äî set once for your amp +
-station) and **AUDIO + GAIN** (right: Mic + ALC + Leveler ‚Äî operating
+**Layout (v0.2.x ß15.28 polish):** the tab is now organized in **two
+columns** with cyan column headers at the top ó **TIMING** (left:
+TR Sequencing + Amplitude Envelope + Tune ó set once for your amp +
+station) and **AUDIO + GAIN** (right: Mic + ALC + Leveler ó operating
 gain stages you tune actively).  All values persisted across Lyra
 restarts; live-apply (changes take effect on the next MOX edge).
 
 ### Mic + ALC (TXA input + output gain stages)
 
 The full operator-tunable TX-input-to-modulator-output gain chain,
-rendered top-to-bottom in **signal-flow order** ‚Äî what the audio
+rendered top-to-bottom in **signal-flow order** ó what the audio
 sees first is at the top, what it sees last is at the bottom:
 
 ```
-Mic source ‚Üí Mic Boost (+20 dB HW) ‚Üí Mic Gain (SW) ‚Üí Leveler (optional) ‚Üí bp0 ‚Üí ALC ‚Üí wire
+Mic source ? Mic Boost (+20 dB HW) ? Mic Gain (SW) ? Leveler (optional) ? bp0 ? ALC ? wire
 ```
 
 | Knob | Default | What it controls |
 |---|---|---|
-| **Mic source** | Mic In (codec) | Picks the audio source driving the TX chain. **Mic In** = the HL2 / HL2+ codec mic input (the v0.2.x default; this is the hand-mic / headset-mic / desk-mic path). **TCI** = inbound TX_AUDIO_STREAM from a digital-modes TCI client (MSHV / JTDX / FlDigi); pick this for digital-mode operation so the client's modulator audio replaces the hand-mic. **PC Soundcard (VAC1)** / **(VAC2)** route TX audio from Settings ‚Üí Audio VAC1 or VAC2 (see [Digital modes over VAC](#digital-modes-over-vac-virtual-audio-cable)). VAC2 needs **SUB** for RX2 audio into the cable. TCI audio and VAC TX are exclusive ‚Äî TCI always wins. A TCI client that sends `TRX:0,true,tci` auto-selects TCI ‚Äî the picker tracks it. |
-| **Mic Boost** | OFF | HL2 hardware +20 dB analog mic preamp (codec PGA, single bit on the wire ‚Äî C0 0x12 C2 bit 0). Pure hardware boost ahead of the digital chain. Enable when your hand mic / headset mic is genuinely too quiet to hit the modulator at a reasonable level even with the Mic Gain slider near max. Hardware is 2-state (off / +20 dB); intermediate trim comes from Mic Gain stacked on top. **Only affects the codec mic input** ‚Äî PC mic / TCI sources bypass the codec PGA entirely, so this checkbox has no effect on those routes. Persisted across launches. |
-| **Mic Gain** | 0 dB | The mic-into-modulator gain (WDSP TXA PanelGain1 ‚Äî TXA chain stage #3, before phrot / EQ / leveler / CFCOMP / bandpass / compressor / OSCtrl / ALC). **Bidirectionally bound with the TxPanel front-UI slider** ‚Äî slider for quick QSO-time adjustments, spin-box here for typed precision. 0 dB = WDSP unity; +10 to +20 dB typical SSB; +25 to +35 dB ESSB with headroom. Range ‚àí90 dB to +40 dB matches the reference's Default TX profile. **Stacks on top of Mic Boost** ‚Äî if Mic Boost is ON, the modulator sees Mic Boost +20 dB + Mic Gain combined. |
-| **ALC Max Gain** ‚ö† | 3 (LINEAR) | The ALC (Automatic Level Control) max-gain ceiling ‚Äî the always-on output limiter that catches peaks the leveler and compressor didn't bound, **before** the I/Q reaches the wire. **LINEAR amplitude factor (NOT dB) ‚Äî units corrected in ¬ß15.27**: 1 = unity (limiter cannot amplify, only attenuate); 3 = the verified reference's default = 3√ó amplitude headroom = +9.54 dB of allowed amplification before the ALC pulls down. Earlier Lyra builds shipped this property as dB and called `dbToLin(3.0) = 1.413` ‚Äî capping the ceiling at 47% of the reference's value and producing a ~6 dB power deficit on continuous mic-input tones (the ¬ß15.27 / #79 root cause; fixed 2026-06-03). Range 0..120 LINEAR matches the reference spinner exactly. Operator tuning: lower (1‚Äì2) for tighter splatter protection at the cost of headroom; higher (5‚Äì20) for ESSB-style program-level headroom. |
-| **ALC Decay** | 10 ms | The ALC release time constant ‚Äî exponential-curve tau, NOT an absolute time. Sets how quickly the limiter releases gain reduction after a peak. Default 10 ms matches the verified reference's Setup-load value EXACTLY. Operator tuning: lower (3‚Äì5 ms) for snappier release that lets program material breathe but can sound 'pumpy' on aggressive content; higher (30‚Äì50 ms) for smoother release that holds gain steadier but compresses dynamics more. Range 1..50 ms matches the reference spinner exactly. Attack stays at the WDSP create-time default (1 ms) and is not exposed (reference UI doesn't expose attack either). |
+| **Mic source** | Mic In (codec) | Picks the audio source driving the TX chain. **Mic In** = the HL2 / HL2+ codec mic input (the v0.2.x default; this is the hand-mic / headset-mic / desk-mic path). **TCI** = inbound TX_AUDIO_STREAM from a digital-modes TCI client (MSHV / JTDX / FlDigi); pick this for digital-mode operation so the client's modulator audio replaces the hand-mic. **PC Soundcard (VAC1)** / **(VAC2)** route TX audio from Settings ? Audio VAC1 or VAC2 (see [Digital modes over VAC](#digital-modes-over-vac-virtual-audio-cable)). VAC2 needs **SUB** for RX2 audio into the cable. TCI audio and VAC TX are exclusive ó TCI always wins. A TCI client that sends `TRX:0,true,tci` auto-selects TCI ó the picker tracks it. |
+| **Mic Boost** | OFF | HL2 hardware +20 dB analog mic preamp (codec PGA, single bit on the wire ó C0 0x12 C2 bit 0). Pure hardware boost ahead of the digital chain. Enable when your hand mic / headset mic is genuinely too quiet to hit the modulator at a reasonable level even with the Mic Gain slider near max. Hardware is 2-state (off / +20 dB); intermediate trim comes from Mic Gain stacked on top. **Only affects the codec mic input** ó PC mic / TCI sources bypass the codec PGA entirely, so this checkbox has no effect on those routes. Persisted across launches. |
+| **Mic Gain** | 0 dB | The mic-into-modulator gain (WDSP TXA PanelGain1 ó TXA chain stage #3, before phrot / EQ / leveler / CFCOMP / bandpass / compressor / OSCtrl / ALC). **Bidirectionally bound with the TxPanel front-UI slider** ó slider for quick QSO-time adjustments, spin-box here for typed precision. 0 dB = WDSP unity; +10 to +20 dB typical SSB; +25 to +35 dB ESSB with headroom. Range -90 dB to +40 dB matches the reference's Default TX profile. **Stacks on top of Mic Boost** ó if Mic Boost is ON, the modulator sees Mic Boost +20 dB + Mic Gain combined. |
+| **ALC Max Gain** ? | 3 (LINEAR) | The ALC (Automatic Level Control) max-gain ceiling ó the always-on output limiter that catches peaks the leveler and compressor didn't bound, **before** the I/Q reaches the wire. **LINEAR amplitude factor (NOT dB) ó units corrected in ß15.27**: 1 = unity (limiter cannot amplify, only attenuate); 3 = the verified reference's default = 3◊ amplitude headroom = +9.54 dB of allowed amplification before the ALC pulls down. Earlier Lyra builds shipped this property as dB and called `dbToLin(3.0) = 1.413` ó capping the ceiling at 47% of the reference's value and producing a ~6 dB power deficit on continuous mic-input tones (the ß15.27 / #79 root cause; fixed 2026-06-03). Range 0..120 LINEAR matches the reference spinner exactly. Operator tuning: lower (1ñ2) for tighter splatter protection at the cost of headroom; higher (5ñ20) for ESSB-style program-level headroom. |
+| **ALC Decay** | 10 ms | The ALC release time constant ó exponential-curve tau, NOT an absolute time. Sets how quickly the limiter releases gain reduction after a peak. Default 10 ms matches the verified reference's Setup-load value EXACTLY. Operator tuning: lower (3ñ5 ms) for snappier release that lets program material breathe but can sound 'pumpy' on aggressive content; higher (30ñ50 ms) for smoother release that holds gain steadier but compresses dynamics more. Range 1..50 ms matches the reference spinner exactly. Attack stays at the WDSP create-time default (1 ms) and is not exposed (reference UI doesn't expose attack either). |
 
 > **The ALC ceiling is a SAFETY knob, not a daily-use one.** Set it
 > once to match your mic + voice + amp combination, then leave it.
-> The daily-use control is Mic Gain ‚Äî that's what you tune per QSO.
+> The daily-use control is Mic Gain ó that's what you tune per QSO.
 > Watch the ALC meter as you raise Mic Gain; if ALC is engaging hard
 > (more than ~3 dB of gain reduction visible on the meter), you're
-> driving past the limiter ceiling and creating splatter risk ‚Äî
+> driving past the limiter ceiling and creating splatter risk ó
 > either reduce Mic Gain or carefully raise the ALC ceiling.
 
 ### Leveler (TXA pre-ALC amplifier stage)
 
 The Leveler is a pre-ALC amplifier stage that **boosts weak input
 signals up toward unity before the always-on ALC limiter sees them**
-‚Äî particularly helpful for quiet passages of voice, or for ESSB
+ó particularly helpful for quiet passages of voice, or for ESSB
 operators who want consistent on-air loudness without riding the mic
 gain knob constantly.  Sits in the chain BEFORE bp0 (the SSB
-bandpass) and the ALC ‚Äî so on a quiet syllable, the Leveler can
+bandpass) and the ALC ó so on a quiet syllable, the Leveler can
 amplify by up to its Max-Gain ceiling, then bp0 + ALC produce a
 wire-level signal that's much closer to full scale than the raw
 mic level would otherwise allow.
@@ -4645,7 +4734,7 @@ mic level would otherwise allow.
 verified reference's UI ships this Enabled checkbox **ON** by
 default (and silently auto-enables it when you create a new TX
 profile), but some operators (including the project's primary
-tester) prefer it off ‚Äî typical reason is that always-on
+tester) prefer it off ó typical reason is that always-on
 leveler interaction with predistortion / PureSignal calibration
 can be unpredictable.  Tick the Enable checkbox if you want
 reference-parity gain behaviour; leave it off if you prefer to
@@ -4654,26 +4743,26 @@ ride mic gain manually.
 > **Not recommended for digital modes (FT8 / FT4 / MSK144 / Q65 / RTTY,
 > etc.).** Digital-mode software already outputs a controlled, constant
 > level, and the modes need a clean, *linear* TX chain. The Leveler rides
-> gain on the envelope ‚Äî on a digital signal that pumps the level and adds
+> gain on the envelope ó on a digital signal that pumps the level and adds
 > distortion, which widens your signal, raises IMD, and makes your reported
 > levels inconsistent. **Leave the Leveler OFF for digital.** It's a
 > voice/ESSB tool. The easy way to keep this straight is a per-mode-family
 > profile: a digital/VAC profile with Leveler off, a voice profile with it
-> set how you like ‚Äî switching mode recalls the right one.
+> set how you like ó switching mode recalls the right one.
 
 | Knob | Default | What it controls |
 |---|---|---|
-| **Enabled** | OFF (Lyra) / ON (reference UI default) | Master Leveler on/off.  Default OFF in Lyra by operator preference; tick this if your reference profile has it on and you want Lyra to match the reference's signal behaviour exactly.  Mostly noticeable on quiet voice content ‚Äî the Leveler does little when input is already loud. |
-| **Max Gain** | 15 (LINEAR) | Maximum amplitude factor the Leveler will amplify weak signals by.  **LINEAR factor (NOT dB)**: 1 = unity (no boost); 15 = the reference's default = 15√ó amplitude ceiling = +23.5 dB of amplification headroom for weak input.  Same unit-correction class as ALC Max Gain (the WDSP API takes LINEAR; the reference's "(dB)" label on its UI is misleading ‚Äî the value is passed straight through with no conversion).  Range 0..20 LINEAR matches the reference spinner exactly.  Operator tuning: lower (5‚Äì10) for gentler boost that preserves natural mic dynamics; higher (15‚Äì20) for ESSB-style consistent loudness.  Has effect only when Enabled is ticked. |
-| **Decay** | 100 ms | Leveler release time constant (exponential-curve tau, NOT absolute time).  Sets how quickly the Leveler releases its boost after a stronger signal subsides.  Default 100 ms matches the verified reference's Setup-load value EXACTLY.  Operator tuning: lower (30‚Äì50 ms) for faster release that follows voice envelope more tightly; higher (200‚Äì500 ms) for smoother release that holds boost steadier across syllables.  Range 1..5000 ms matches the reference spinner exactly.  Has effect only when Enabled is ticked. |
+| **Enabled** | OFF (Lyra) / ON (reference UI default) | Master Leveler on/off.  Default OFF in Lyra by operator preference; tick this if your reference profile has it on and you want Lyra to match the reference's signal behaviour exactly.  Mostly noticeable on quiet voice content ó the Leveler does little when input is already loud. |
+| **Max Gain** | 15 (LINEAR) | Maximum amplitude factor the Leveler will amplify weak signals by.  **LINEAR factor (NOT dB)**: 1 = unity (no boost); 15 = the reference's default = 15◊ amplitude ceiling = +23.5 dB of amplification headroom for weak input.  Same unit-correction class as ALC Max Gain (the WDSP API takes LINEAR; the reference's "(dB)" label on its UI is misleading ó the value is passed straight through with no conversion).  Range 0..20 LINEAR matches the reference spinner exactly.  Operator tuning: lower (5ñ10) for gentler boost that preserves natural mic dynamics; higher (15ñ20) for ESSB-style consistent loudness.  Has effect only when Enabled is ticked. |
+| **Decay** | 100 ms | Leveler release time constant (exponential-curve tau, NOT absolute time).  Sets how quickly the Leveler releases its boost after a stronger signal subsides.  Default 100 ms matches the verified reference's Setup-load value EXACTLY.  Operator tuning: lower (30ñ50 ms) for faster release that follows voice envelope more tightly; higher (200ñ500 ms) for smoother release that holds boost steadier across syllables.  Range 1..5000 ms matches the reference spinner exactly.  Has effect only when Enabled is ticked. |
 
 > **When to enable Leveler:** if your reference setup has it on (most
-> reference TX profiles do ‚Äî check Setup ‚Üí DSP ‚Üí AGC/ALC ‚Üí Leveler
+> reference TX profiles do ó check Setup ? DSP ? AGC/ALC ? Leveler
 > in the reference for your active profile), enable it in Lyra and
 > set Max Gain + Decay to match.  With Leveler on at typical values
 > (15 LINEAR / 100 ms) you'll see Lyra produce **reference-parity
-> actual RF on the same mic input** ‚Äî the missing pre-ALC gain stage
-> was the root cause of the ¬ß15.27 / #79 "Lyra produces less power
+> actual RF on the same mic input** ó the missing pre-ALC gain stage
+> was the root cause of the ß15.27 / #79 "Lyra produces less power
 > than the reference on the same whistle/voice" investigation; the
 > Leveler closes that gap completely.
 
@@ -4691,16 +4780,16 @@ phase-rotator control.
 | **Enabled** | ON | Master phase-rotator on/off. Default ON (the WDSP / reference posture). |
 
 > **Auto-off in digital modes.** Phase rotation distorts FT8 / FT4 / RTTY /
-> other digital waveforms ‚Äî they need a clean, linear TX chain ‚Äî so Lyra
+> other digital waveforms ó they need a clean, linear TX chain ó so Lyra
 > automatically disables PHROT whenever you're in **DIGU / DIGL**, even if
 > the toggle is on, and re-enables it when you return to a voice mode. The
 > Enabled checkbox is therefore your *voice-mode* intent; you don't have to
 > remember to flip it for digital.
 
-#### PHROT and wide / ESSB audio (4‚Äì10 kHz)
+#### PHROT and wide / ESSB audio (4ñ10 kHz)
 
 Phase rotation is tuned around the voice fundamental range (its corner is
-down in the low hundreds of Hz), where speech asymmetry actually lives ‚Äî so
+down in the low hundreds of Hz), where speech asymmetry actually lives ó so
 most of its peak-flattening benefit is in the low end regardless of how wide
 your TX filter is opened. On a **communications-grade** wide passband it
 still earns its keep: more average talk power without raising your peak/ALC
@@ -4708,31 +4797,31 @@ ceiling, which is exactly what cuts through on a busy band.
 
 On **high-fidelity ESSB** (wide, natural-sounding audio for its own sake)
 the trade-off flips for many operators. PHROT is an all-pass network, so it
-imposes frequency-dependent group delay across the band; on a 4‚Äì10 kHz
+imposes frequency-dependent group delay across the band; on a 4ñ10 kHz
 passband that can smear transients and take the "natural" edge off the audio
 that the wide filter was opened to capture. ESSB-focused stations commonly
 leave PHROT **off** and lean on the multiband processor / leveler / careful
 gain staging instead, reserving PHROT for when punch matters more than
 fidelity. Because it's a single toggle, the honest answer is to A/B it on
-*your* voice and *your* passband ‚Äî keep it on if it sounds punchier, turn it
+*your* voice and *your* passband ó keep it on if it sounds punchier, turn it
 off if it muddies your wide audio.
 
 ### AM Carrier (AM / SAM modulation)
 
-AM and SAM are **double-sideband-with-carrier** modes ‚Äî they put a steady
+AM and SAM are **double-sideband-with-carrier** modes ó they put a steady
 carrier on the air plus your audio in both sidebands. This control sets how
 much power goes into that carrier, as a **percent of the standard AM
 carrier**:
 
 | Setting | Meaning |
 |---|---|
-| **100 %** (default) | **Standard full-carrier AM.** The carrier sits at one quarter of your peak (PEP) power ‚Äî on 100 % modulation peaks the envelope swings up to full power, the textbook AM relationship. |
-| **< 100 %** | **Reduced / controlled carrier** ‚Äî softens the carrier and puts relatively more of your power into the sidebands (talk power / efficiency). Many AM operators run 40‚Äì85 % here. |
+| **100 %** (default) | **Standard full-carrier AM.** The carrier sits at one quarter of your peak (PEP) power ó on 100 % modulation peaks the envelope swings up to full power, the textbook AM relationship. |
+| **< 100 %** | **Reduced / controlled carrier** ó softens the carrier and puts relatively more of your power into the sidebands (talk power / efficiency). Many AM operators run 40ñ85 % here. |
 | **0 %** | Suppressed carrier (DSB-like). |
 
 The percent is a **power ratio** (it maps to the modulator coefficient as
-`‚àö(pct/100) √ó 0.5`), so the number tracks carrier power linearly and "100 %"
-is the standard carrier. The control affects **AM and SAM only** ‚Äî DSB is
+`v(pct/100) ◊ 0.5`), so the number tracks carrier power linearly and "100 %"
+is the standard carrier. The control affects **AM and SAM only** ó DSB is
 always suppressed-carrier, and FM / SSB / CW ignore it, so you can leave it
 set and it only bites when you key an AM/SAM signal. The value persists
 across sessions.
@@ -4744,25 +4833,25 @@ across sessions.
 
 ### FM (deviation, pre-emphasis & CTCSS)
 
-FM transmit has three operator knobs in **Settings ‚Üí TX ‚Üí FM**. All affect
-**FM only** ‚Äî they're inert in SSB / AM / CW, so you can set them and they
+FM transmit has three operator knobs in **Settings ? TX ? FM**. All affect
+**FM only** ó they're inert in SSB / AM / CW, so you can set them and they
 only bite when you key FM. All persist across sessions.
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Deviation** | 5.0 kHz | Peak FM deviation. The spin box flags the two standard presets ‚Äî **5.0 kHz ‚Äî Wide (US)** and **2.5 kHz ‚Äî Narrow (US/EU)** ‚Äî and reads plain `kHz` at any other value. Too much deviation splatters into adjacent channels; too little sounds weak and quiet. Changing it also re-sizes the RX filter and the TX occupied-width readout to match (see below). |
-| **Pre-emphasis** | Comm | The treble-boost curve applied before the modulator. **Comm** is the standard 6 dB/oct (300‚Äì3000 Hz) communications curve every FM rig and repeater expects ‚Äî leave it here for **voice**. **Off** is flat (no boost) ‚Äî use it for **FM data** (packet, 1200/9600 baud, VARA FM), where the treble tilt would distort the data tones, or for a deliberately flat/warm sound. (A true *Off* is a Lyra edge ‚Äî most rigs force pre-emphasis on.) |
-| **CTCSS sub-tone** | Off | Transmit a sub-audible **UL** CTCSS tone to open a tone-protected FM repeater. On the Tuning dock, **CTCSS** is available in FM even without RPT. Enable it and pick **UL** and **DL** (67.0‚Äì254.1 Hz, or **‚Äî** for none). Leave CTCSS off for simplex. RX CTCSS decode is not wired yet. **1750** (Region 1 burst chip) is hidden unless **Settings ‚Üí Hardware ‚Üí Band plan ‚Üí Show 1750 Hz tone burst** is on; burst length is 0.5 / 2 / 3 / 4 s next to that checkbox (default 2 s). |
+| **Deviation** | 5.0 kHz | Peak FM deviation. The spin box flags the two standard presets ó **5.0 kHz ó Wide (US)** and **2.5 kHz ó Narrow (US/EU)** ó and reads plain `kHz` at any other value. Too much deviation splatters into adjacent channels; too little sounds weak and quiet. Changing it also re-sizes the RX filter and the TX occupied-width readout to match (see below). |
+| **Pre-emphasis** | Comm | The treble-boost curve applied before the modulator. **Comm** is the standard 6 dB/oct (300ñ3000 Hz) communications curve every FM rig and repeater expects ó leave it here for **voice**. **Off** is flat (no boost) ó use it for **FM data** (packet, 1200/9600 baud, VARA FM), where the treble tilt would distort the data tones, or for a deliberately flat/warm sound. (A true *Off* is a Lyra edge ó most rigs force pre-emphasis on.) |
+| **CTCSS sub-tone** | Off | Transmit a sub-audible **UL** CTCSS tone to open a tone-protected FM repeater. On the Tuning dock, **CTCSS** is available in FM even without RPT. Enable it and pick **UL** and **DL** (67.0ñ254.1 Hz, or **ó** for none). Leave CTCSS off for simplex. RX CTCSS decode is not wired yet. **1750** (Region 1 burst chip) is hidden unless **Settings ? Hardware ? Band plan ? Show 1750 Hz tone burst** is on; burst length is 0.5 / 2 / 3 / 4 s next to that checkbox (default 2 s). |
 
 > **Why pre-emphasis exists:** FM brings high audio frequencies out of the
 > receiver noisier than low ones. Every FM radio boosts the highs on
-> transmit (pre-emphasis) and cuts them back on receive (de-emphasis) ‚Äî that
+> transmit (pre-emphasis) and cuts them back on receive (de-emphasis) ó that
 > matching cut flattens your audio *and* knocks the now-amplified
 > high-frequency hiss back down, so you come through clean. **Comm** sends
 > the curve the receiving station expects; **Off** sends flat audio for data.
 
 **FM runs a clean audio chain automatically.** In FM, Lyra bypasses the
-whole TX speech rack (EQ, Combinator, Plate reverb, speech enhancements) ‚Äî
+whole TX speech rack (EQ, Combinator, Plate reverb, speech enhancements) ó
 exactly as it does for the digital data modes. Feeding a multiband
 compressor / reverb into FM's pre-emphasis just over-drives into "mush", so
 FM audio is shaped only by its band-limit and the pre-emphasis curve above.
@@ -4771,63 +4860,63 @@ Nothing to switch off by hand.
 **Quick access on the Tuning panel.** In FM the same action row as
 SPLIT / SUB / Mem / RIT shows **Dev**, **Emph** (Comm / Off), **RPT**, a
 single **Offset** field (preset or type kHz), **CTCSS** with **UL** /
-**DL** (either may be **‚Äî**), and **1750**.
+**DL** (either may be **ó**), and **1750**.
 Choosing a Deviation auto-sizes the RX bandwidth to the matching FM
-channel width (¬±2.5 kHz ‚Üí 12 kHz, ¬±5 kHz ‚Üí 16 kHz); the
+channel width (±2.5 kHz ? 12 kHz, ±5 kHz ? 16 kHz); the
 TX bandwidth in FM is always shown as the auto-derived occupied width
-(`2 √ó (deviation + 3 kHz)`), so you never set a TX filter by hand in FM.
+(`2 ◊ (deviation + 3 kHz)`), so you never set a TX filter by hand in FM.
 You can still override the RX bandwidth in the Filters panel afterward.
 
-**Deviation by region (rule of thumb ‚Äî match your band plan / the
+**Deviation by region (rule of thumb ó match your band plan / the
 repeater):**
 
 | Region / use | Deviation |
 |---|---|
-| **US ham FM** (10 m / 6 m / VHF‚ÄìUHF, wide) | **5.0 kHz** (‚âà16 kHz channel) |
+| **US ham FM** (10 m / 6 m / VHFñUHF, wide) | **5.0 kHz** (ò16 kHz channel) |
 | **US narrowband** | 2.5 kHz |
 | **Much of Europe & elsewhere** | **2.5 kHz** narrow is the common norm (some use 3.0 kHz) |
 
-When in doubt, match what the repeater or local band plan specifies ‚Äî running
+When in doubt, match what the repeater or local band plan specifies ó running
 wide into a narrow channel splatters your neighbours; running narrow where
 everyone else is wide makes you sound quiet and distant.
 
 CTCSS **UL** is a *transmit* sub-tone (Lyra encodes it). **DL** is stored
 for the repeater recipe; RX tone squelch is not decoded yet. If you can
-hear a repeater but can't bring it up, UL is the usual culprit ‚Äî set it
+hear a repeater but can't bring it up, UL is the usual culprit ó set it
 to the published CTCSS / "PL" frequency. Use **1750** (or Memory Burst)
 for older European relais that want a burst instead of (or as well as)
 CTCSS.
 
 > **HL2 FM is 10 m / 6 m.** On a bare Hermes Lite 2/2+ (no transverter),
-> FM lives on 29.5‚Äì29.7 MHz (10 m) and the 6 m FM segment. CTCSS only
+> FM lives on 29.5ñ29.7 MHz (10 m) and the 6 m FM segment. CTCSS only
 > matters when you're working a tone-protected repeater there.
 
 ### ATT on TX (RX-ADC protection)
 
 While you transmit, your own TX carrier couples back into the receiver.
-Without protection it can drive the RX front-end ADC into overload ‚Äî the
+Without protection it can drive the RX front-end ADC into overload ó the
 panadapter goes wide / off-scale and the S-meter pegs on key-down. **ATT
 on TX** forces the HL2 step attenuator (drives the AD9866 RX LNA to
 minimum gain) for the duration of every transmission, then restores your
-RX setting on key-up. This mirrors the reference's Setup ‚Üí General ‚Üí
-Ant/Filters ‚Üí "ATT on Tx" + "ATT: 31".
+RX setting on key-up. This mirrors the reference's Setup ? General ?
+Ant/Filters ? "ATT on Tx" + "ATT: 31".
 
 | Knob | Default | What it controls |
 |---|---|---|
-| **Enabled** | ON | Master ATT-on-TX. Default ON (the reference HL2 working posture). Turning it OFF removes RX-ADC protection during TX ‚Äî only do so for a specific reason. |
+| **Enabled** | ON | Master ATT-on-TX. Default ON (the reference HL2 working posture). Turning it OFF removes RX-ADC protection during TX ó only do so for a specific reason. |
 | **ATT** | 31 dB | Step-attenuator value forced on the RX front end while transmitting. 31 dB = maximum attenuation (LNA to minimum gain) = strongest protection and the reference default. Range 0..31. Effective only when Enabled. |
 
 **Front-panel "ATT" lamp.** The TX panel shows a live ATT lamp (in the
 gap between the Mic and Tune sliders) so you can see the protection
 state at a glance:
-- **gray `ATT off`** ‚Äî disabled.
-- **orange `ATT 31`** ‚Äî enabled + armed (on RX): the value it will apply on key-down.
-- **red `ATT -31`** ‚Äî engaged (keyed): the attenuation now applied to the front end.
+- **gray `ATT off`** ó disabled.
+- **orange `ATT 31`** ó enabled + armed (on RX): the value it will apply on key-down.
+- **red `ATT -31`** ó engaged (keyed): the attenuation now applied to the front end.
 
 Click the lamp to toggle ATT-on-TX (same control as the Settings
-checkbox). The lamp snaps orange ‚Üí red on key-down ‚Äî your visible
+checkbox). The lamp snaps orange ? red on key-down ó your visible
 confirmation that the front end is protected. (Note: the LNA gain
-*readout* itself keeps showing your RX setpoint ‚Äî the ATT lamp is the
+*readout* itself keeps showing your RX setpoint ó the ATT lamp is the
 TX-state indicator, not the LNA number.)
 
 ### RX2 jack isolate on TX (two-converter radios)
@@ -4838,35 +4927,35 @@ jack stays on its analog path unless you isolate it. **ATT on TX**
 pads both ADCs; it does **not** open the analog relay on the RX2
 jack.
 
-**Settings ‚Üí TX ‚Üí RX2 jack isolate on TX** (default ON, hidden on
+**Settings ? TX ? RX2 jack isolate on TX** (default ON, hidden on
 one-converter radios) grounds/disconnects the RX2 jack for the
 duration of every transmission, then restores it on key-up. Leave it
 on. Diversity uses that jack in receive and drops the mix for the
 key, so isolate and the pause agree. SUB itself does not
-change this ‚Äî isolate still applies whenever you transmit, SUB or
+change this ó isolate still applies whenever you transmit, SUB or
 not.
 
 ### External TX Inhibit (lock out all transmit)
 
-A hard safety lockout for when sensitive gear ‚Äî a second receiver / SDR, a
-scope, a spectrum analyser ‚Äî shares your antenna or bench and you must be
-sure the radio can't key while it's connected. Tick **Settings ‚Üí TX ‚Üí
+A hard safety lockout for when sensitive gear ó a second receiver / SDR, a
+scope, a spectrum analyser ó shares your antenna or bench and you must be
+sure the radio can't key while it's connected. Tick **Settings ? TX ?
 External TX Inhibit** and the radio **cannot transmit by any means**: MOX,
 foot switch / hand-mic PTT, CW, Tune, and TCI are all blocked at the source.
 Engaging it while you're transmitting drops you straight to receive.
 
-- It lives in **Settings ‚Üí TX** on purpose ‚Äî not a one-click front-panel
-  button ‚Äî so an accidental click can't release it; you must open the dialog
+- It lives in **Settings ? TX** on purpose ó not a one-click front-panel
+  button ó so an accidental click can't release it; you must open the dialog
   to turn it back off.
 - It is **remembered across restarts** (fail-safe): leave it on and it stays
   on until you consciously clear it.
-- While it's active a red **‚õî TX INHIBIT** badge shows in the top toolbar so
+- While it's active a red **? TX INHIBIT** badge shows in the top toolbar so
   you always know why keying is dead.
 
 ### SWR protection & TX power limiting
 
 Two operator-set guards that protect your PA / finals and a downstream
-amplifier. Both live in **Settings ‚Üí TX** (the safety column, next to
+amplifier. Both live in **Settings ? TX** (the safety column, next to
 ATT-on-TX); SWR protection also has a front-panel **PROT lamp** on the
 TX panel.
 
@@ -4878,55 +4967,55 @@ and the PA band do not switch under RF.
 
 **SWR protection (auto-cut / fold on high reflected power).** While you
 transmit, Lyra watches forward/reflected power and acts if the SWR stays
-above your limit ‚Äî protection against a bad antenna, a disconnected
+above your limit ó protection against a bad antenna, a disconnected
 feedline, or an ATU that didn't latch. It's deliberately hard to
 false-trigger: a key-down **blanking** window skips the T/R + ALC settle,
 forward/reflected power **floors** ignore the low-power regime where the
 ratio is just noise, and the over-limit condition must persist for a
 short **dwell** before it acts. The SWR reading is calibration-free (it's
 a power ratio), so it works without the PWR-meter calibration. After it
-acts it **latches** ‚Äî re-key (MOX or TUN) to resume once you've fixed the
+acts it **latches** ó re-key (MOX or TUN) to resume once you've fixed the
 antenna; it never recovers on its own while keyed.
 
 | Knob | Default | What it controls |
 |---|---|---|
 | **Enabled** | ON | Master SWR protection. |
-| **Limit** | 5 : 1 | SWR at/above which it acts once sustained. 5:1 is conservative ‚Äî most antennas run under 3:1. Range 1.5..10:1. |
+| **Limit** | 5 : 1 | SWR at/above which it acts once sustained. 5:1 is conservative ó most antennas run under 3:1. Range 1.5..10:1. |
 | **On high SWR** | Cut TX | **Cut TX** unkeys immediately (safest). **Fold back power** halves TX drive in steps to try to bring the SWR down while staying on the air, escalating to a hard cut if it reaches the fold floor and the SWR is still over the limit. |
 | **Fold floor** | 10 % | Lowest TX drive the Fold action steps down to before it gives up and cuts. Used only with the Fold action. |
 | **Protect during tune (TUN)** | ON | Whether the SWR cut also applies to a deliberate ATU tune carrier. |
 
 **Front-panel "PROT" lamp** (TX panel, next to the ATT lamp):
-- **gray `PROT off`** ‚Äî disabled.
-- **green `PROT`** ‚Äî enabled + armed (watching reflected power).
-- **red `SWR x.x:1`** ‚Äî it acted (cut or folded): the latched ratio that
+- **gray `PROT off`** ó disabled.
+- **green `PROT`** ó enabled + armed (watching reflected power).
+- **red `SWR x.x:1`** ó it acted (cut or folded): the latched ratio that
   tripped it. With Fold, the live TX **Drive %** readout shows the reduced
   level. Re-key to reset. Click the lamp to toggle enable.
 
 **TX power cap (watts, per band).** The amp-protection power limit now
-lives on its own **Settings ‚Üí PA Gain** tab and is set in **watts**, not
+lives on its own **Settings ? PA Gain** tab and is set in **watts**, not
 drive %. It protects a low-drive amplifier whose input can't take the
 HL2's full output by holding your TX output at or under a watts ceiling
-on **every band** ‚Äî and because each HL2's drive‚Üíwatts curve differs by
+on **every band** ó and because each HL2's drive?watts curve differs by
 band, it **auto-calibrates** instead of guessing. See
-[Settings ‚Üí PA Gain](#settings--pa-gain) for the full set-up. In short:
+[Settings ? PA Gain](#settings--pa-gain) for the full set-up. In short:
 enter each band's full output, tick **Limit TX output to ___ W**, then
-key **TUN** on each band into a **dummy load (amplifier out of line)** ‚Äî
+key **TUN** on each band into a **dummy load (amplifier out of line)** ó
 Lyra walks the power up to your cap from below and locks that band exactly
-at it (the band turns green ‚úì). SSB and the other modes then hold each
+at it (the band turns green ?). SSB and the other modes then hold each
 tuned band at your cap automatically, capping voice peaks without chasing
-them. *(The old "Max TX drive %" cap is retired ‚Äî the watts cap supersedes
+them. *(The old "Max TX drive %" cap is retired ó the watts cap supersedes
 it.)*
 
 ### TR Sequencing + Amplitude Envelope (timing knobs below)
 
-Seven operator-tunable knobs that control the **timing of the MOX ‚Üí RF
+Seven operator-tunable knobs that control the **timing of the MOX ? RF
 edges** and the **amplitude shape** of the TX I/Q at the start and
 end of every keying event. All values are in milliseconds; live-
-apply (changes take effect on the next MOX edge ‚Äî no restart, no
+apply (changes take effect on the next MOX edge ó no restart, no
 MOX cycle required). Persisted across Lyra restarts.
 
-### TR Sequencing (PTT ‚Üí wire-MOX ‚Üí RF timing)
+### TR Sequencing (PTT ? wire-MOX ? RF timing)
 
 Four scheduling knobs. They unwind in this order on every keying
 event:
@@ -4934,22 +5023,22 @@ event:
 | Knob | Default | What it controls |
 |---|---|---|
 | **MOX Delay** | 15 ms | From operator-PTT (your click / space-bar / TUN) to the wire-MOX bit going hot. Gives the RX-protect step-attenuator + external filter-board relays a window to settle into TX configuration **before** RF appears. |
-| **RF Delay** ‚ö† | 50 ms | From wire-MOX hot to the "RF settled" edge (when actual RF appears on the antenna). **This is the hot-switch protection window for external SS linears** ‚Äî their T/R relay needs typically 30‚Äì50 ms to settle. The default is bench-safe for typical 1 kW SS HF linears. **Reducing this below your amp's T/R settle spec can destroy the PA.** |
-| **Space MOX Delay** | 13 ms | Keyup re-key window: the time between operator-keyup and the wire-MOX bit clearing. Allows a mic-clip / CW-dot-tail re-key in this window to collapse-stay-TX (no on-the-air drop, no extra T/R cycle). Also sets the upper bound on **Fade-Out Duration** below ‚Äî fade-out must fit inside this window or it gets truncated at MOX-clear. |
-| **PTT-Out Delay** | 5 ms | Final cleanup window after wire-MOX clears ‚Äî before step-att restores, OC pattern flips back to RX, and `moxActive` emits false. Lets external relays finish switching back **before** the RX front-end re-opens. |
-| **TX-Stop Delay** | 10 ms | **In-flight UDP datagram clear window.** Time between the TX-DSP channel stopping (blocking flush) and the wire MOX bit clearing on keyup. UDP datagrams already-sent (or sitting in your OS network buffer) carrying MOX=1 + non-zero TX I/Q need this window to actually reach + be processed by the HL2 BEFORE the wire MOX state flips ‚Äî otherwise the gateware could see momentary MOX=0 with stale TX I/Q from a previous datagram. Default 10 ms matches the verified-reference value. Reduce only on a very low-latency NIC + LAN where you're confident no datagrams sit in OS buffer. |
+| **RF Delay** ? | 50 ms | From wire-MOX hot to the "RF settled" edge (when actual RF appears on the antenna). **This is the hot-switch protection window for external SS linears** ó their T/R relay needs typically 30ñ50 ms to settle. The default is bench-safe for typical 1 kW SS HF linears. **Reducing this below your amp's T/R settle spec can destroy the PA.** |
+| **Space MOX Delay** | 13 ms | Keyup re-key window: the time between operator-keyup and the wire-MOX bit clearing. Allows a mic-clip / CW-dot-tail re-key in this window to collapse-stay-TX (no on-the-air drop, no extra T/R cycle). Also sets the upper bound on **Fade-Out Duration** below ó fade-out must fit inside this window or it gets truncated at MOX-clear. |
+| **PTT-Out Delay** | 5 ms | Final cleanup window after wire-MOX clears ó before step-att restores, OC pattern flips back to RX, and `moxActive` emits false. Lets external relays finish switching back **before** the RX front-end re-opens. |
+| **TX-Stop Delay** | 10 ms | **In-flight UDP datagram clear window.** Time between the TX-DSP channel stopping (blocking flush) and the wire MOX bit clearing on keyup. UDP datagrams already-sent (or sitting in your OS network buffer) carrying MOX=1 + non-zero TX I/Q need this window to actually reach + be processed by the HL2 BEFORE the wire MOX state flips ó otherwise the gateware could see momentary MOX=0 with stale TX I/Q from a previous datagram. Default 10 ms matches the verified-reference value. Reduce only on a very low-latency NIC + LAN where you're confident no datagrams sit in OS buffer. |
 
-### Amplitude Envelope (cos¬≤ fade on TX I/Q)
+### Amplitude Envelope (cos≤ fade on TX I/Q)
 
 Two knobs that shape the **amplitude** of the TX I/Q at the EP2
-wire-pack stage. The shape is a cos¬≤ half-cycle (raised cosine ‚Äî
+wire-pack stage. The shape is a cos≤ half-cycle (raised cosine ó
 smooth, no high-frequency content, the gold-standard envelope for
 PTT-onset shaping).
 
 | Knob | Default | What it controls |
 |---|---|---|
-| **Fade-In Duration** ‚ö† | 50 ms | The cos¬≤ ramp from zero to full amplitude at keydown. **Belt-and-suspenders amp protection** ‚Äî even if RF Delay is right, the soft amplitude rise INSIDE the RF Delay window adds redundant protection against any residual MOX-bit / relay timing skew. Default matches the default RF Delay so the ramp completes exactly when "RF settled" fires. **Reducing this without knowing your amp's switching behaviour can expose the PA to hot-switch transients.** |
-| **Fade-Out Duration** | 13 ms | The cos¬≤ ramp from full amplitude to zero at keyup. **Must fit inside Space MOX Delay above** ‚Äî the gateware DAC stops consuming TX I/Q the instant wire-MOX clears, so a fade-out longer than Space MOX Delay gets truncated mid-ramp (audible click). RF going DOWN doesn't damage amps (the relay disengages cleanly), so this is shorter than Fade-In ‚Äî purely click-prevention. |
+| **Fade-In Duration** ? | 50 ms | The cos≤ ramp from zero to full amplitude at keydown. **Belt-and-suspenders amp protection** ó even if RF Delay is right, the soft amplitude rise INSIDE the RF Delay window adds redundant protection against any residual MOX-bit / relay timing skew. Default matches the default RF Delay so the ramp completes exactly when "RF settled" fires. **Reducing this without knowing your amp's switching behaviour can expose the PA to hot-switch transients.** |
+| **Fade-Out Duration** | 13 ms | The cos≤ ramp from full amplitude to zero at keyup. **Must fit inside Space MOX Delay above** ó the gateware DAC stops consuming TX I/Q the instant wire-MOX clears, so a fade-out longer than Space MOX Delay gets truncated mid-ramp (audible click). RF going DOWN doesn't damage amps (the relay disengages cleanly), so this is shorter than Fade-In ó purely click-prevention. |
 
 The asymmetric default (50 ms in / 13 ms out) reflects the
 **asymmetric risk**: RF coming UP into a still-switching relay can
@@ -4958,14 +5047,14 @@ destroy amps; RF coming DOWN cannot.
 ### Restore hot-switch-safe defaults
 
 A single button that resets all seven values to **15 / 50 / 13 / 5 /
-50 / 13 / 10** ms ‚Äî the bench-validated profile that's safe for typical
+50 / 13 / 10** ms ó the bench-validated profile that's safe for typical
 1 kW SS HF linears (and reference-faithful for the in-flight UDP
 datagram clear). Use it any time you've experimented with values and
 want a known-good starting point.
 
 > **The two layers compose into one "clean PTT onset" story.** The
-> TR-sequencing values control *scheduling* of the MOX ‚Üí step-att ‚Üí
-> RF ‚Üí cleanup edges; the amplitude envelope shapes the *I/Q
+> TR-sequencing values control *scheduling* of the MOX ? step-att ?
+> RF ? cleanup edges; the amplitude envelope shapes the *I/Q
 > amplitude* itself. At defaults the fade-in completes exactly when
 > "RF settled" fires (50 ms after wire-MOX hot), and the fade-out
 > completes exactly when wire-MOX clears (13 ms after operator-keyup).
@@ -4974,7 +5063,7 @@ want a known-good starting point.
 > not the in-flight one. If you change a value while the radio is
 > keyed, the in-flight transition finishes at the prior rate; the
 > new value applies at the next keydown or keyup. So you can A/B
-> values mid-session by changing then re-keying ‚Äî no MOX cycle,
+> values mid-session by changing then re-keying ó no MOX cycle,
 > no app restart.
 
 ### Tune drive (what the TUN button keys at)
@@ -4985,42 +5074,42 @@ can draw from:
 
 | Mode | TUN keys at |
 |---|---|
-| **Use TX Drive slider** | your live TX Drive % ‚Äî same as a normal transmit (the classic behaviour). |
-| **Use Tune slider** | the separate **Tune slider** % below ‚Äî a per-band, live-adjustable level (remembered per band, and also shown inline on the TX panel while armed). |
-| **Use fixed drive** | the **Fixed drive** % below ‚Äî one value, the same on every band, ignored sliders. |
+| **Use TX Drive slider** | your live TX Drive % ó same as a normal transmit (the classic behaviour). |
+| **Use Tune slider** | the separate **Tune slider** % below ó a per-band, live-adjustable level (remembered per band, and also shown inline on the TX panel while armed). |
+| **Use fixed drive** | the **Fixed drive** % below ó one value, the same on every band, ignored sliders. |
 
 In the two non-slider modes Lyra stashes your TX Drive on key-down and
 restores it when you un-key, so tuning at a safe low power never disturbs
 your voice-TX setting. Only the spinner the active mode uses is enabled.
 
 > **TUN can never exceed your Max TX drive.** Both the Tune and Fixed
-> spinners are capped at your **Max TX drive** ceiling (Settings ‚Üí TX),
+> spinners are capped at your **Max TX drive** ceiling (Settings ? TX),
 > and the wire enforces the same ceiling on every drive write regardless
-> ‚Äî so a tune level can never overdrive past the maximum you've set. The
+> ó so a tune level can never overdrive past the maximum you've set. The
 > typical workflow: set a low tune level (e.g. 25 % into a dummy / tuner)
 > and a higher voice-TX drive, and TUN tunes safe while your QSO drive is
 > untouched.
 
 ---
 
-## Settings ‚Üí VOX (voice-operated transmit)
+## Settings ? VOX (voice-operated transmit)
 
 **VOX** keys the radio when you speak and drops it after your voice
-stops ‚Äî hands-free SSB, no PTT. It has its own Settings tab (kept off
+stops ó hands-free SSB, no PTT. It has its own Settings tab (kept off
 the TX tab to keep that one uncluttered), and an arm/disarm button on
 the [TX panel](#tx-panel).
 
-VOX is a **keying decision only** ‚Äî it watches your mic and RX audio and
+VOX is a **keying decision only** ó it watches your mic and RX audio and
 decides when to key. It adds **zero** DSP to your transmit signal, so it
 can't colour your audio and is safe alongside every TX feature. It keys
 **voice modes only** (never CW), and **never overrides a manual or
-foot-switch key** ‚Äî a hardware key always wins, and VOX only ever
+foot-switch key** ó a hardware key always wins, and VOX only ever
 releases the key it took itself. Default **OFF**.
 
 ### Arming
 
-Tick **Enable VOX** here, or click the **VOX** button on the TX panel ‚Äî
-the two stay in sync. Green = armed (listening); red **‚óè** = keying now.
+Tick **Enable VOX** here, or click the **VOX** button on the TX panel ó
+the two stay in sync. Green = armed (listening); red **?** = keying now.
 To stop instantly, click the button off (or in Settings untick Enable):
 that drops a VOX-held transmission the same moment, without waiting for
 the timing to run out. A foot-switch or MOX press also overrides VOX at
@@ -5029,32 +5118,32 @@ any time.
 ### The two level meters (dial against these)
 
 dBFS threshold numbers are hard to guess, so the tab shows two live
-colour bars ‚Äî green at low level rising through yellow to red ‚Äî with a
+colour bars ó green at low level rising through yellow to red ó with a
 **cyan marker** on each showing the level you've set. They're live even
 when VOX is off, so you can set everything up before arming.
 
-- **Mic level** ‚Äî your live mic level. The cyan marker is your
+- **Mic level** ó your live mic level. The cyan marker is your
   **Threshold**. Speak normally and watch where your voice peaks; set
   Threshold **just below** those peaks but **above** where the bar sits
   when you're silent (desk / room noise).
-- **RX level** ‚Äî your live received-audio level (what you hear on the
+- **RX level** ó your live received-audio level (what you hear on the
   speaker). The cyan marker is the **Anti-VOX level**. This meter greys
   out when Anti-VOX is off.
 
 ### The knobs
 
-- **Threshold** (dBFS, default ‚àí35) ‚Äî how loud your voice must be to key
+- **Threshold** (dBFS, default -35) ó how loud your voice must be to key
   TX. Higher (toward 0) = you must speak up / desk noise won't trip it;
   lower = more sensitive. Set it with the Mic-level bar (above).
-- **Open delay** (ms, default 10) ‚Äî how long your voice must stay above
+- **Open delay** (ms, default 10) ó how long your voice must stay above
   the threshold before VOX keys. Rejects clicks, thumps and short
   noises. Raise it if stray sounds key you; keep it small so speech
   onset isn't clipped.
-- **Hang time** (ms, default 300) ‚Äî how long TX is held after your voice
+- **Hang time** (ms, default 300) ó how long TX is held after your voice
   drops below the threshold. Bridges the gaps between words so VOX
   doesn't chatter mid-sentence. Raise it if VOX drops between words;
   lower it to release faster at the end of a transmission.
-- **Anti-VOX** (toggle + level, default ON / ‚àí45 dBFS) ‚Äî stops your own
+- **Anti-VOX** (toggle + level, default ON / -45 dBFS) ó stops your own
   **received audio** from keying VOX. Essential if you run open speakers
   instead of headphones (speaker audio bleeds into the mic). When the RX
   audio is above the Anti-VOX level, VOX won't key. Set the level with
@@ -5072,86 +5161,86 @@ when VOX is off, so you can set everything up before arming.
    delay**.
 4. On open speakers, turn **Anti-VOX** on and set its level just above
    where the **RX level** bar sits on received voice.
-5. Arm the **VOX** button and go ‚Äî the button lamp shows armed (green)
+5. Arm the **VOX** button and go ó the button lamp shows armed (green)
    and keying (red) at a glance.
 
 All settings persist across sessions.
 
 ---
 
-## Settings ‚Üí PA Gain
+## Settings ? PA Gain
 
 Per-band TX power calibration and amplifier protection, all set from a
 **dummy load with your amplifier out of line** and PA Gain left at **100**.
 
-> ‚ö† **Always calibrate into a dummy load, amp OUT.** Calibrate at **full
-> drive (100 %)**, and **not in CW** ‚Äî CW won't make a steady tune carrier,
+> ? **Always calibrate into a dummy load, amp OUT.** Calibrate at **full
+> drive (100 %)**, and **not in CW** ó CW won't make a steady tune carrier,
 > so use SSB / AM / FM.
 
 **Calibrate each band (do this first).** Under **PWR meter calibration**:
 key a **full-drive TUN** carrier, read your **external watt-meter**, type
 that figure into **"Your watt-meter reads:"**, and press **Calibrate this
-band**. You don't have to hold TUN while you type ‚Äî Lyra captures the
+band**. You don't have to hold TUN while you type ó Lyra captures the
 reading *while you tune*, so you can drop TUN, type, and calibrate. At full
 drive that one press does **two** jobs: it trims the on-screen PWR meter to
 match your external meter, **and** it fills that band's **Full Output (W)**
-(the amp-cap reference) ‚Äî so you measure each band just once. Repeat for the
+(the amp-cap reference) ó so you measure each band just once. Repeat for the
 bands you use. (Calibrate below full drive and only the meter trim is set;
 the status line tells you.)
 
 **Ready-to-calibrate indicator.** A live box sits right beside the
 **Calibrate this band** button so you don't have to remember the two setup
-traps ‚Äî it's **green "READY ‚úì"** when you're set, and warns otherwise:
-**red "IN CW ‚Äî CAN'T TUNE"** if the band is in CW (CW makes no steady tune
-carrier ‚Äî switch to SSB / AM / FM), or **amber "‚Ä¶% ‚Äî NOT FULL"** if the drive
-TUN will use isn't at 100 %. It follows the *right* drive automatically ‚Äî your
+traps ó it's **green "READY ?"** when you're set, and warns otherwise:
+**red "IN CW ó CAN'T TUNE"** if the band is in CW (CW makes no steady tune
+carrier ó switch to SSB / AM / FM), or **amber "Ö% ó NOT FULL"** if the drive
+TUN will use isn't at 100 %. It follows the *right* drive automatically ó your
 **TX Drive** slider, or the **Tune** slider / **Fixed** tune drive if you've
-set a separate tune drive in **Settings ‚Üí TX** ‚Äî and names which one to bump.
+set a separate tune drive in **Settings ? TX** ó and names which one to bump.
 
-**PA Gain By Band.** One number per band, default **100 = neutral** ‚Äî leave
+**PA Gain By Band.** One number per band, default **100 = neutral** ó leave
 it at 100 while calibrating. Each HL2, and each band, varies, so nothing is
 computed: it's a per-band trim you can later nudge to tame a hot band or
 push a weak one. Drive % stays the dial; this calibrates what the dial
-*means* in watts. Each row's **Clear** button starts that band over ‚Äî it
-resets **PA Gain ‚Üí 100**, wipes its **Full Output**, and un-learns any cap
+*means* in watts. Each row's **Clear** button starts that band over ó it
+resets **PA Gain ? 100**, wipes its **Full Output**, and un-learns any cap
 tuning for the band, so you can re-calibrate it from scratch.
 
-**Full Output (W).** The watts each band makes at full drive ‚Äî **filled for
+**Full Output (W).** The watts each band makes at full drive ó **filled for
 you** when you Calibrate that band at full drive (or type it by hand). Shows
-"‚Äî" until measured. It's the reference the watts cap needs.
+"ó" until measured. It's the reference the watts cap needs.
 
 **Max Output (amp protection).** Once you've calibrated the bands you use:
 tick **Limit TX output to ___ W** and set your cap, then tick **Enable Max
-cap (arm)** ‚Äî the cap does **nothing until it's armed**, and you can't arm
+cap (arm)** ó the cap does **nothing until it's armed**, and you can't arm
 it until at least one band is calibrated. Now key **TUN** on each band: Lyra
 walks the power up from below and **parks that band on the highest drive
-step that stays *under* your cap** ‚Äî the **Cap tuned** column shows a green
-‚úì when locked, a red ‚Äî when not yet tuned. SSB and the other modes then hold
+step that stays *under* your cap** ó the **Cap tuned** column shows a green
+? when locked, a red ó when not yet tuned. SSB and the other modes then hold
 each tuned band at that level automatically, capping voice peaks without
 chasing them. A band you haven't tuned runs *conservatively under* the cap
-until you do. Change the cap ‚Üí re-key TUN on each band to re-learn.
+until you do. Change the cap ? re-key TUN on each band to re-learn.
 
 Because the approach is always *from below* and parks on the under-cap
-step, the output never overshoots ‚Äî safe for a solid-state amp where a
+step, the output never overshoots ó safe for a solid-state amp where a
 fraction of a watt over matters. *(This replaces the old "Max TX drive %"
-control ‚Äî the watts cap supersedes it.)*
+control ó the watts cap supersedes it.)*
 
 **Why a band can land noticeably under the cap.** The Hermes Lite's drive
-control is **coarse** ‚Äî the on-board DAC has only about **16 hardware
+control is **coarse** ó the on-board DAC has only about **16 hardware
 steps**, and each step is a *different* number of watts on every band. Your
 cap almost always falls **between** two of those steps (for example, one
 step makes 3.0 W and the next jumps to 3.7 W, with nothing available in
 between). Lyra always chooses the step just **under** your cap, so on that
-band a 3.5 W cap holds at ~3.0 W ‚Äî not because the servo is timid, but
+band a 3.5 W cap holds at ~3.0 W ó not because the servo is timid, but
 because that is the closest the radio can get without going *over*. This is
 deliberate: under-is-safer is the right call for amp protection, and the
 level is rock-steady rather than flickering across the gap. Landing exactly
 on the cap would require finer-than-hardware drive control (filling the gaps
-between the coarse steps with the continuous digital gain) ‚Äî a planned
+between the coarse steps with the continuous digital gain) ó a planned
 future refinement, not something worth rushing into the safety path.
 
-> **‚ö† The cap won't limit until you arm it.** Ticking **Limit TX output to**
-> only sets the *value* ‚Äî the cap does nothing until you also tick **Enable
+> **? The cap won't limit until you arm it.** Ticking **Limit TX output to**
+> only sets the *value* ó the cap does nothing until you also tick **Enable
 > Max cap (arm)**, which stays greyed until you've calibrated at least one
 > band. This is deliberate: a cap can never *silently* mis-limit your power.
 > If you arm before a band has a **Full Output** reference, that band runs a
@@ -5159,7 +5248,7 @@ future refinement, not something worth rushing into the safety path.
 > calibrate it. While Max cap is armed, a **CAP** chip stays on the TX panel
 > on every band (including at low Drive): amber **CAP learn** = not yet
 > TUN-locked, cyan **CAP nW** = locked at your set watts. The chip stays
-> fully visible when Drive is under the lock ‚Äî RF may drop, but the learned
+> fully visible when Drive is under the lock ó RF may drop, but the learned
 > ceiling does **not** follow Drive back up. Raising the slider past the
 > lock while keyed must not flash full output; RF stays at the capped watts.
 > If you
@@ -5169,55 +5258,55 @@ future refinement, not something worth rushing into the safety path.
 
 ---
 
-## Settings ‚Üí Network (TCI)
+## Settings ? Network (TCI)
 
 **TCI** (Transceiver Control Interface, the Expert Electronics protocol)
 lets logging, cluster, and digital-mode programs drive Lyra over your
-local network ‚Äî set frequency, mode, and filter; read your current state;
+local network ó set frequency, mode, and filter; read your current state;
 and pull DX-cluster spots onto the panadapter. SDRLogger+, Log4OM, N1MM,
 WSJT-X and others speak it.
 
 Lyra runs a TCI **server**; the other program connects to it as a client.
 
-- **Bind address** ‚Äî which network interface to listen on. Leave blank /
+- **Bind address** ó which network interface to listen on. Leave blank /
   `0.0.0.0` to accept connections from any interface (e.g. another PC on
   your LAN); use `127.0.0.1` to allow only programs on this same PC.
   Who may connect, and the password for a remote voice session, live on
-  [Settings ‚Üí Remote](#settings--remote).
-- **Port** ‚Äî the TCI listening port (Lyra default **40001**, same as
+  [Settings ? Remote](#settings--remote).
+- **Port** ó the TCI listening port (Lyra default **40001**, same as
   ExpertSDR3). Older Expert gear and some logger templates still use
-  **50001** ‚Äî match whatever is in this box, not a guess.
-- **Rate limit** ‚Äî minimum gap between repeated broadcasts of the same
+  **50001** ó match whatever is in this box, not a guess.
+- **Rate limit** ó minimum gap between repeated broadcasts of the same
   value, to avoid flooding a client during fast tuning.
-- **Send full state to clients on connect** ‚Äî push the current
+- **Send full state to clients on connect** ó push the current
   frequency/mode/filter the moment a client connects, so it starts in
   sync.
-- **Add "CW" to the modulations list (CWL/CWU alias)** ‚Äî some clients
+- **Add "CW" to the modulations list (CWL/CWU alias)** ó some clients
   only understand a bare `CW`; enable this so they can select it.
-- **Emulate ExpertSDR3 / Emulate SunSDR2 PRO** ‚Äî default **on**. JTDX
+- **Emulate ExpertSDR3 / Emulate SunSDR2 PRO** ó default **on**. JTDX
   and WSJT-X only attach to that protocol/device pair; they also need
-  `start;` **before** `ready;` (otherwise WSJT-X says ‚ÄúTCI not switched
-  on‚Äù even when this checkbox is on). MSHV and Open SSTV accept Lyra's
+  `start;` **before** `ready;` (otherwise WSJT-X says ìTCI not switched
+  onî even when this checkbox is on). MSHV and Open SSTV accept Lyra's
   own names. Un-tick only if you need Lyra to identify as itself.
-- **TCI server running** ‚Äî the master on/off. When on, the header shows
-  the **‚óè TCI** indicator (green with a client count, amber when idle).
+- **TCI server running** ó the master on/off. When on, the header shows
+  the **? TCI** indicator (green with a client count, amber when idle).
 
 **Audio / IQ streaming** is automatic: if a connected client asks for an
 audio or IQ stream, Lyra sends it the receiver audio (or raw I/Q) as TCI
-binary frames ‚Äî no extra toggle needed. Lyra advertises the audio format
+binary frames ó no extra toggle needed. Lyra advertises the audio format
 (48 kHz / float32 / stereo / 2048-sample frames / 50 ms TX-buffer hint)
 at connect so the client decoder configures itself correctly the moment
 it attaches.
 
 **Two TCI channels** (HL2 / BrickSDR2 SUB). Lyra advertises **`channel_count:2`**.
-There is **no extra Settings ‚Üí Network toggle** for RX2 ‚Äî SUB is the
+There is **no extra Settings ? Network toggle** for RX2 ó SUB is the
 Tuning **SUB** button (or TCI `rx_enable:1`). Mapping matches deskHPSDR /
-Thetis, not ‚Äúchannel 1 = always RX2‚Äù:
+Thetis, not ìchannel 1 = always RX2î:
 
 | Client command | What Lyra does |
 |---|---|
 | `vfo:0,0` / `dds:0` | RX1 / VFO A |
-| `vfo:0,1` | **SPLIT VFO B** (TX offset) ‚Äî does **not** turn SUB on |
+| `vfo:0,1` | **SPLIT VFO B** (TX offset) ó does **not** turn SUB on |
 | `vfo:1,0` / `dds:1` | **RX2 / SUB** frequency |
 | `rx_enable:1` | Enable / disable SUB |
 | `modulation` / `if` on channel 1 | RX2 mode / IF |
@@ -5226,16 +5315,16 @@ Setting an RX2 frequency does **not** auto-enable SUB. Drive SUB with
 `rx_enable` or the panel button.
 
 **Signal-strength readings.** Lyra broadcasts calibrated dBm as
-`rx_channel_sensors:RX,SUB,<dbm>` ‚Äî RX1 is **`0,0`**, RX2 is **`1,0`**.
+`rx_channel_sensors:RX,SUB,<dbm>` ó RX1 is **`0,0`**, RX2 is **`1,0`**.
 The RX2 sensor is sent whenever a client is connected; with SUB **off**
-the reading is a quiet floor (about ‚àí140 dBm), not a live second
+the reading is a quiet floor (about -140 dBm), not a live second
 receiver. Combo auto-RST (below) still uses the **RX1** S-meter (and
 Combo SNR is RX1-only).
 
 ### SDRLogger+ Combo link
 
 **SDRLogger+** is the companion logging program (by the same developer).
-Over an ordinary TCI link it already drives Lyra and shows spots ‚Äî but
+Over an ordinary TCI link it already drives Lyra and shows spots ó but
 turning on **Combo** upgrades that one-way link into a two-way
 *collaboration* that runs over the **same TCI socket**: no bridge app, no
 second connection, no extra port. The CW Console, the CW Decoder and the
@@ -5243,28 +5332,28 @@ logger start acting as one desk.
 
 **Engage it** with a single switch:
 
-1. **Settings ‚Üí Network** ‚Üí tick **"SDRLogger+ Combo (share CW Console
+1. **Settings ? Network** ? tick **"SDRLogger+ Combo (share CW Console
    contact)"**. It's **off by default**, and it's a per-machine setting
    that's remembered.
 2. Make sure **TCI server running** is on (Combo rides the TCI link), and
    that **SDRLogger+ is connected to Lyra as a TCI client** (point its
    radio/TCI connection at Lyra's IP + port, the same **40001** default
    above unless you changed it).
-3. When the two are linked, SDRLogger+ shows a **`‚óè Lyra Combo`** badge in
-   its Log-Entry header ‚Äî that badge is your confirmation the link is live.
+3. When the two are linked, SDRLogger+ shows a **`? Lyra Combo`** badge in
+   its Log-Entry header ó that badge is your confirmation the link is live.
 
 With Combo on, four things happen automatically as you work a station:
 
-- **Call ‚Üí logger.** Put a call in Lyra's CW Console **His call** ‚Äî type
-  it, or grab it from the [CW Decoder](#reading-cw--the-rx-decoder) ‚Äî and
+- **Call ? logger.** Put a call in Lyra's CW Console **His call** ó type
+  it, or grab it from the [CW Decoder](#reading-cw--the-rx-decoder) ó and
   it lands in SDRLogger+'s log entry and fires its callbook (QRZ / HamQTH)
   lookup. You copy the call once, in Lyra, and the logger catches up.
-- **Name ‚Üí back to `{NAME}`.** After that lookup resolves, SDRLogger+
+- **Name ? back to `{NAME}`.** After that lookup resolves, SDRLogger+
   sends the operator's **first name** back to Lyra, which fills the
   **`{NAME}`** token in the CW Console. A reply macro like
   `{CALL} DE {MYCALL} GE {NAME}` now greets them by name with no typing.
-- **Received signal ‚Üí RST.** SDRLogger+ can auto-fill the **S** digit of
-  **RST-Received** from the **RX1** calibrated S-meter (TCI channel 0) ‚Äî
+- **Received signal ? RST.** SDRLogger+ can auto-fill the **S** digit of
+  **RST-Received** from the **RX1** calibrated S-meter (TCI channel 0) ó
   so the number it logs is exactly what your main meter shows, not a
   guess. Lyra also sends a small signal-to-noise figure alongside it
   (Combo only, **RX1**) so the logger peak-holds and fills the S **only
@@ -5272,9 +5361,9 @@ With Combo on, four things happen automatically as you work a station:
   control next to the RST-Rcvd field in SDRLogger+; typing a value
   latches it to manual, and working a new call re-arms it. Works on
   SSB / CW / digital (not SAT). SUB / RX2 is **not** used for Combo RST
-  (that slice is **held** ‚Äî Combo stays on the RX1 meter).
+  (that slice is **held** ó Combo stays on the RX1 meter).
 - **One-click log with `{LOG}`.** Add the **`{LOG}`** action token to a CW
-  macro ‚Äî e.g. `TU 73 {MYCALL} ee {LOG}` ‚Äî and sending that macro sends
+  macro ó e.g. `TU 73 {MYCALL} ee {LOG}` ó and sending that macro sends
   the sign-off *and* logs the QSO in SDRLogger+ (call, RST, mode and
   frequency all stamped from the shared state). A macro
   that is **only**
@@ -5282,7 +5371,7 @@ With Combo on, four things happen automatically as you work a station:
   [CW operating](#cw-operating-paddle-keyboard-tci) for how `{LOG}` sits in
   the token palette (it's the **yellow** action chip).
 
-Combo is a Lyra ‚Üî SDRLogger+ conversation ‚Äî a plain third-party TCI logger
+Combo is a Lyra ? SDRLogger+ conversation ó a plain third-party TCI logger
 simply ignores the extra messages, so leaving it on does no harm. Nothing
 here changes the normal TCI control/spots behaviour; it only *adds* the
 contact-sharing, name-back, signal-report and one-click-log conveniences on
@@ -5290,19 +5379,19 @@ top.
 
 ### CW keying over TCI
 
-A TCI logging or contest program can **key CW through Lyra** ‚Äî it sends
+A TCI logging or contest program can **key CW through Lyra** ó it sends
 the text, Lyra's keyer generates the Morse and the radio puts it on the
 air (the same path the on-screen CW Console uses). Lyra implements the
 Expert Electronics TCI CW commands:
 
-- **`cw_macros`** ‚Äî send a plain message ("CQ TEST DE N8SDR"), the
+- **`cw_macros`** ó send a plain message ("CQ TEST DE N8SDR"), the
   everyday "send this text" command.
-- **`cw_msg`** ‚Äî the contest exchange as prefix / callsign / suffix
+- **`cw_msg`** ó the contest exchange as prefix / callsign / suffix
   (e.g. `TU` / `N8SDR` / `599 004`), with `$N` to repeat the callsign.
-- **`cw_macros_speed`** ‚Äî set the keying speed (WPM); a bare query reads
+- **`cw_macros_speed`** ó set the keying speed (WPM); a bare query reads
   it back.
-- **`cw_macros_stop`** ‚Äî abort the current send immediately.
-- **CW terminal** ‚Äî the key line stays up between letters so you can
+- **`cw_macros_stop`** ó abort the current send immediately.
+- **CW terminal** ó the key line stays up between letters so you can
   correct the callsign mid-send. Lyra reports when the queued text has
   drained and when the callsign's last letter starts. `|SK|` (and the
   other prosigns) join as one character; `<` and `>` step the speed by
@@ -5317,13 +5406,13 @@ through. SDRLogger+, N1MM and similar work this way.
 **TX sensors** (mic dBm, RMS watts, peak watts, SWR) keep streaming
 while you are receiving, so a client's transmit meters do not go blank
 between overs. A fifth number, ALC headroom in dB, rides on the same
-line. It is ‚àí200 while receiving, and a client that reads the first
+line. It is -200 while receiving, and a client that reads the first
 four numbers is unchanged.
 
 ### Digital modes over TCI (FT8 / FT4 / MSK144 / Q65 / etc.)
 
 Lyra is a fully bidirectional TCI partner for the digital-modes clients
-operators already use ‚Äî MSHV, JTDX, WSJT-X and similar. There is **no**
+operators already use ó MSHV, JTDX, WSJT-X and similar. There is **no**
 in-radio RTTY (or FT8) decoder; run those programs from **Apps**. The
 client both **receives** Lyra's RX audio over TCI and **sends** its
 modulator audio back over TCI for Lyra to transmit; no VAC, no virtual
@@ -5331,13 +5420,13 @@ cables, no host-side sound card needed.
 
 **One-time setup:**
 
-1. **Settings ‚Üí Network (TCI)** ‚Äî make sure the server is running and
+1. **Settings ? Network (TCI)** ó make sure the server is running and
    the port matches what your digital-modes client expects (Lyra default
    **40001**).
-2. **Settings ‚Üí TX ‚Üí Mic + ALC ‚Üí Mic source** ‚Äî pick **TCI**. This
+2. **Settings ? TX ? Mic + ALC ? Mic source** ó pick **TCI**. This
    routes the digital-mode client's audio into Lyra's TX chain in
    place of the hand-mic. (The client can also auto-select TCI by
-   sending a `TRX:0,true,tci` command ‚Äî supported, but having the
+   sending a `TRX:0,true,tci` command ó supported, but having the
    picker on TCI means manual TUNE buttons in the client also work.)
 3. In the client (MSHV / WSJT-X / JTDX) configure: TCI server
    `127.0.0.1:40001`, sample rate **48 kHz**, block size **2048**,
@@ -5347,7 +5436,7 @@ cables, no host-side sound card needed.
 **Operating flow:**
 
 * The client tunes Lyra's VFO and sets the mode (typically **DIGU** for
-  FT8 on the standard 14.074 / 7.074 / 21.074 / ‚Ä¶ MHz dial frequencies).
+  FT8 on the standard 14.074 / 7.074 / 21.074 / Ö MHz dial frequencies).
 * RX audio streams to the client continuously; its waterfall decodes the
   band exactly as if the client were attached to any other TCI radio.
 * When the client wants to transmit, it sends a TRX-on command. Lyra
@@ -5357,37 +5446,37 @@ cables, no host-side sound card needed.
   onto the radio. At keyup the client sends TRX-off; Lyra returns to RX.
   A **TUNE** command keys the same path as the TX-panel **TUN** button.
   TX-audio **CHRONO** headers use the rate / samples / format / channels
-  negotiated at connect ‚Äî not a fixed 1024-sample assumption.
+  negotiated at connect ó not a fixed 1024-sample assumption.
 
 > Lyra's TCI keying follows the Expert TCI protocol exactly: the
 > transmit/receive state is confirmed to the client on the **real key
 > edge** (not before it). A client therefore cycles cleanly between
-> transmit and receive on every over ‚Äî no getting stuck in transmit and
+> transmit and receive on every over ó no getting stuck in transmit and
 > no lag returning to receive, even for clients that gate their own
 > keying tightly on the reported state (MSHV, etc.). Tune buttons in the
 > client key and release the same way.
-* The **Mic gain** slider on the TX panel still applies to TCI audio ‚Äî
+* The **Mic gain** slider on the TX panel still applies to TCI audio ó
   the same chain handles voice and digital. [Profiles](#profiles-txrx-chain-presets)
   now save mic gain (and the TCI gains), so you can keep an SSB-voice
   profile and an FT8/MSHV digital profile each with their own trim and
-  bind them per mode family ‚Äî switching mode then recalls the right trim
+  bind them per mode family ó switching mode then recalls the right trim
   automatically.
 
-**Dedicated TCI-only gain sliders** (Settings ‚Üí Network ‚Üí TCI server
-group). Two independent ¬±dB knobs sized for the common digital-mode
+**Dedicated TCI-only gain sliders** (Settings ? Network ? TCI server
+group). Two independent ±dB knobs sized for the common digital-mode
 mismatches, so you can dial the TCI path without disturbing your voice
 mic gain:
 
-- **RX-out gain** (‚àí40 ‚Ä¶ +10 dB, default **0 dB** = unity) ‚Äî attenuates
+- **RX-out gain** (-40 Ö +10 dB, default **0 dB** = unity) ó attenuates
   or boosts the audio Lyra **sends** to TCI clients. Drop this if
   MSHV / JTDX / WSJT-X show an unusably hot waterfall and the
   client-side RX gain slider isn't bringing it down enough. 0 dB =
   byte-identical to Lyra's RX level. Takes effect at the next emitted
   audio packet (~43 ms at 48 kHz / 2048-sample frames).
-- **TX-in gain** (‚àí40 ‚Ä¶ +10 dB, default **0 dB** = unity) ‚Äî attenuates
+- **TX-in gain** (-40 Ö +10 dB, default **0 dB** = unity) ó attenuates
   or boosts the TX audio Lyra **receives** from the client before it
   hits the WDSP TXA chain. Drop this if your client outputs audio
-  hotter than Lyra's ALC handles gracefully (the common case ‚Äî
+  hotter than Lyra's ALC handles gracefully (the common case ó
   digital-mode software often sends near full-scale by default and
   overdrives Lyra's TXA limiter slightly). Boost it for an unusually
   quiet client. 0 dB = byte-identical to the client's stream level.
@@ -5395,29 +5484,29 @@ mic gain:
 
 Both sliders are the live, always-available adjustment. The TCI RX and
 TX gains are also saved in [profiles](#profiles-txrx-chain-presets), so
-you can store balanced ESSB-voice and digital setups and recall them ‚Äî
-manually or via per-mode-family auto-recall ‚Äî instead of retouching the
+you can store balanced ESSB-voice and digital setups and recall them ó
+manually or via per-mode-family auto-recall ó instead of retouching the
 gains every time you switch.
 
 **Troubleshooting:**
 
-* **MOX engages but the client says "no audio"** ‚Äî confirm Mic source =
-  TCI on **Settings ‚Üí TX ‚Üí Mic + ALC**; without it Lyra processes audio
+* **MOX engages but the client says "no audio"** ó confirm Mic source =
+  TCI on **Settings ? TX ? Mic + ALC**; without it Lyra processes audio
   from the configured hand-mic source while the client's audio gets
   dropped.
-* **Client RX waterfall looks unusably hot** ‚Äî Lyra advertises the
+* **Client RX waterfall looks unusably hot** ó Lyra advertises the
   format at connect so the client's RX gain slider should land in a
   sensible position. If your client doesn't honour the advertised
-  parameters, drop **Settings ‚Üí Network ‚Üí RX-out gain** (Lyra side,
+  parameters, drop **Settings ? Network ? RX-out gain** (Lyra side,
   works for all clients at once) or the client's own RX gain slider
-  until the waterfall sits in the normal ‚àí20 to ‚àí10 dB range.
-* **MSHV / JTDX TX overdrives Lyra's ALC** ‚Äî drop **Settings ‚Üí Network
-  ‚Üí TX-in gain** by 3-6 dB (the client's modulator is louder than
+  until the waterfall sits in the normal -20 to -10 dB range.
+* **MSHV / JTDX TX overdrives Lyra's ALC** ó drop **Settings ? Network
+  ? TX-in gain** by 3-6 dB (the client's modulator is louder than
   Lyra's TXA chain wants by default). Watch the MIC and ALC bars on
-  the multimeter while keying ‚Äî MIC should peak around ‚àí10 to ‚àí6 dBFS
+  the multimeter while keying ó MIC should peak around -10 to -6 dBFS
   with ALC barely budging.
 * **You're transmitting but nobody's decoding you (no PSKReporter
-  spots)** ‚Äî usually means a frequency / band / power issue on the
+  spots)** ó usually means a frequency / band / power issue on the
   station side (wrong dial, antenna fault, low drive). Check the
   external watt-meter, confirm the band is open, and try a known-good
   digital-mode sked partner. The TCI audio path itself is verified
@@ -5425,8 +5514,8 @@ gains every time you switch.
 
 ### Digital modes over VAC (Virtual Audio Cable)
 
-If you'd rather wire audio the classic way ‚Äî through a **Virtual Audio
-Cable** instead of over TCI ‚Äî Lyra has a built-in VAC path. This suits
+If you'd rather wire audio the classic way ó through a **Virtual Audio
+Cable** instead of over TCI ó Lyra has a built-in VAC path. This suits
 clients you prefer to run by soundcard, or any setup where TCI handles
 **control** (PTT, CAT, frequency, band) while the **audio** rides a cable.
 That's the recommended split for MSHV: let TCI key the radio and follow
@@ -5436,132 +5525,132 @@ Operators who prefer TCI for **both** audio and rig control can skip VAC
 entirely. VAC is for apps that only speak soundcard (or a second decoder
 on RX2 via **VAC2**).
 
-> **VAC carries audio only ‚Äî it does not key the radio.** Keying still
+> **VAC carries audio only ó it does not key the radio.** Keying still
 > comes from TCI (or CAT). TCI *control* and TCI *audio* are independent;
 > using TCI to PTT does **not** mean you're using TCI audio.
 
-**You need two cables per VAC** (e.g. VB-Audio "CABLE" + "CABLE-B") ‚Äî one
+**You need two cables per VAC** (e.g. VB-Audio "CABLE" + "CABLE-B") ó one
 for each direction. VAC2 uses a **second pair** (CABLE-C / CABLE-D) and
 needs **SUB** so RX2 is on the cable:
 
-| Direction | Lyra side (Settings ‚Üí Audio ‚Üí VAC1) | Client side |
+| Direction | Lyra side (Settings ? Audio ? VAC1) | Client side |
 |---|---|---|
 | **RX** (decode) | **Output device** = cable A (e.g. Line 1) | **Input** = cable A |
 | **TX** (transmit) | **Input device** = cable B (e.g. Line 2) | **Output** = cable B |
 
 **Setup:**
 
-1. **Settings ‚Üí Audio ‚Üí VAC1** ‚Äî tick **Enable** (or **Auto-enable for
+1. **Settings ? Audio ? VAC1** ó tick **Enable** (or **Auto-enable for
    digital** so it follows DIGU/DIGL), set the **Output device** to the
    cable your client reads (RX), and the **Input device** to the cable your
    client writes (TX). Leave RX/TX gain at the defaults to start (0 dB /
-   +3 dB). The status log shows `[vac1] LIVE: out='‚Ä¶' | in='‚Ä¶'` when it's
-   up ‚Äî if `in='(none)'`, no input device is selected and TX audio can't
+   +3 dB). The status log shows `[vac1] LIVE: out='Ö' | in='Ö'` when it's
+   up ó if `in='(none)'`, no input device is selected and TX audio can't
    reach the radio.
-2. **Settings ‚Üí TX ‚Üí Mic + ALC ‚Üí Mic source = "PC Soundcard (VAC1)".**
+2. **Settings ? TX ? Mic + ALC ? Mic source = "PC Soundcard (VAC1)".**
    **This is the step that catches people.** Without it the TX chain reads
    a different source (the codec mic, or TCI) and you get **no power out**
    even though RX on the cable works. You can also tick **Use VAC1 as TX
    source** on the Audio tab (it is disabled when Mic source is TCI).
-   Stay on **DIGU / DIGL** if Auto-enable for digital is on ‚Äî USB turns
+   Stay on **DIGU / DIGL** if Auto-enable for digital is on ó USB turns
    VAC off.
 3. **TCI for control:** keep your TCI client connected for PTT/frequency
-   (Settings ‚Üí Network). In MSHV's audio panel, point **Output** at the TX
+   (Settings ? Network). In MSHV's audio panel, point **Output** at the TX
    cable and **Input** at the RX cable (the reverse of Lyra), and pick the
    channel (Left) your cable carries.
 4. Leave the **[Leveler](#leveler-txa-pre-alc-amplifier-stage) OFF** for
    digital (see that section).
 
 **The fastest fix when a VAC transmit produces no power:** check the
-**Mic source** ‚Äî if it's on **TCI** (e.g. your TCI/voice profile left it
+**Mic source** ó if it's on **TCI** (e.g. your TCI/voice profile left it
 there), the TCI side claims the TX-audio path and pulls from an empty TCI
-stream ‚Üí silent ‚Üí no RF. Set it to **PC Soundcard (VAC1)**. Saving a
+stream ? silent ? no RF. Set it to **PC Soundcard (VAC1)**. Saving a
 **digital/VAC [profile](#profiles-txrx-chain-presets)** (which stores the
 mic source *and* the VAC enable) lets you flip the whole setup with one
 recall instead of toggling these by hand.
 
 ### DX-cluster spots
 
-Lyra paints DX spots right on the panadapter at each spotted frequency ‚Äî
+Lyra paints DX spots right on the panadapter at each spotted frequency ó
 callsign-tagged, with the spotter's **country** abbreviation. CW spots are
 placed allowing for your **CW pitch** so they sit on the actual signal, not
 zero-beat. **Click a spot** to tune to it *and* grab the call into the
 CW-console contact row (so a `{CALL}` macro instantly addresses that
-station). All controls live in **Settings ‚Üí Network ‚Üí DX-cluster spots**.
+station). All controls live in **Settings ? Network ? DX-cluster spots**.
 
 #### Three spot sources
 
-Spots can pour in from any (or all) of three sources at once ‚Äî they share
+Spots can pour in from any (or all) of three sources at once ó they share
 one list, and the filters, clutter caps and marker colours below apply to
 all of them.
 
-- **TCI** ‚Äî spots pushed in by a logger or cluster app (e.g. **SDRLogger+**)
+- **TCI** ó spots pushed in by a logger or cluster app (e.g. **SDRLogger+**)
   connected to Lyra's TCI server. This works automatically: whenever such an
   app is wired to a DX cluster, RBN or Skimmer and connected over TCI, its
   spots land on the panadapter with no extra setup.
-- **SpotHole** ‚Äî a standalone internet aggregator (DX cluster + POTA +
+- **SpotHole** ó a standalone internet aggregator (DX cluster + POTA +
   skimmer, all modes) that needs **no logger** of your own. It's an opt-in
   network feature, **off by default**:
-  - **Fetch DX spots from SpotHole** ‚Äî turn it on.
-  - **Sources** ‚Äî which SpotHole sub-feeds to include (e.g. `Cluster,POTA`;
+  - **Fetch DX spots from SpotHole** ó turn it on.
+  - **Sources** ó which SpotHole sub-feeds to include (e.g. `Cluster,POTA`;
     blank = every source).
-  - **Only the band I'm on** ‚Äî request just your current band so the list
+  - **Only the band I'm on** ó request just your current band so the list
     stays focused.
-  - **Poll every** ‚Äî how often Lyra refreshes from SpotHole.
-  - **Initial age** ‚Äî on connect, pull spots received within this window.
-  - **Refresh now** ‚Äî fetch immediately; a status line beside it reports
+  - **Poll every** ó how often Lyra refreshes from SpotHole.
+  - **Initial age** ó on connect, pull spots received within this window.
+  - **Refresh now** ó fetch immediately; a status line beside it reports
     what happened.
-- **DX-cluster telnet** ‚Äî connect to a *specific* node (VE7CC / DXSpider /
+- **DX-cluster telnet** ó connect to a *specific* node (VE7CC / DXSpider /
   AR-Cluster). Standalone, no SpotHole needed:
-  - **Connect to a DX-cluster node** ‚Äî turn it on, then set **Host** and
+  - **Connect to a DX-cluster node** ó turn it on, then set **Host** and
     **Port** for the node.
-  - **Login call** ‚Äî the callsign you log in with; **blank = your MYCALL**.
+  - **Login call** ó the callsign you log in with; **blank = your MYCALL**.
     Set a club call, a friend's login, or a node-registered call if the node
     requires one.
-  - **Login cmds** ‚Äî optional commands sent right after login (separate
+  - **Login cmds** ó optional commands sent right after login (separate
     several with `;` or new lines).
 
-  > **Tip ‚Äî get more than CW.** Many nodes default to **RBN CW skimmer spots
+  > **Tip ó get more than CW.** Many nodes default to **RBN CW skimmer spots
   > only**. To also receive FT8/FT4 on VE7CC, set **Login cmds** to something
   > like `set/ft8;set/ft4` (and `set/nocw` to quiet the CW firehose). SSB
   > spots are human-posted, so they're always sparse.
 
 #### Filters
 
-These are display-only ‚Äî the underlying list always keeps everything; the
+These are display-only ó the underlying list always keeps everything; the
 filters just decide what's drawn.
 
-- **Show modes** ‚Äî a comma list, family-aware (e.g. `CW`, `SSB`, `DIGI`).
+- **Show modes** ó a comma list, family-aware (e.g. `CW`, `SSB`, `DIGI`).
   Blank = every mode.
-- **Show regions** ‚Äî continent codes (NA/EU/AS/SA/AF/OC) and/or ISO-2
-  country codes (US, CA, DE‚Ä¶ ‚Äî the same codes shown on the spot markers).
+- **Show regions** ó continent codes (NA/EU/AS/SA/AF/OC) and/or ISO-2
+  country codes (US, CA, DEÖ ó the same codes shown on the spot markers).
   For example `US,EU` = the US plus all of Europe. Blank = worldwide.
 
 #### Clutter caps
 
 These keep a busy band readable.
 
-- **Show at most** ‚Äî the maximum number of spots drawn at once (newest win);
+- **Show at most** ó the maximum number of spots drawn at once (newest win);
   0 = unlimited. Default 25.
-- **Per-freq max** ‚Äî the maximum spots per frequency before the rest
+- **Per-freq max** ó the maximum spots per frequency before the rest
   collapse into a **"+K"** badge on the newest marker (tames FT8 pile-ups);
   0 = off. Default 3.
-- **Bucket width** ‚Äî how close two spots must be to count as the same
+- **Bucket width** ó how close two spots must be to count as the same
   frequency. Default 500 Hz.
 
 #### Marker colours
 
 Set how the markers are coloured under **Marker colour**:
 
-- **Source / client colour** (default) ‚Äî colour by where the spot came from.
-- **Single colour** ‚Äî one custom colour you pick via the swatch.
-- **By mode** ‚Äî CW / phone / FT8-digital / RTTY tints.
-- **By region** ‚Äî a colour per continent.
-- **By country** ‚Äî a distinct colour per DXCC entity.
+- **Source / client colour** (default) ó colour by where the spot came from.
+- **Single colour** ó one custom colour you pick via the swatch.
+- **By mode** ó CW / phone / FT8-digital / RTTY tints.
+- **By region** ó a colour per continent.
+- **By country** ó a distinct colour per DXCC entity.
 
 Tick **Show colour legend on the panadapter** to draw a small key.
 
-- **Colour new spots** / **New-spot colour** / **New for** ‚Äî a freshly
+- **Colour new spots** / **New-spot colour** / **New for** ó a freshly
   arrived spot shows a distinct colour for N seconds so you notice it, then
   settles to the normal colour rules. (It's a *solid* colour, not a blink.)
 
@@ -5570,26 +5659,26 @@ of whichever colour mode you choose.
 
 #### Your own callsign + notifications
 
-- **Highlight my callsign when spotted** + **Highlight colour** ‚Äî draw
+- **Highlight my callsign when spotted** + **Highlight colour** ó draw
   *your* spots in a colour you pick (default pink/magenta) so they stand out.
-- **Pop up a notification when I'm spotted** ‚Äî show a toast (and the header
-  **‚òÖ Spotted!** badge) when your own callsign is spotted.
-- **Re-notify after** ‚Äî how long to wait before notifying again about your
+- **Pop up a notification when I'm spotted** ó show a toast (and the header
+  **? Spotted!** badge) when your own callsign is spotted.
+- **Re-notify after** ó how long to wait before notifying again about your
   callsign, so you're not spammed (set to *every time* to disable the
   cooldown).
 
 #### Other controls
 
-- **Show spots on the panadapter** ‚Äî master on/off for the overlay.
-- **Max spots** ‚Äî how many spots to keep in memory (the display caps above
+- **Show spots on the panadapter** ó master on/off for the overlay.
+- **Max spots** ó how many spots to keep in memory (the display caps above
   decide how many are *drawn*).
-- **Spot lifetime** ‚Äî how long (in **minutes**) a spot stays before it
+- **Spot lifetime** ó how long (in **minutes**) a spot stays before it
   ages out.
-- **Clear spots now** ‚Äî wipe the current spot list.
+- **Clear spots now** ó wipe the current spot list.
 
 ---
 
-## Settings ‚Üí Remote
+## Settings ? Remote
 
 This tab holds two desks. **[Lyra to Lyra](#lyra-to-lyra)** is a second
 copy of Lyra on the laptop. The
@@ -5621,7 +5710,7 @@ as Gmail). An address on your own domain starts an Enterprise trial.
 Leave Tailscale running. Both machines should show in the Tailscale
 machines list. Lyra leaves the Tailscale Windows service alone.
 
-On the shack, the read-only name on **Settings ‚Üí Remote** is the
+On the shack, the read-only name on **Settings ? Remote** is the
 MagicDNS name. Use **Copy**, then paste that name on the laptop. A
 public IP is refused. A blank name is refused. Lyra listens only on
 the Tailscale IPv4 address (100.64.0.0/10). Leave Tailscale Funnel
@@ -5629,7 +5718,7 @@ off. Do not port-forward. Lyra does not listen on the open internet.
 
 #### Where to click
 
-Open **Settings ‚Üí Remote**, group **Lyra to Lyra**. **Rig ‚Üí Remote‚Ä¶**
+Open **Settings ? Remote**, group **Lyra to Lyra**. **Rig ? RemoteÖ**
 opens that page.
 
 On the shack: the read-only Tailscale name, **Copy**, **Allow desk**,
@@ -5641,7 +5730,7 @@ On the laptop: paste the shack name into the box whose placeholder is
 is the way off. The name in the two boxes is the shack's name.
 
 The password is shared with the browser Lyra Remote. Save it once on
-the shack: **Settings ‚Üí Remote ‚Üí Password**, then **Password**,
+the shack: **Settings ? Remote ? Password**, then **Password**,
 **Confirm**, and **Save password**. The phrase rules are in
 [Password and the voice session](#password-and-the-voice-session).
 
@@ -5684,7 +5773,7 @@ own screen. The away desk picture stays at about **60 Hz** so the
 connection can carry the receiver audio, the microphone, keying, and
 the controls. A faster panadapter on that link is not used.
 
-**Rig ‚Üí Remote** is listed with the local radios. While this Lyra is
+**Rig ? Remote** is listed with the local radios. While this Lyra is
 attached as the desk, Remote is the checked entry. Calibration and
 the local **Start** button are hidden. The panels follow the host
 rig. This computer does not open a radio of its own, and the local
@@ -5737,7 +5826,7 @@ BIN, ANF, NNR, LMS, APF, TX bandwidth, antenna, and SUB.
 
 #### Voice
 
-Choose the laptop microphone on **Settings ‚Üí Remote ‚Üí Laptop
+Choose the laptop microphone on **Settings ? Remote ? Laptop
 microphone**: **Windows default**, or a named input such as
 Microphone High Definition. While this computer is attached as the
 desk, the TX panel **Mic** control sets the laptop microphone level.
@@ -5748,7 +5837,7 @@ is the laptop microphone level. PureSignal math stays on the shack.
 The laptop **PureSignal** and **Amp View** panels show the shack
 correction. From the desk, **PureSignal ON** and **2-tone** ask the
 host. Start voice before **2-tone**. Voice-cal noise and the coupler
-attestation stay on the shack (**Settings ‚Üí TX**).
+coupler-disable checkbox stay on the shack (**Settings ? TX**).
 
 During transmit, the laptop panadapter is that host transmit picture,
 after the rack and before the **Drive** slider. The **Drive** slider
@@ -5824,7 +5913,7 @@ Settings stay. That build has no Lyra to Lyra.
 
 ### The browser desk
 
-The browser desk is a separate package, [Lyra Remote](https://github.com/N8SDR1/Lyra-Remote). Download it from [Lyra Remote releases](https://github.com/N8SDR1/Lyra-Remote/releases). How the page works is in the [Lyra Remote wiki](https://github.com/N8SDR1/Lyra-Remote/wiki). Lyra does not host the page. On the computer you are sitting at, double-click **Open Lyra Remote.cmd**. The browser opens `http://127.0.0.1:4173/`. That address is the page. The box at the top of the page is Lyra, `ws://` plus the radio computer and the TCI port from **Settings ‚Üí Network** (default `40001`).
+The browser desk is a separate package, [Lyra Remote](https://github.com/N8SDR1/Lyra-Remote). Download it from [Lyra Remote releases](https://github.com/N8SDR1/Lyra-Remote/releases). How the page works is in the [Lyra Remote wiki](https://github.com/N8SDR1/Lyra-Remote/wiki). Lyra does not host the page. On the computer you are sitting at, double-click **Open Lyra Remote.cmd**. The browser opens `http://127.0.0.1:4173/`. That address is the page. The box at the top of the page is Lyra, `ws://` plus the radio computer and the TCI port from **Settings ? Network** (default `40001`).
 
 Same computer: leave the box at `ws://127.0.0.1:40001` and leave **Bind address** at `127.0.0.1`.
 
@@ -5832,7 +5921,7 @@ Another computer on the house network: copy the package there and open the page 
 
 Keep the port on the house network. Do not forward it to the internet.
 
-The same **Settings ‚Üí Remote** choices cover this page and the later full IP remote. The listen address and port stay on **Settings ‚Üí Network**.
+The same **Settings ? Remote** choices cover this page and the later full IP remote. The listen address and port stay on **Settings ? Network**.
 
 ### A direct connection
 
@@ -5903,10 +5992,10 @@ Save the password before you allow a remote to transmit. The proof is checked by
 
 ---
 
-## Settings ‚Üí CAT / Serial (rig control over COM / TCP)
+## Settings ? CAT / Serial (rig control over COM / TCP)
 
 This tab lets a **logger or digital-mode app control Lyra over a serial port
-or a TCP socket**, using the Kenwood CAT protocol ‚Äî the same way you'd
+or a TCP socket**, using the Kenwood CAT protocol ó the same way you'd
 connect software to a real Kenwood rig.  It's separate from the TCI server
 (previous section): TCI is for TCI-aware apps like SDRLogger+; CAT is for the
 huge world of apps that speak **Kenwood CAT** (WSJT-X, VarAC, fldigi, N1MM,
@@ -5916,9 +6005,9 @@ ways** for software to talk to Lyra: TCI, CAT-over-COM, and CAT-over-TCP.
 ### How apps connect to Lyra
 
 Lyra is the *rig*; your app is the *client*.  On Windows, a serial connection
-between two programs on the same PC needs a **virtual COM-port pair** ‚Äî
-install **com0com** (free), which creates a linked pair like COM10 ‚Üî COM11.
-Point your app at one end and Lyra at the other.  **TCP needs none of that** ‚Äî
+between two programs on the same PC needs a **virtual COM-port pair** ó
+install **com0com** (free), which creates a linked pair like COM10 ? COM11.
+Point your app at one end and Lyra at the other.  **TCP needs none of that** ó
 the app just connects to Lyra's host/port directly, which is why it's the
 simpler choice if your app supports it.
 
@@ -5928,15 +6017,15 @@ A digital-mode app keys Lyra over a serial PTT line (its "PTT method = RTS"
 or "DTR").  The app asserts the line; Lyra goes to transmit, which keys your
 HL2 / ANAN / Brick rig exactly as the on-screen MOX button does.
 
-- **Enable** ‚Äî turn it on (off by default).
-- **COM port** ‚Äî the port Lyra watches (the *other* end of your com0com pair
+- **Enable** ó turn it on (off by default).
+- **COM port** ó the port Lyra watches (the *other* end of your com0com pair
   from the app's PTT port).  **Rescan ports** refreshes the list.
-- **PTT line** ‚Äî **CTS** (if the app uses RTS) or **DSR** (if it uses DTR).
+- **PTT line** ó **CTS** (if the app uses RTS) or **DSR** (if it uses DTR).
   On a com0com pair the app's RTS crosses to Lyra's CTS and DTR to DSR.  If
   PTT seems stuck or backwards, try the other line or **Invert**.
-- **Invert** ‚Äî key on the line going *low* instead of high.
+- **Invert** ó key on the line going *low* instead of high.
 
-The status line shows *Watching for PTT* / *PTT ASSERTED ‚Äî transmitting* /
+The status line shows *Watching for PTT* / *PTT ASSERTED ó transmitting* /
 *Disabled*.
 
 ### Kenwood CAT server (two instances)
@@ -5944,40 +6033,40 @@ The status line shows *Watching for PTT* / *PTT ASSERTED ‚Äî transmitting* /
 Each **Kenwood CAT** group is an independent server, so you can run (say) a
 logger on one and a digital app on another, each on its own port:
 
-- **Label** ‚Äî a free-text note for what the port's for (e.g. *N1MM*, *VarAC*,
-  *FLDIGI*) ‚Äî purely for your own reference.
-- **Transport** ‚Äî **COM Port** or **TCP**.  Choosing one grays out the
+- **Label** ó a free-text note for what the port's for (e.g. *N1MM*, *VarAC*,
+  *FLDIGI*) ó purely for your own reference.
+- **Transport** ó **COM Port** or **TCP**.  Choosing one grays out the
   other's fields:
   - *COM Port:* pick the **COM port** (Lyra's end of the com0com pair) +
     **Baud / Data bits / Parity / Stop bits** to match the app (most apps
     are **115200, 8-N-1**).
   - *TCP:* set **TCP host** (usually `127.0.0.1`) and **TCP port** (e.g.
-    `60000`) ‚Äî no com0com needed.  Multiple apps can connect to one TCP
+    `60000`) ó no com0com needed.  Multiple apps can connect to one TCP
     instance at once.
-- **Rig model** ‚Äî **TS-480** (reports ID 020) or **TS-2000** (ID 019).
+- **Rig model** ó **TS-480** (reports ID 020) or **TS-2000** (ID 019).
   Match this to the rig model selected in *your app*.  Thetis-flavoured
   profiles (e.g. VarAC's "Anan Thetis") expect **TS-2000**.
-- **CAT server running** ‚Äî start / stop the instance.  Watch the bottom
-  status bar: it confirms *listening on ‚Ä¶* / *on COM‚Ä¶ @ ‚Ä¶*, or tells you
+- **CAT server running** ó start / stop the instance.  Watch the bottom
+  status bar: it confirms *listening on Ö* / *on COMÖ @ Ö*, or tells you
   *cannot listen / cannot open* with the reason.
 
 The app can then read and set **VFO frequency** and **mode**, and key TX
-(`RX;` / `TX;`).  Data modes map the standard way: **USB-D ‚Üí DIGU (MD9)**,
-**LSB-D ‚Üí DIGL (MD6)**.
+(`RX;` / `TX;`).  Data modes map the standard way: **USB-D ? DIGU (MD9)**,
+**LSB-D ? DIGL (MD6)**.
 
-> **Tip ‚Äî fastest digital turnaround.** For modes like VarAC/VARA that flip
-> RX‚ÜîTX rapidly, keying via **CAT** (set the app's PTT method to *CAT*) is
+> **Tip ó fastest digital turnaround.** For modes like VarAC/VARA that flip
+> RX?TX rapidly, keying via **CAT** (set the app's PTT method to *CAT*) is
 > event-driven and snappier than a polled RTS/DTR line.  The bigger lever for
-> turnaround is **Settings ‚Üí TX ‚Üí TR Sequencing** (RF delay etc.) ‚Äî safe to
+> turnaround is **Settings ? TX ? TR Sequencing** (RF delay etc.) ó safe to
 > shorten into a dummy load / barefoot; mind the hot-switch note if a linear
 > is in line.
 
 ---
 
-## Settings ‚Üí Apps
+## Settings ? Apps
 
-**Settings ‚Üí Apps** (between **CAT / Serial** and **Profiles**) is the named
-list of programs you run *with* Lyra ‚Äî FLDigi, Open-SSTV, WSJT-X, and so on.
+**Settings ? Apps** (between **CAT / Serial** and **Profiles**) is the named
+list of programs you run *with* Lyra ó FLDigi, Open-SSTV, WSJT-X, and so on.
 They show up on the header **Apps** chip (after Amp View): click a name to
 launch it. A second click does nothing if that program is already running.
 
@@ -5985,23 +6074,23 @@ Each row has a **name**, a **Browse** path to the `.exe`, optional arguments,
 an **Auto-start with Lyra** tick (default **off**), and **Launch** to try it
 now.
 
-Hardware ‚Üí [Startup](#auto-starting-apps-at-launch) (SDRLogger+ plus two
+Hardware ? [Startup](#auto-starting-apps-at-launch) (SDRLogger+ plus two
 generic path slots) still runs at boot and is **not** replaced by this list.
 Use Apps when you want a named chip menu; tick Auto-start on an Apps row only
 if you also want that one to open after Lyra starts.
 
-These entries stay on this PC ‚Äî they are not written into an exported
+These entries stay on this PC ó they are not written into an exported
 profile.
 
 RTTY, FT8, SSTV, and other digital programs live here (plus TCI / VAC).
 Lyra does not ship an in-radio RTTY decoder. **CW** paddle / keyboard /
-TCI send and the **CW Dec** reader stay native ‚Äî do not look for Morse
+TCI send and the **CW Dec** reader stay native ó do not look for Morse
 decode under Apps.
 
 ### Tested with and recommended
 
 Lyra does **not** bundle these. Install them yourself, then **Browse** to
-the `.exe` on **Settings ‚Üí Apps**. The same list is on that tab as clickable
+the `.exe` on **Settings ? Apps**. The same list is on that tab as clickable
 links.
 
 | Use | Program | Link |
@@ -6019,26 +6108,26 @@ wiring is below.
 
 Lyra has **no native MIDI stack**. A USB encoder that looks like a **mouse
 wheel** is [Navigation](#navigation-usb-encoder--hid-wheel). Everything
-else ‚Äî Mackie, Launchpad, MIDI fighter, a dedicated SDR MIDI surface ‚Äî
+else ó Mackie, Launchpad, MIDI fighter, a dedicated SDR MIDI surface ó
 talks to Lyra the same way a logger does: **TCI**.
 
-**What you run** is a small **MIDI‚ÜíTCI sidecar** (a separate program).
-Lyra does **not** ship one, and **Settings ‚Üí Apps** does **not** offer a
+**What you run** is a small **MIDI?TCI sidecar** (a separate program).
+Lyra does **not** ship one, and **Settings ? Apps** does **not** offer a
 one-click download. You install the sidecar yourself, then add it here
 like FLDigi: a **name**, **Browse** to the `.exe`, optional arguments,
 **Launch** or **Auto-start** if you want it after Hardware Startup.
 
 **Wire it once:**
 
-1. **Settings ‚Üí Network** ‚Äî **TCI server running** on, port **40001**
+1. **Settings ? Network** ó **TCI server running** on, port **40001**
    unless you changed it. Bind `127.0.0.1` if the sidecar lives on this PC.
 2. Point the sidecar at **`127.0.0.1`** and that **same port**.
 3. Map knobs in the sidecar to TCI commands Lyra actually implements:
    **VFO / DDS**, **mode**, **filter**, **volume / mute**, **SPLIT**,
    **MOX / TUNE**, **RX enable (SUB)**. Skip **RIT / XIT** and mixer /
-   balance maps for now ‚Äî Lyra's TCI server does not apply those yet
+   balance maps for now ó Lyra's TCI server does not apply those yet
    (RIT enable is refused; offsets are ignored).
-4. Put the sidecar on **Settings ‚Üí Apps** if you want it on the header
+4. Put the sidecar on **Settings ? Apps** if you want it on the header
    **Apps** chip.
 
 A well-known open-source sidecar is **midi2tci** (Go, **MIT**): the
@@ -6047,15 +6136,15 @@ original is [ftl/midi2tci](https://github.com/ftl/midi2tci) (JSON config,
 Lyra does not promote a download URL from inside the app.
 
 **Lyra does not yet ship a branded midi2tci.** A MIT fork under the Lyra
-org is allowed if copyright notices stay in the source ‚Äî that is a
+org is allowed if copyright notices stay in the source ó that is a
 separate project, not this radio binary.
 
 ---
 
-## Settings ‚Üí Visuals
+## Settings ? Visuals
 
 Everything that controls how the panadapter *looks* lives on the
-**Visuals** tab of Settings (**Ctrl+,**). Changes apply live ‚Äî you see
+**Visuals** tab of Settings (**Ctrl+,**). Changes apply live ó you see
 them immediately. Your choices are saved between sessions.
 
 ### Trace color
@@ -6063,33 +6152,33 @@ them immediately. Your choices are saved between sessions.
 How the spectrum trace (the moving signal line) is colored. Pick a mode
 from the dropdown:
 
-- **Solid color** ‚Äî one fixed color for the whole trace. Choose from the
-  preset color chips, or click **Custom color‚Ä¶** for any color you like.
-- **By signal strength** ‚Äî the trace color changes with how strong each
+- **Solid color** ó one fixed color for the whole trace. Choose from the
+  preset color chips, or click **Custom colorÖ** for any color you like.
+- **By signal strength** ó the trace color changes with how strong each
   part of the signal is, like a heat map (weak = dark/cool, strong =
   bright/hot). Pick a **palette** and a **preview strip** shows it (weak
-  left, strong right). Choose **Custom color‚Ä¶** in the palette list to
+  left, strong right). Choose **Custom colorÖ** in the palette list to
   build your own dark-to-bright ramp from a base color.
 
 ### Spectrum fill
 
-**Show fill beneath the trace** ‚Äî fills the area under the signal line
+**Show fill beneath the trace** ó fills the area under the signal line
 with a soft gradient for a richer look. Turn it off for a clean,
 line-only trace. (You can pick a separate **fill color** in solid mode.)
 
 ### Peak markers
 
-Highlights the **held peak** of each signal across the tuned passband ‚Äî a
+Highlights the **held peak** of each signal across the tuned passband ó a
 running "high-water mark" so you can see the strongest a signal has been.
 Drive the **mode** (Off / Live / timed / Hold) and **Decay** from the
 [Display panel](#display-panel); the look lives here:
 
-- **Show peak markers** ‚Äî master on/off (the Display panel's Peak Hold
+- **Show peak markers** ó master on/off (the Display panel's Peak Hold
   combo also turns this on when you pick a mode).
-- **Style** ‚Äî **Line**, **Dots**, or **Triangles** (default Dots).
-- **Show dB** ‚Äî label the strongest few peaks with their level in dB.
-- **Colour** ‚Äî the marker color (default warm amber).
-- **Decay** ‚Äî fade rate in dB/s for the timed hold modes (the Display
+- **Style** ó **Line**, **Dots**, or **Triangles** (default Dots).
+- **Show dB** ó label the strongest few peaks with their level in dB.
+- **Colour** ó the marker color (default warm amber).
+- **Decay** ó fade rate in dB/s for the timed hold modes (the Display
   panel's Fast/Med/Slow are presets for this).
 
 Peaks are drawn only inside your RX filter passband, so they track the
@@ -6097,17 +6186,17 @@ signal you're actually listening to.
 
 ### Zero-beat markers
 
-**Show zero-beat markers** (off by default) enables the small **¬± needle**
+**Show zero-beat markers** (off by default) enables the small **± needle**
 under the frequency readout that helps you dead-tune a carrier. It appears
-only in the carrier modes ‚Äî **CWU, CWL, AM, SAM, FM** ‚Äî and is described in
-full under [Tuning panel ‚Üí Zero-beat markers](#zero-beat-markers--dead-tune-a-carrier)
+only in the carrier modes ó **CWU, CWL, AM, SAM, FM** ó and is described in
+full under [Tuning panel ? Zero-beat markers](#zero-beat-markers--dead-tune-a-carrier)
 (it's also the fastest way to land a signal on frequency for the CW decoder,
 which has no AFC).
 
 ### Noise-floor line
 
-**Show noise-floor line** ‚Äî a dashed reference line at the current noise
-floor, with an **"NF ‚àíNN dBFS"** label. Handy for judging how far a signal
+**Show noise-floor line** ó a dashed reference line at the current noise
+floor, with an **"NF -NN dBFS"** label. Handy for judging how far a signal
 sticks up out of the noise. Pick its **Colour** (default sage green). On
 by default.
 
@@ -6115,7 +6204,7 @@ by default.
 
 Smooths the trace over time so it's less jittery. **0 = Off** (rawest,
 most responsive); higher values (up to **10**) give a calmer trace. This
-is time-based smoothing ‚Äî it does **not** flatten or hide real peaks.
+is time-based smoothing ó it does **not** flatten or hide real peaks.
 
 ### Peak glow
 
@@ -6130,10 +6219,29 @@ look. **0 % = Off**; **20 %** is the default. Raise for a stronger sheen.
 
 ### Tooltips
 
-**Show tooltips** (default on) toggles the hover-help bubbles on controls
-across the **whole app** ‚Äî the front panels *and* the Settings dialog. Turn
-it off for a quieter, no-popup UI once you know your way around. It's a
-single global switch (Settings ‚Üí Visuals ‚Üí Tooltips).
+**Show tooltips** (default on) is the global hover-help switch
+(**Settings ? Visuals**). On the operating docks it does **not** glue a
+bubble to the chip you are about to click (that covered Drive, TUN, MOX,
+and the neighbor Ham chips). Instead:
+
+1. Hover a control (Drive, a band chip, SPLIT, Zoom, a profile, Ö).
+2. After a short pause a **glass speech balloon** appears ó title plus
+   wrapped text.
+3. **Drag** that balloon anywhere on the main window. Typical parks: the
+   **left of the spectrum**, or the **lower-left of the waterfall**. Lyra
+   remembers the spot.
+4. Leave the control and the balloon **clears after about two seconds**.
+   Hover again to bring it back.
+
+The balloon is translucent with white text so the waterfall still shows
+through. Packed lamps (TUN / MOX / VOX / ATT / PROT, Ham chips, SPLIT /
+SUB) all feed **this** balloon, so a tip never sits on the button.
+
+**Solar / Propagation** is the exception: SFI / A / K and the heat-map
+chips still use a small tip **right under the chip**, as they always
+did. Settings dialogs still use ordinary widget tips.
+
+Turn **Show tooltips** off for a quieter UI once you know the panels.
 
 ### Gridline brightness
 
@@ -6142,7 +6250,7 @@ How bright the reference grid lines are, **0** (no grid) to **100**
 
 ### Frame rate
 
-How many times per second the panadapter redraws, **1‚Äì240 fps**. Default
+How many times per second the panadapter redraws, **1ñ240 fps**. Default
 **60**. Higher is smoother but uses more graphics power.
 
 ### dB range (floor / ceiling)
@@ -6155,7 +6263,7 @@ and Main **waterfall** stay independent. These are remembered **per band**
 
 ### SUB RX floor / ceiling
 
-On **two-converter** radios only (Brick3SDR, ANAN-100D / 200D, ‚Ä¶) Visuals
+On **two-converter** radios only (Brick3SDR, ANAN-100D / 200D, Ö) Visuals
 adds **SUB RX floor** and **SUB RX ceiling**. One pair drives the **SUB
 panadapter and the SUB waterfall** together. Remembered **per RX2 band**.
 The first time you park RX2 on a band, Lyra copies Main spectrum floor /
@@ -6169,19 +6277,19 @@ spectrum scale above, so you can tune the colour map for detail (a dark
 waterfall with colours that **POP** on weak SSB) without changing how
 the panadapter looks. Four numeric spinboxes plus an Auto switch:
 
-- **Auto-fit the waterfall dB range** ‚Äî tracks the band automatically
-  (noise floor ‚àí 15 dB to peak + 15 dB). When on, the four manual rows
+- **Auto-fit the waterfall dB range** ó tracks the band automatically
+  (noise floor - 15 dB to peak + 15 dB). When on, the four manual rows
   below gray out. Off = use the floor/ceiling values you set.
-- **Waterfall dB ‚Äî RX floor / RX ceiling** ‚Äî active when **MOX is OFF**.
+- **Waterfall dB ó RX floor / RX ceiling** ó active when **MOX is OFF**.
   This is the scale your normal listening uses; drag the waterfall's
   right-edge during RX and these update automatically. Defaults
-  **‚àí120 / ‚àí20 dB**.
-- **Waterfall dB ‚Äî TX floor / TX ceiling** ‚Äî active when **MOX is ON**.
+  **-120 / -20 dB**.
+- **Waterfall dB ó TX floor / TX ceiling** ó active when **MOX is ON**.
   Separate from the RX pair so a key-down doesn't blow out your
-  carefully-tuned listening scale. Defaults **‚àí70 / +30 dB**, which
+  carefully-tuned listening scale. Defaults **-70 / +30 dB**, which
   frame a clean TX-tone line at typical HL2 drive levels (matching the
   reference's TX-side waterfall convention). Drag the waterfall's
-  right-edge during MOX to tune from the panadapter instead ‚Äî the
+  right-edge during MOX to tune from the panadapter instead ó the
   spinboxes follow the drag live.
 
 The RX and TX backings live on separate QSettings keys, so each pair
@@ -6189,7 +6297,7 @@ persists independently across sessions; existing operators who already
 tuned their RX waterfall keep their settings on the same keys (no
 upgrade migration needed).
 
-The MOX edge switches which pair is **live** instantly ‚Äî your RX
+The MOX edge switches which pair is **live** instantly ó your RX
 preferences (dark with pop) come back the moment you un-key, and the
 TX scale snaps in the moment you key. If the live waterfall still
 looks too hot on TX after first try, drag its right edge down a few dB
@@ -6198,93 +6306,93 @@ for next time.
 
 ### SUB layout
 
-**Settings ‚Üí Visuals ‚Üí Use a saved layout when SUB is on.** Off
+**Settings ? Visuals ? Use a saved layout when SUB is on.** Off
 (default): turning SUB on splits the panadapter in place and does **not**
-stretch the control docks. On: SUB recalls a named **View ‚Üí Layouts**
-slot (1‚Äì4). Save that slot **with SUB already on** so the second pane has
+stretch the control docks. On: SUB recalls a named **View ? Layouts**
+slot (1ñ4). Save that slot **with SUB already on** so the second pane has
 room. Turning SUB **off** always restores the arrangement that was
 running just before SUB came on, whether the tick is on or off.
 
 ### Watermark
 
-**Show Lyra constellation watermark** ‚Äî a faint Lyra (the lyre /
+**Show Lyra constellation watermark** ó a faint Lyra (the lyre /
 constellation) image with a gently pulsing **Vega** star, over the
 panadapter. On by default. Untick to hide it.
 
 ### Meteors
 
-Occasional "shooting star" streaks that drift across the panadapter ‚Äî
+Occasional "shooting star" streaks that drift across the panadapter ó
 ambient sky-weather, deliberately rare.
 
-- **Show occasional meteor streaks** ‚Äî master on/off (on by default).
-- **Meteor frequency** ‚Äî average gap between meteors, **5‚Äì120 s**
+- **Show occasional meteor streaks** ó master on/off (on by default).
+- **Meteor frequency** ó average gap between meteors, **5ñ120 s**
   (default **30 s**). Lower = more frequent.
-- **Gold fireballs** ‚Äî percent chance a meteor is a warm-gold "fireball"
-  instead of cool blue, **0‚Äì100 %** (default **15 %**).
+- **Gold fireballs** ó percent chance a meteor is a warm-gold "fireball"
+  instead of cool blue, **0ñ100 %** (default **15 %**).
 
 ### Graphics backend
 
-*Advanced ‚Äî restart to apply.* Which graphics engine Lyra renders with.
-Leave it on **Auto (recommended)** ‚Äî on Windows that's Direct3D 11, the
+*Advanced ó restart to apply.* Which graphics engine Lyra renders with.
+Leave it on **Auto (recommended)** ó on Windows that's Direct3D 11, the
 most compatible. **Vulkan / D3D12 / D3D11 / OpenGL** can be forced if you
 know your card prefers one. (If panels ever fail to draw or crash when you
 drag them, set this to **Direct3D 11** or **Auto** and restart.) This
-setting stays on the machine ‚Äî it isn't carried in an exported profile.
+setting stays on the machine ó it isn't carried in an exported profile.
 
-**Anti-aliasing (MSAA)** on the same page ‚Äî **Off / 2√ó / 4√ó / 8√ó**, restart
-to apply. **4√ó** is the default (same look as earlier builds). Use **Off** or
-**2√ó** on a weak laptop GPU if the panadapter stutters with a browser open;
-**8√ó** is extra smoothing for a strong card (a 9070 XT class GPU). Safe boot
+**Anti-aliasing (MSAA)** on the same page ó **Off / 2◊ / 4◊ / 8◊**, restart
+to apply. **4◊** is the default (same look as earlier builds). Use **Off** or
+**2◊** on a weak laptop GPU if the panadapter stutters with a browser open;
+**8◊** is extra smoothing for a strong card (a 9070 XT class GPU). Safe boot
 (`lyra.exe --safe`) and the software renderer always run with MSAA off.
 
 **Graphics safe mode (automatic).** If Lyra ever crashes *while starting up*
 (a bad GPU driver can do this before the window is even up), the **next**
 launch automatically drops to **OpenGL** so Lyra opens instead of crashing
-again ‚Äî you'll see a one-time notice, and no registry editing is needed. It
+again ó you'll see a one-time notice, and no registry editing is needed. It
 stays in safe mode until you pick a backend here (which clears it). If OpenGL
 still crashes at startup, it steps down again to the **software** renderer
-(slow, but it always works ‚Äî enough to get in and change settings). And if
+(slow, but it always works ó enough to get in and change settings). And if
 startup *still* fails in the software renderer, the fault isn't the graphics
-backend at all ‚Äî so Lyra **resets just your panel layout to the default**
+backend at all ó so Lyra **resets just your panel layout to the default**
 (keeping every other setting), shows a one-time notice, and restores your
 real graphics backend on the next launch. If a backend keeps crashing, the
 real fix is usually a **GPU-driver update**.
 
 ---
 
-## Settings ‚Üí Weather
+## Settings ? Weather
 
 Configure the [weather alerts](#weather-alerts) here. Nothing runs until
 you accept the disclaimer and tick **Enable**.
 
-- **Disclaimer** ‚Äî tick to acknowledge the alerts are advisory only; this
+- **Disclaimer** ó tick to acknowledge the alerts are advisory only; this
   unlocks **Enable weather alerts**.
 - **Sources** (enable any combination):
-  - **Blitzortung** ‚Äî global lightning network, free, no key. Uses your
+  - **Blitzortung** ó global lightning network, free, no key. Uses your
     location.
-  - **NWS / weather.gov** ‚Äî US wind + severe-storm alerts, free, no key.
-  - **NWS METAR** ‚Äî live wind from a nearby station (set its **ICAO** below).
-  - **Ambient Weather** ‚Äî your own station (needs API + Application keys).
-  - **Ecowitt** ‚Äî your own station (needs Application key + API key + the
+  - **NWS / weather.gov** ó US wind + severe-storm alerts, free, no key.
+  - **NWS METAR** ó live wind from a nearby station (set its **ICAO** below).
+  - **Ambient Weather** ó your own station (needs API + Application keys).
+  - **Ecowitt** ó your own station (needs Application key + API key + the
     gateway MAC).
 - **Thresholds:**
-  - **Lightning range** ‚Äî how far out to consider strikes (shown in your
+  - **Lightning range** ó how far out to consider strikes (shown in your
     chosen distance unit).
-  - **Wind sustained ‚â• / gust ‚â•** ‚Äî the speeds (mph) that raise the wind
+  - **Wind sustained = / gust =** ó the speeds (mph) that raise the wind
     tier.
-  - **METAR station** ‚Äî the ICAO id (e.g. `KTOL`) for live wind.
-  - **Distance unit** ‚Äî Miles or Kilometres (also used by the ‚ö° badge).
+  - **METAR station** ó the ICAO id (e.g. `KTOL`) for live wind.
+  - **Distance unit** ó Miles or Kilometres (also used by the ? badge).
 - **Notifications:**
-  - **Desktop notification on alert** ‚Äî a system pop-up on a new alert.
-  - **Audible chime on alert** ‚Äî a beep on a new alert.
-  - **Send test alert** ‚Äî lights the badges + fires one notification for a
+  - **Desktop notification on alert** ó a system pop-up on a new alert.
+  - **Audible chime on alert** ó a beep on a new alert.
+  - **Send test alert** ó lights the badges + fires one notification for a
     few seconds so you can check it all works.
-- **Station API credentials** ‚Äî Ambient API/Application keys, Ecowitt
+- **Station API credentials** ó Ambient API/Application keys, Ecowitt
   Application/API keys, and Ecowitt gateway MAC (only needed for those
   sources).
 
 Remember to set your location in
-[Settings ‚Üí Hardware ‚Üí Operator / Station](#operator--station) ‚Äî without
+[Settings ? Hardware ? Operator / Station](#operator--station) ó without
 it, the location-based sources can't tell what's nearby.
 
 ---
@@ -6294,43 +6402,43 @@ it, the location-based sources can't tell what's nearby.
 Lyra is a native C++23 / Qt 6 / Vulkan rebuild written from scratch by
 **Rick Langford (N8SDR)**. The projects, documents, and conventions below
 were studied for *ideas, ballistics, and protocol structure* while
-building it. **No source code was copied** ‚Äî each is referenced as
+building it. **No source code was copied** ó each is referenced as
 "how the standard idiom works," and Lyra implements each idea natively
 in C++.
 
 ### Inspiration and references (studied, not copied)
 
-- **Thetis SDR** (openHPSDR) ‚Äî primary reference for HPSDR Protocol 1
+- **Thetis SDR** (openHPSDR) ó primary reference for HPSDR Protocol 1
   wire format, TX-chain ordering, meter ballistics, ATT-on-TX policy,
   TR-sequencing conventions, AAmixer routing.
-- **openHPSDR project** ‚Äî HPSDR Protocol 1 / 2 specifications, the
+- **openHPSDR project** ó HPSDR Protocol 1 / 2 specifications, the
   authoritative wire-protocol documents.
-- **PowerSDR** ‚Äî Thetis's predecessor; convention provenance for many
+- **PowerSDR** ó Thetis's predecessor; convention provenance for many
   UI idioms (per-mode bandwidth memory, AGC profiles, etc.).
-- **HermesLite 2 wiki + ak4951v4 gateware (RTL)** ‚Äî the gateware-
+- **HermesLite 2 wiki + ak4951v4 gateware (RTL)** ó the gateware-
   designer's authoritative register documentation, plus the Verilog
   source of the operator's specific HL2+ variant. The RTL is the
   ground-truth source for EP6 telemetry slot decoding, PA-enable
   mechanism, and TX-I/Q wire gating on the AK4951 gateware revision.
-- **pihpsdr** ‚Äî cross-reference for HL2 PA-enable bit, TX-drive
+- **pihpsdr** ó cross-reference for HL2 PA-enable bit, TX-drive
   nibble, and the generic Protocol-1 HL2 wire path.
-- **Quisk** ‚Äî cross-reference for HermesLite hardware register
+- **Quisk** ó cross-reference for HermesLite hardware register
   conventions (`hermes/quisk_hardware.py`).
-- **linHPSDR** ‚Äî additional cross-reference for the Protocol-1
+- **linHPSDR** ó additional cross-reference for the Protocol-1
   HL2 wire path (`protocol1.c`).
-- **EESDR V3** ‚Äî UI convention reference and the public **TCI**
+- **EESDR V3** ó UI convention reference and the public **TCI**
   (Transceiver Control Interface) protocol specification that Lyra
   implements against.
-- **Behringer X-Air mixer series** ‚Äî operator-supplied screenshots
+- **Behringer X-Air mixer series** ó operator-supplied screenshots
   drive the upcoming Lyra-native **Combinator** + 5-band parametric
   EQ design (lands in v0.2.1). The X-Air's multiband compressor +
   EQ behaviour is the reference for Lyra's TX dynamics chain.
-- **SparkSDR** (binaries only ‚Äî no source) ‚Äî referenced for the HL2
+- **SparkSDR** (binaries only ó no source) ó referenced for the HL2
   push-pull PA bias procedure documentation.
-- **Lyra (Python predecessor)** ‚Äî the author's earlier PySide6 SDR
+- **Lyra (Python predecessor)** ó the author's earlier PySide6 SDR
   application. Several Lyra-cpp modules (band table, band-plan data,
   open-collector pin tables, grid-square math, frequency-display
-  widget) are explicit ports from the Python predecessor ‚Äî same
+  widget) are explicit ports from the Python predecessor ó same
   author, same project lineage, internal port.
 
 Lyra's source tree intentionally keeps these names out of code,
@@ -6344,29 +6452,29 @@ operator-facing place that names them, openly and once.
 Lyra is **GPL v3 or later** and is therefore license-compatible with
 the GPL-licensed components it depends on:
 
-- **WDSP** ‚Äî DSP engine by **Warren Pratt (NR0V)**. GPL v3+. Lyra
+- **WDSP** ó DSP engine by **Warren Pratt (NR0V)**. GPL v3+. Lyra
   links to the WDSP shared library (`wdsp.dll` + FFTW companions)
   and calls its public C API through C++ wrappers. **No source
   modifications.** WDSP powers the RXA chain (noise reduction,
   AGC, bandpass, demod) and the TXA chain (modulator, ALC, leveler,
   bandpass, future EQ/compressor).
-- **fldigi** ‚Äî the RX **CW (Morse) decoder** is a faithful,
-  no-drift source port of fldigi's CW *receive* chain (mixer ‚Üí
-  overlap-add FFT low-pass ‚Üí adaptive slicer ‚Üí timing FSM ‚Üí Morse
+- **fldigi** ó the RX **CW (Morse) decoder** is a faithful,
+  no-drift source port of fldigi's CW *receive* chain (mixer ?
+  overlap-add FFT low-pass ? adaptive slicer ? timing FSM ? Morse
   lookup) by **Dave Freese (W1HKJ)**, with the adaptive
   speed-tracking algorithm by **Lawrence Glaister (VE7IT)**. GPL
   v3+. Unlike the studied-but-not-copied references above, this is
-  an actual code port ‚Äî so, like WDSP, it is credited here as a
+  an actual code port ó so, like WDSP, it is credited here as a
   licensed component. The port lives in `src/dsp/cw_fldigi/` with
   per-file provenance headers; see `CREDITS.md` / `NOTICE.md`.
-- **TCI protocol** (Transceiver Control Interface) ‚Äî public
+- **TCI protocol** (Transceiver Control Interface) ó public
   specification from **Expert Electronics** (EESDR). Lyra
   implements a TCI server compatible with the v1.9 / v2.0 spec so
   external logging / cluster / digital-modes software (SDRLogger+,
-  any TCI-aware client) can drive Lyra. Optional **MIDI‚ÜíTCI** programs
+  any TCI-aware client) can drive Lyra. Optional **MIDI?TCI** programs
   (e.g. midi2tci, MIT) are **not** bundled; see
   [MIDI controllers (sidecar)](#midi-controllers-sidecar).
-- **WDSP FFTW** (Fastest Fourier Transform in the West) ‚Äî GPL.
+- **WDSP FFTW** (Fastest Fourier Transform in the West) ó GPL.
   Used by WDSP internally; bundled as `libfftw3-3.dll` /
   `libfftw3f-3.dll`. Lyra's first-launch FFTW WISDOM build optimises
   FFT plans for the host CPU and caches them under
@@ -6374,13 +6482,13 @@ the GPL-licensed components it depends on:
 
 ### Contributors
 
-- **Rick Langford (N8SDR)** ‚Äî project lead, architecture, all code.
-- **Brent Crier (N9BC)** ‚Äî co-contributor (joined during v0.0.9.1
+- **Rick Langford (N8SDR)** ó project lead, architecture, all code.
+- **Brent Crier (N9BC)** ó co-contributor (joined during v0.0.9.1
   testing on the Python predecessor; continues into the C++ rebuild).
-- **Timmy Davis (KC8TYK)** ‚Äî tester (v0.1 tester flight).
-- **W5UDX** ‚Äî DSP2024P Plate Reverb presets and verification (lands
+- **Timmy Davis (KC8TYK)** ó tester (v0.1 tester flight).
+- **W5UDX** ó DSP2024P Plate Reverb presets and verification (lands
   with the Plate Reverb in v0.2.1).
-- **Cursor Grok 4.6** (SpaceXAI / Cursor) ‚Äî coding assistant for
+- **Cursor Grok 4.6** (SpaceXAI / Cursor) ó coding assistant for
   implementation and debug pairing on the native C++ rebuild.
 
 ### License
@@ -6389,15 +6497,15 @@ the GPL-licensed components it depends on:
 [github.com/N8SDR1/Lyra-SDR-cpp](https://github.com/N8SDR1/Lyra-SDR-cpp).
 Full license text: `LICENSE` / `NOTICE.md` in the install folder
 (and the source tree). See
-the **About Lyra** dialog (**Help ‚Üí About Lyra‚Ä¶**) for the version
+the **About Lyra** dialog (**Help ? About LyraÖ**) for the version
 + build date of the running binary.
 
 ---
 
-### Disclaimer ‚Äî use at your own risk
+### Disclaimer ó use at your own risk
 
 Lyra is provided **"as is"**, with **no warranty** of any kind, express or
-implied ‚Äî including, without limitation, any warranty of merchantability,
+implied ó including, without limitation, any warranty of merchantability,
 fitness for a particular purpose, or non-infringement. This is the standard
 GPL v3+ posture; see the `LICENSE` file for the complete legal terms. The
 summary below is written plainly for operators, and does not replace or
@@ -6405,17 +6513,17 @@ limit that license text.
 
 Lyra controls a **radio transmitter** and drives **external equipment**
 (amplifiers, tuners, antennas, other SDRs, computers, and audio gear).
-Radio transmission carries real risks ‚Äî RF exposure, high voltage, fire,
-equipment damage, and interference ‚Äî and is legally regulated.
+Radio transmission carries real risks ó RF exposure, high voltage, fire,
+equipment damage, and interference ó and is legally regulated.
 
 **You, the licensed operator, are solely responsible for:**
 
 - Operating only within your **licence privileges** and your country's
-  regulations ‚Äî correct **bands, frequencies, power limits, emission
+  regulations ó correct **bands, frequencies, power limits, emission
   types, and identification**.
 - **RF-safety / exposure** compliance for your station and everyone near
   it.
-- Protecting your **amplifier, antenna, feedline, and other equipment** ‚Äî
+- Protecting your **amplifier, antenna, feedline, and other equipment** ó
   including correct drive levels, SWR, grounding, and switching sequences.
 - **Verifying** Lyra's behaviour on your own station with your own
   instruments before trusting it on the air.
@@ -6429,16 +6537,16 @@ software or of any equipment connected to it.
 SWR fold/cut, TX safety timeout, TR-sequencing delays, and similar
 safeguards are designed to *reduce* risk, but they depend on correct
 calibration, working hardware, and accurate readings. They can fail or be
-misconfigured. **Never rely on them as your only line of defence** ‚Äî
+misconfigured. **Never rely on them as your only line of defence** ó
 calibrate into a **dummy load**, confirm with an external watt-meter / SWR
 meter, and keep your amplifier out of line until you have verified every
 band. When in doubt, run less power.
 
 ---
 
-## Support Lyra ‚Äî buy the developer a coffee ‚òï
+## Support Lyra ó buy the developer a coffee ?
 
-Lyra is **free**, **open-source** (GPL v3 or later ‚Äî see the License), and
+Lyra is **free**, **open-source** (GPL v3 or later ó see the License), and
 primarily built by **Rick Langford (N8SDR)** in his spare time, with
 **Brent Crier (N9BC)** joining as co-contributor during early testing,
 **Timmy Davis (KC8TYK)** joining for the v0.1 tester flight, and
@@ -6448,14 +6556,14 @@ ads, no telemetry, no subscription tier, no "pro" upsells.
 
 If Lyra has saved you from a clunky SDR workflow, helped you work a new
 state on FT8, or just makes your shack a little more comfortable, **a small
-donation goes a long way** ‚Äî it pays for the development hardware and keeps
+donation goes a long way** ó it pays for the development hardware and keeps
 the project moving through the long TX-path work still ahead.
 
-**[‚òï Donate via PayPal](https://www.paypal.com/donate/?business=NP2ZQS4LR454L&no_recurring=0&item_name=Built+by+a+fellow+ham%2C+for+the+community.++Free+to+use%2C+free+to+share.+A+small+donation+keeps+the+code+flowing.+73+de+N8SDR&currency_code=USD)**
+**[? Donate via PayPal](https://www.paypal.com/donate/?business=NP2ZQS4LR454L&no_recurring=0&item_name=Built+by+a+fellow+ham%2C+for+the+community.++Free+to+use%2C+free+to+share.+A+small+donation+keeps+the+code+flowing.+73+de+N8SDR&currency_code=USD)**
 
-Any amount is welcome ‚Äî $5 buys a coffee, $20 buys a pint at the hamfest,
+Any amount is welcome ó $5 buys a coffee, $20 buys a pint at the hamfest,
 $100 keeps the development bench rolling for a month. You can also reach the
-donate page any time from **Help ‚Üí About Lyra**.
+donate page any time from **Help ? About Lyra**.
 
 > *Built by a fellow ham, for the community. Free to use, free to share.
 > A small donation keeps the code flowing. 73 de N8SDR.*
@@ -6463,5 +6571,4 @@ donate page any time from **Help ‚Üí About Lyra**.
 ---
 
 *Last updated as features ship. Sections are added when their feature
-lands ‚Äî see the maintainer note at the top.*
-
+lands ó see the maintainer note at the top.*
