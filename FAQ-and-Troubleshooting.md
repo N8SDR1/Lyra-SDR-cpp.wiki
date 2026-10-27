@@ -8,6 +8,14 @@ Quick answers to common questions and fixes. For full detail see the
 
 ## General
 
+**Where do I get help?**
+**[Discord](https://discord.gg/BwjsQvjcSc)** for live debug and logs.
+The **[Facebook group](https://www.facebook.com/groups/1994335921523916)**
+for screenshots, on-air reports, and “will this radio Open.” Bugs that
+need a paper trail: a
+**[GitHub issue](https://github.com/N8SDR1/Lyra-SDR-cpp/issues)**.
+
+
 **What hardware does Lyra support?**
 Hermes Lite 2 and 2+ over HPSDR Protocol 1, and **BrickSDR2 / Brick3SDR over Protocol 2
 only**. **SUB / RX2** and **SPLIT** on all of them. One-converter radios
@@ -164,6 +172,14 @@ is on, switch to **DIGU / DIGL**; USB turns that auto path off.
 
 ## Transmit
 
+**USB headset / PC mic: I hear RX, MOX, no RF (MIC stays 0).**
+That is **Path B** — not a virtual cable. **Out** = headset **speakers**.
+**Mic source = PC Soundcard (VAC1)**. VAC1 **Enable** on,
+**Auto-enable for digital** **off** (USB/LSB otherwise kills VAC),
+**Input** = headset **mic**, **Output** = `(none)`. Watch **MIC**, not
+watts. Windows Sound → Input must move when you speak. Step list:
+**[First Voice Setup → Path B](First-Voice-Setup)**.
+
 **I key up but there's no/low power.**
 - Make sure **TX drive** is above 0 and, if your build requires it,
   **Enable PA** is ticked (Settings → TX → Advanced). With the PA off the
@@ -176,15 +192,17 @@ Yes (current versions). Sending CW from the console **or** a paddle/key
 flips the meter to forward power and reds the VFO on‑air. The panadapter
 stays on RX during CW so you still see the keyed carrier.
 
-**No analog band voltage for GP100 / GPA100 / M0AWS DB9.**
-Stock Pico PWM is **J4 pin 8**, not J3. Analog follows TX frequency on
+**No analog band voltage for GP100 / GPA100 / M0AWS DB9 / Xiegu XPA125.**
+Stock Pico PWM is **J4 pin 8**, not J3. Xiegu-class amps (XPA125, Micro
+PA50) decode **voltage**, not OC ticks. Analog follows TX frequency on
 Protocol 1 **without** needing **Enable N2ADR / IO board** — that box
 is OC / LPF relays only. Start the radio; Lyra writes TX Hz over I2C
 **0x1D** (same as Thetis/Quisk/SparkSDR). There is **no extra I2C/PWM
 checkbox**. **Leave HL2 Band Volts on J3 off** unless the amp is
 actually jumpered to the **fan header**. 0 V on J3 with that box off is
 expected when J3 is GND. Protocol 2 Brick/ANAN do not use the Pico 0x1D
-path.
+path. Optional tester switch **`LYRA_NO_IOBOARD_FCODE=1`**:
+[User Guide → How to set LYRA_NO_IOBOARD_FCODE](User-Guide#how-to-set-lyra_no_ioboard_fcode).
 
 **Filter board stuck on the previous band.**
 Install **v0.25.20**. The voltage is written after the band change
@@ -269,6 +287,15 @@ split / tab / float). Drag the cyan separators to resize. **View → Layouts**
 has four save‑able slots plus the factory default. **View → Lock panels**
 (Ctrl+L) freezes move *and* resize. See
 **[User Guide → Getting around the window](User-Guide#getting-around-the-window)**.
+
+**Factory layout looks fine, then restart is scrambled (GitHub #20).**
+Uninstall does **not** wipe the layout. It lives in
+`%APPDATA%\N8SDR\Lyra-cpp` and the registry
+`HKCU\Software\N8SDR\Lyra-cpp`. **View → Layouts → Recall → Lyra default
+(factory)** then close: the next start rebuilds factory (it no longer
+saves a broken photograph of it). **Settings → Backup & Restore → Reset
+to factory defaults** clears everything. **`--safe`** starts factory
+without touching the saved slot.
 
 **Back up or move my settings to another PC.**
 Settings export/import writes a single profile file you can copy. See

@@ -1,5 +1,5 @@
-> **Lyra User Guide** � a mirror of the in-app guide (**Help ? User Guide**).
-> Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/main/docs/help/USER_GUIDE.md).
+﻿> **Lyra User Guide** — a mirror of the in-app guide (**Help → User Guide**).
+> Canonical source: [docs/help/USER_GUIDE.md](https://github.com/N8SDR1/Lyra-SDR-cpp/blob/feature/wdsp-2.10/docs/help/USER_GUIDE.md).
 
 # Lyra — User Guide
 
@@ -25,7 +25,119 @@ not programmers — if you can click a menu, you can use this.
 
 ## Current build
 
-**v0.25.24 Sheliak.** See [What's new in 0.25.24](#whats-new-in-02524).
+**v0.25.30 Sheliak** — Pico **J4** band volts for Xiegu-class amps,
+and how to set / clear **`LYRA_NO_IOBOARD_FCODE`**. **v0.25.29** is
+the previous public build.
+See [What's new in 0.25.30](#whats-new-in-02530).
+
+## What's new in 0.25.30
+
+- **Xiegu / XPA125 / Micro PA50 band** comes from the I/O-board PIC as
+  a **voltage on J4 pin 8**, not from J16 OC and not from USB-BCD.
+  Settings → **Filters / BCD** → **Band Volts on J3** stays **Off**.
+  J3 is the fan header. [Band Volts on J3](#band-volts-on-j3-fan-pwm--leave-off-for-pico--j4).
+- **`LYRA_NO_IOBOARD_FCODE=1`** (optional tester switch). Skips Pico
+  I2C registers **13 / 14** only. Analog J4 (BYTE0–4) and RF1 / Alt
+  stay. This is a **Windows user environment variable**, not a Lyra
+  Settings box. [How to set LYRA_NO_IOBOARD_FCODE](#how-to-set-lyra_no_ioboard_fcode).
+- **CW keyer** stays radio KEY jack + **Settings → CW → CW key over
+  COM port**. Lyra does not add a separate Winkeyer USB driver (same
+  as Thetis / DeskHPSDR).
+- **v0.25.29 Sheliak** is the previous public build. **v0.25.22**
+  remains the long return point. Settings stay.
+
+## What's new in 0.25.29
+
+- **OC Control (Thetis / DeskHPSDR model).** Settings → **Filters / BCD**
+  emits the pin ticks you set. Protocol 2 now sends them on HP **`[1401]`**
+  (was 0). Accessory **Off / N2ADR / Custom** is **per rig** — HL2
+  defaults N2ADR; Brick / ANAN default Off. Named **Xvtr** rows start
+  empty. Lyra does **not** auto-write Yaesu BCD on a radio DB9 (Brick 2
+  vs 3 pinouts differ). **Example Yaesu A–D** is an optional starting
+  grid you then edit. [Filters / BCD](#settings--filters--bcd).
+- **USB-BCD (FTDI)** unchanged — PC cable, Yaesu codes, 60 m / 11 m
+  options. Confirmed on HL2, Brick 2, and Brick 3 RX with a VK Yaesu amp.
+- **Parked Help balloon.** Hover a control and help appears in **one**
+  glass speech bubble you can **drag** onto the spectrum or the
+  lower-left of the waterfall (it remembers the spot). It fades a couple
+  of seconds after you leave the control. Drive, TUN, MOX and the band
+  chips no longer pop a tip on top of the thing you are clicking.
+  **Settings → Visuals → Show tooltips** still hides it.
+  [Tooltips](#tooltips).
+- **Solar / Propagation chips** keep the **old** tip: hover a heat-map
+  chip (or SFI / A / K) and the HamQSL rating pops **just under that
+  chip**, not in the parked balloon.
+- **Ham 6 m on Protocol 1.** Hermes Lite 2 / 2+ has no native 6 m, so
+  that Ham chip is hidden. Use an **Xvtr** slot. BrickSDR2 / ANAN on
+  Protocol 2 still show **6 m**.
+- **PureSignal / Amp View** remember their floating size. P2 collect
+  no longer sticks when FB stays 0.
+
+## What's new in 0.25.28
+
+- **HL2 IO-board RX fcodes (GitHub #23).** Same one-byte codes deskHPSDR
+  writes to Pico registers **13 / 14**, from the **dial** (not the 10 m
+  IF). Analog BYTE0–4 (GPA100 / J4 PWM) and RF1/Alt (register 11 = 0 or
+  2) are unchanged. If a Pico GPIO decoder is wrong, set environment
+  **`LYRA_NO_IOBOARD_FCODE=1`** (13/14 off, analog stays) or reinstall
+  **v0.25.27**.
+- **PureSignal dock ON.** One switch, like Thetis / DeskHPSDR. First ON
+  records the coupler checkbox. Drive / watts cap / ATT-on-TX are not
+  on that path. DIG/CW/FM still force the calibrator off.
+- **v0.25.27 Sheliak** is the previous public build. If this cut
+  misbehaves on J4 band volts or RF1/Alt, reinstall **v0.25.27**.
+  **v0.25.22** remains the long return point. Settings stay.
+
+## What's new in 0.25.27
+
+- **VFO LED wheel (GitHub #22).** Wheel **on a digit** moves that place.
+  Wheel **on the LED but not on a digit** uses that VFO's Tuning **Step**
+  (A and B each have their own). **Snap VFO wheel to Step** (Settings →
+  Hardware → Navigation) applies only on that empty-LED path, plus the
+  USB encoder and panadapter wheel. Panadapter wheel stays Display
+  **Panafall**; click stays **Exact / 100 Hz**.
+- **Helios TX SWR.** On transmit the SOL readout is watts, then **SWR**,
+  then the planet name. MIC / ALC / GAIN chips are unchanged.
+- **View → Freq Cal (GitHub #21).** Opens the same floating panel as the
+  Freq Cal chip (no re-dock crash). Settings → Calibration is unchanged.
+- **v0.25.26 Sheliak** remains the previous public build. If this cut
+  misbehaves, reinstall **v0.25.22**. Settings stay.
+
+## What's new in 0.25.26
+
+- **Layouts (GitHub #20).** Recalling **Lyra default (factory)** now
+  survives a restart until you move a panel. Named slots remember which
+  docks were open (Profiles / Display stay closed if you closed them).
+  Uninstall does **not** wipe layout: `%APPDATA%\N8SDR\Lyra-cpp` and
+  `HKCU\Software\N8SDR\Lyra-cpp`. After install: Recall factory, close,
+  reopen. `--safe` starts factory without touching the saved slot.
+  See [Getting around the window](#getting-around-the-window).
+- **Snap VFO wheel to Step** — **Settings → Hardware → Navigation**,
+  default **off**. First wheel notch lands on the step grid in that
+  direction. Wheel **on a VFO digit** always moves that place. Wheel on
+  the LED **but not on a digit**, and the USB encoder, use that VFO's
+  Tuning **Step** (Snap applies there). Panadapter wheel uses Display
+  **Panafall**; panadapter click uses **Exact / 100 Hz**. See
+  [Tuning](#tuning) and [Navigation](#navigation-usb-encoder--hid-wheel).
+- **Laptop Tuning row.** The Lyra logo matches the VFO boxes so SPLIT /
+  RIT sit fully on a short dock.
+- **v0.25.25 Sheliak** remains the previous public build. If this cut
+  misbehaves, reinstall **v0.25.22**. Settings stay.
+
+## What's new in 0.25.25
+
+- **Lyra to Lyra: desk RX2 and CW**, on top of the v0.25.24 Sheliak
+  release. The desk shows the host second-receiver picture and plays
+  that audio when **SUB** is on and the radio has its own second
+  converter. A single-converter **SUB** sends the audio and no second
+  picture. CW from the desk follows the host pitch, and CW chip
+  **Send** on a Protocol 2 Brick puts a carrier on the air. While the
+  host is in CW, **Start voice**, the key, **MOX**, **Tune**, and
+  **2-tone** stay off at 150 ms or more. Outside CW, voice, **MOX**,
+  **Tune**, and **2-tone** stay off at 200 ms or more. The away
+  picture stays about **60 Hz**. See [Lyra to Lyra](#lyra-to-lyra).
+- **v0.25.24 Sheliak** remains the previous public build. If this beta
+  misbehaves, reinstall **v0.25.22**. Settings stay.
 
 ## What's new in 0.25.24
 
@@ -39,8 +151,16 @@ not programmers — if you can click a menu, you can use this.
   writer, not the radio session thread. Aimed at the occasional
   “keyed, relay clicks, no RF” stall after a long digital session.
   Dummy-load first key on Brick after install.
-- **Lyra to Lyra** from 0.25.23 is still in this build. Both PCs need
-  the same version. If that beta is not for you, reinstall **v0.25.22**.
+- **Lyra to Lyra.** The desk shows the host's second-receiver picture
+  and plays that audio when **SUB** is on and the radio has its own
+  second converter. A single-converter **SUB** sends the audio and no
+  second picture. CW from the desk follows the host pitch. On a
+  Protocol 2 Brick, **Send** holds transmit for the message and puts
+  a carrier on the air for each element. While the host is in CW,
+  **Start voice**, the key, **MOX**, **Tune**, and **2-tone** stay off
+  at 150 ms or more. Outside CW, voice, **MOX**, **Tune**, and
+  **2-tone** stay off at 200 ms or more. Both PCs need this version.
+  If that beta is not for you, reinstall **v0.25.22**.
 
 ## What's new in 0.25.23
 
@@ -54,8 +174,8 @@ not programmers — if you can click a menu, you can use this.
 ## What's new in 0.25.22
 
 - **Meter faces.** Header **Arc | Bar | Ladder | Sonar | Sol | Clus**.
-  **Helios** is the sun-and-planets look (S9 = Jupiter; TX watts plus
-  MIC / ALC / GAIN). **Sonar** is the PPI with a compass ring (replaces
+  **Helios** is the sun-and-planets look (S9 = Jupiter; TX watts, then
+  SWR, then the planet name, plus MIC / ALC / GAIN chips). **Sonar** is the PPI with a compass ring (replaces
   Radar). **Cluster** is the cockpit arc plus segmented bars. Same
   calibration as Arc. See [The meter](#the-meter).
 - **Band change while transmitting.** A jump that would leave the
@@ -397,6 +517,12 @@ Dummy load first.
 
 ## Contents
 
+- [What's new in 0.25.30](#whats-new-in-02530)
+- [What's new in 0.25.29](#whats-new-in-02529)
+- [What's new in 0.25.28](#whats-new-in-02528)
+- [What's new in 0.25.27](#whats-new-in-02527)
+- [What's new in 0.25.26](#whats-new-in-02526)
+- [What's new in 0.25.25](#whats-new-in-02525)
 - [What's new in 0.25.24](#whats-new-in-02524)
 - [What's new in 0.25.23](#whats-new-in-02523)
 - [What's new in 0.25.22](#whats-new-in-02522)
@@ -985,7 +1111,9 @@ one click:
   like.
 - **Recall a slot** — snaps the window back to that arrangement.
 - **Lyra default** — returns to the built-in factory arrangement. (Use
-  this if a layout ever gets scrambled.)
+  this if a layout ever gets scrambled.) That choice **survives a
+  restart** until you move a panel; closing used to photograph a bad
+  Qt snapshot and come back corrupted (laptop / GitHub #20).
 
 Recalling a layout restores only your main panels — it won't pop open the
 TX/RX DSP-rack or CW tool windows you reach from the header chips.
@@ -1042,7 +1170,10 @@ second receiver while **SUB** is on and that VFO is focused.
   exact), in **100 Hz** it rounds to the nearest 100 Hz.
 - **Click + drag** left/right to pan across the band.
 - **Mouse wheel** steps the frequency by the **Panafall step** (set on the
-  Display panel). **Ctrl + wheel** zooms instead.
+  Display panel). With **Snap VFO wheel to Step** on (**Settings →
+  Hardware → Navigation**), the first notch lands on that grid —
+  `14.228.200` at 500 Hz goes to `14.228.500` or `14.228.000`, not
+  `14.228.700`. **Ctrl + wheel** zooms instead.
 - **Middle-click** — while SPLIT or SUB is on: from **TUNE A**, parks VFO B
   (or SUB) on the click and focuses it (**TUNE B**); from **TUNE B**,
   returns focus to VFO A. Left/right/wheel stay for tuning, notches, and
@@ -1121,14 +1252,14 @@ node).
 Sets the **RX1 receive frequency** on a big amber **LED-style readout**
 (megahertz · kilohertz · hertz), the way old Lyra showed it.
 
-- **Click a digit** to select it (a cyan underline marks it), then **roll
-  the mouse wheel** over the display to tune that digit's place up/down;
-  with the LED focused, the **arrow keys** also step that place (Left /
-  Right pick the digit, Up / Down change it).
+- **Click a digit** to select it (a cyan underline marks it). **Roll the
+  mouse wheel on that digit** to tune **that place** (not the Tuning
+  **Step**). **Wheel on the LED but not on a digit** uses that VFO's
+  **Step** (VFO A and VFO B each have their own). With the LED focused,
+  the **arrow keys** also step the underlined place (Left / Right pick
+  the digit, Up / Down change it).
 - **Arrow keys anywhere else** (not typing, not in a dialog): **Left /
   Right = 1 kHz**, **Up / Down = 10 Hz** on the focused receiver.
-- **Roll the wheel** anywhere on the display to tune by the current
-  **Step** (see below).
 - **Double-click** the display to type an exact frequency.
 The frequency, **Step**, and **Mode** form one bordered **VFO cluster**.
 The border is **green while receiving** and turns **red on transmit**
@@ -1149,6 +1280,21 @@ FM (repeaters); leave RPT alone if you are not on FM.
   12.5 kHz** (default **1 kHz**). The last step is remembered **per
   mode** (FM vs USB vs …) and separately for RX2. **6.25 / 8.33 / 12.5 kHz**
   are land-mobile and airband channel spacings.
+- **Snap VFO wheel to Step** — **Settings → Hardware → Navigation**,
+  default **off**. When on, the **first** wheel notch lands **on the
+  grid**, in the direction you rolled, then further notches step.
+  Example, Tuning **Step = 500 Hz**, dial `14.228.200`:
+  - wheel **up** → `14.228.500`
+  - wheel **down** → `14.228.000`
+  Off (today's habit) **adds** the step from wherever you are →
+  `14.228.700`.
+  - **VFO LED, not on a digit** uses that VFO's Tuning **Step** (Snap
+    applies here). **Wheel on a digit** still moves that place only.
+  - **USB encoder** uses the Tuning **Step**.
+  - **Panadapter wheel** uses the Display **Panafall** step (that is
+    already the pan wheel's step).
+  - Panadapter **click** still uses **Exact / 100 Hz** on the Display
+    panel. SPLIT is radio state, not this checkbox.
 - **Mode** — under the VFO: **LSB, USB, CWL, CWU, DSB, AM, FM, DIGU,
   DIGL**. (Mode lives with the VFO it applies to — moved here from the
   old Mode + Filter panel.) **PureSignal** only runs in phone/AM-class
@@ -1514,8 +1660,12 @@ apart.
 
 Quick band switching, in four rows:
 
-- **Ham** — the HF/6m amateur bands (**160m … 6m**). Click one and Lyra
-  returns the **focused** receiver to a stored frequency on that band
+- **Ham** — the HF amateur bands (**160m … 10m**, plus **6 m** on
+  Protocol 2). On a **Hermes Lite 2 / 2+** (Protocol 1) the stock **6 m**
+  chip is hidden — the radio has no native 6 m; put 6 m on an **Xvtr**
+  slot. **BrickSDR2 / ANAN** on Protocol 2 keep the Ham **6 m** button.
+  Click a chip and Lyra returns the **focused** receiver to a stored
+  frequency on that band
   (the band's default the first time). Each chip keeps **three**
   frequencies. A small **1**, **2**, or **3** in the corner is the slot
   you are on. The first click, arriving from another band, lands on the
@@ -1534,7 +1684,7 @@ Quick band switching, in four rows:
   one chip can carry both stories (red + green treatment). Full map:
   [Second receiver](#second-receiver-sub--rx2--how-it-works).
   An optional **11m** button (the **Citizens Band**, 26.965–27.405 MHz AM)
-  appears at the end of this row, right after 6m, when you enable it in
+  appears at the end of this row, right after the last Ham chip, when you enable it in
   **Settings → Hardware → Band panel**. When you're tuned on it, the
   panadapter marks all **40 CB channels** (Ch1…Ch40) across the top —
   **click a channel marker to jump to it**. Click-tune **mode follows
@@ -1602,10 +1752,12 @@ not one switch for the whole radio. Xvtr chips default Auto **off**, so a
 20 m Auto-on hop onto **2m** keeps the stored 2 m LNA instead of walking
 it. Turn Auto on on 2 m if you want it there. First visit to a slot keeps
 the live mode until you change it; LNA stays live until you move the slider. PA-gain and USB-BCD follow **displayed RF**. The N2ADR / OC
-filter map uses the **IF of that slot’s RF-low** (not the live IF as
-you QSY). Otherwise a 2 m hop such as 145.675 ↔ 145.775 with a 116 MHz
-LO would cross the 10 m amateur edge at **29.7 MHz IF** and chatter the
-HL2 filter-board relays. USB-BCD does not do that (it keys on RF).
+table has **named Xvtr rows**: each chip has its
+own J16 RX/TX ticks. They start **empty (pins off)**. The N2ADR preset
+does **not** fill them. Copy the 10 m ticks onto a chip if the HL2 LPF
+must stay on the IF; leave them empty so an HF amp on J16 does not
+follow 10 m while a Mini is selected. USB-BCD still keys on RF.
+Analog BYTE0–4 / J4 is unchanged.
 
 **HL2 + transverter with a 30 dB pad** (for example UR3LMZ TR2020 Mini and
 an automatic TX/RX switch). The split RX/TX ports are **on that box**, not
@@ -2268,11 +2420,24 @@ Works on any HL2 or HL2+.
    manufacturer app or a hardware volume/mute — check it. Speak and confirm
    the Windows input bar moves.
 4. Point Lyra at it — **Settings → TX → Mic source = "PC Soundcard (VAC1)"**,
-   then **Settings → Audio → VAC1** and set the **Input device** to that same
-   Windows microphone.
-5. Pick your mode and frequency (as in Path A step 5), hold **MOX** (or your
-   PTT), and talk — watch Lyra's **MIC** meter move. No movement → go back to
-   step 3 (Windows).
+   then **Settings → Audio → VAC1**:
+   - tick **Enable VAC1**
+   - **Auto-enable for digital** **off** (if that is on, USB/LSB **stops**
+     VAC and you get no PC mic)
+   - **Input device** = that same Windows microphone (the headset **mic**,
+     not the speakers, not `(none)`)
+   - **Output device** = **`(none)`** for a USB headset used as a mic
+     (RX already goes through **Out**; do not pick the headset twice)
+   - tick **Combine input (mono)** if the headset is stereo
+5. Dummy load. **Enable PA** / Drive above 0. USB or LSB. Click **MOX**
+   and talk — watch the **MIC** meter (not watts) move. No movement →
+   Windows mic (step 3) or the VAC Input device. **MON TX** on, raise
+   **Monitor**; you should hear yourself in the headset.
+
+**USB headset, no virtual cable (VB-CABLE not required).** One device for
+listen and talk: **Out** = headset speakers, VAC1 **Input** = headset
+mic, VAC1 **Output** = `(none)`. You do **not** need a virtual cable
+for this.
 
 ---
 
@@ -2290,7 +2455,9 @@ is laid out in old Lyra's three-row arrangement:
 - **Panafall** — the step the mouse wheel tunes by when you scroll over
   the panadapter/waterfall (**1 Hz … 100 kHz**). This is your coarse
   band-skim step, separate from the fine VFO step on the Tuning panel.
-- **Exact / 100 Hz** — how a panadapter **click/drag/wheel** tune lands:
+  **Snap VFO wheel to Step** (**Settings → Hardware → Navigation**,
+  default off) lands the first wheel notch on this grid.
+- **Exact / 100 Hz** — how a panadapter **click/drag** lands:
   - **Exact** — go to where you clicked, snapped to the **Panafall step**
     above. With Panafall = 1 Hz that's truly exact; set it to 10/50 Hz
     (or higher) and clicks snap to that grid. The RX1 readout shows the
@@ -2312,6 +2479,10 @@ is laid out in old Lyra's three-row arrangement:
 - **Decay** — how fast held peaks fade once their hold time is up:
   **Fast / Med / Slow** (only matters in the timed modes).
 - **Clear** — wipe the held peaks and start fresh (handy in **Hold** mode).
+
+Hover any of these controls (or the row name) and the
+[parked Help balloon](#tooltips) shows a short note. It does not cover
+the slider or combo.
 
 The look-and-feel settings — palettes, smoothing, glow, gridline, peak
 style/color, noise floor — live in **Settings → Visuals**. Those apply
@@ -2347,8 +2518,10 @@ A GPU-drawn **RX / TX meter** with four looks — pick with the small
   Earth holds S5–S7, Jupiter is S9+, Saturn +15, Uranus +30, Pluto a
   tickle at +45, wormhole at +50. On TX the planets follow the watts
   scale (rated max in Settings → Meter); a small **MIC · ALC · GAIN**
-  line (cyan / green / red, no bars) sits under the poster. The big
-  S / watts number stays.
+  line (cyan / green / red, no bars) sits under the poster. The bottom
+  readout is **TX PWR**, watts, **SWR** (`1.12:1`, or `—` below usable
+  power), then the planet name (e.g. WORMHOLE). SWR is green under 1.5,
+  gold from 1.5, red at 2.0 and up. The big S / watts number stays.
 - **Cluster** — cockpit arc of lamps plus segmented bars for the Ladder
   stack (S / NF / SNR on RX; PWR and the TX rows on TX). Theme cyan.
 
@@ -2617,7 +2790,7 @@ PC dies.
 
 | Surface | What it is |
 |---|---|
-| **Settings → TX** | **Attestation** checkbox (default **off**). Tick only if **this** radio has the coupler. Until then Arm stays inert. |
+| **Settings → TX** | **Coupler installed** (default **off**). First **ON** on the PureSignal dock sets this for you, same as Thetis. Uncheck to disable PS on a radio with no tap. Drive / watts cap / ATT-on-TX stay separate. |
 | Header **Options → PureSignal** | Opens the compact **PURESIGNAL** dock |
 | Header **Options → Amp View** | Opens the **AMP VIEW** plot (last two chips on the Options row) |
 | PureSignal dock **2-tone** | Two equal tones that **key MOX**. Same generator as the TX dock. Average power reads about half of TUN. |
@@ -2625,12 +2798,12 @@ PC dies.
 
 ### Modes that force PureSignal off
 
-The **ON / Arm** chip follows the **focused** Mode combo (the VFO you
+The **ON** chip follows the **focused** Mode combo (the VFO you
 last clicked), not only RX1. SUB on RX2 in DIGU with RX1 still USB
 still turns PS off.
 
-Your **Arm** tick is remembered. Lyra just **holds the calibrator off**
-in the modes below; leave those modes and Arm comes back if it was on.
+Your **ON** state is remembered. Lyra just **holds the calibrator off**
+in the modes below; leave those modes and ON comes back if it was on.
 
 | Mode | PureSignal |
 |---|---|
@@ -2646,10 +2819,16 @@ still uses the mic rack, but PureSignal stays off.
 
 ### Compact PureSignal dock
 
-- **ON / Arm** — arms the calibrator. The coupler path is live only
-  while **MOX is also on** and the focused mode is **not** on the
-  lock-out list above. The chip goes **off** in those modes even if
-  Arm is still ticked in Settings.
+Header **Options → PureSignal** opens a **floating** strip. Where you
+put it **and how large you make it** are remembered when you close the
+chip or Lyra (same as Amp View and Diversity).
+
+- **ON** — arms the calibrator (Thetis / DeskHPSDR one-switch). First
+  ON also records **Settings → TX** coupler installed. The coupler
+  path is live only while **MOX is also on** and the focused mode is
+  **not** on the lock-out list above. The chip goes **off** in those
+  modes even if ON is still remembered. Uncheck the coupler box to
+  fully disable PS.
 - **2-tone** — two equal tones into the transmit chain, and it keys
   MOX. Peak power matches TUN; the wattmeter reads **average**, so
   expect about half the TUN reading (18–20 W TUN is often 8–11 W of
@@ -2700,7 +2879,8 @@ every keyup.
 ### Amp View
 
 Same PS engine, bigger picture — modeled on the usual HPSDR AmpView
-plot (live `GetPSDisp` curve).
+plot (live `GetPSDisp` curve). The floating window keeps the **size
+and place** you last used after a chip-close or a restart.
 
 - The plot **keeps moving** while you transmit (plasma-style trace).
 - **Snap** — captures the peak marker (`GetPk`). It is **not** a
@@ -2716,20 +2896,20 @@ plot (live `GetPSDisp` curve).
 
 ### Typical dummy-load session
 
-1. Settings → TX → tick attestation for **this** radio.
-2. Dummy load, PA on, drive low, then raise until the wattmeter is in
+1. Dummy load, PA on, drive low, then raise until the wattmeter is in
    the **5–8 W** class on a bare HL2 (Brick often wants similar or a
    bit more until ADC0 auto-att settles).
-3. Stay in **USB / LSB / AM / SAM / DSB**. Open **PureSignal**, Arm **ON**.
-   (FM, CW, and DIG force Arm off — you will not see a live coupler.)
-4. Key **Voice** or **2-tone** (or TUN / MOX + speech). **Voice**
+2. Stay in **USB / LSB / AM / SAM / DSB**. Open **PureSignal**, press **ON**.
+   (First ON records the coupler. FM, CW, and DIG force ON off — you
+   will not see a live coupler.)
+3. Key **Voice** or **2-tone** (or TUN / MOX + speech). **Voice**
    fills the voice band and is the easier stimulus when 2-tone is
    light on the coupler. Watch **FB** go teal → green. **ATT** may
    step a few times, then hold.
-5. Open **Amp View** if you want the curve. Snap / Hold as needed.
-6. Unkey — FB goes idle/muted; **ATT stays** at the last pad.
-7. Next keyup should land **near** the previous FB, not a full hunt.
-8. Kill-test once, then antenna when you are ready.
+4. Open **Amp View** if you want the curve. Snap / Hold as needed.
+5. Unkey — FB goes idle/muted; **ATT stays** at the last pad.
+6. Next keyup should land **near** the previous FB, not a full hunt.
+7. Kill-test once, then antenna when you are ready.
 
 > **ANAN-7000DLE / 8000DLE / Orion MkII / Anvelina-Pro3** are in tester
 > hands. TX is not on-air validated (dummy-load arm + drive ceiling). Do
@@ -3422,7 +3602,9 @@ VAC/digital setup as a unit — see
 ### The Profiles dock (front panel — quick recall)
 
 A small dockable bar (show/hide it from the window's dock menu, like the
-TX or Display panels). It has just three things:
+TX or Display panels). Hover the name, picker, modified dot, or Save and
+the [parked Help balloon](#tooltips) explains that control. It has just
+three things:
 
 - **Profile dropdown** — pick a saved profile to recall it instantly.
 - **● modified dot** — lights **orange** when your live chain differs from
@@ -3581,12 +3763,14 @@ A compact strip showing current **HF propagation** conditions from
 
 - **SFI** (Solar Flux Index), **A** (A-index), **K** (K-index) — each
   colour-coded green / amber / red so you can read conditions at a glance
-  (higher SFI is better; lower A and K are better). Hover the **SFI** box
-  for the full picture — sunspot number, X-ray level, solar wind, and when
-  HamQSL last updated.
+  (higher SFI is better; lower A and K are better). Hover the **SFI**,
+  **A**, or **K** box for the full picture — sunspot number, X-ray level,
+  solar wind, and when HamQSL last updated. That tip pops **just under
+  the box**, not in the parked Help balloon.
 - **A 10-band heat-map** — `160` through `6` m, each tinted **green
   (Good)**, **amber (Fair)**, **red (Poor)**, or **gray (no prediction)**.
-  Hover a band for its rating. **Click a chip** to tune **VFO A** to
+  Hover a band and the rating pops **just under that chip** (Good / Fair /
+  Poor, day or night). **Click a chip** to tune **VFO A** to
   that band's current stored frequency (the slot the Band panel would
   land on). It does not step the 1 / 2 / 3 stack.
 
@@ -4080,6 +4264,15 @@ Windows only. For a USB knob that shows up as a **HID mouse** (the same
 class as Setup → Navigation Raw Input in other HPSDR apps). This is **not**
 MIDI — a MIDI surface uses a [sidecar](#midi-controllers-sidecar).
 
+- **Snap VFO wheel to Step** — default **off**. First notch lands on the
+  grid in that direction, then steps. `14.228.200` at 500 Hz →
+  `14.228.500` (up) or `14.228.000` (down). Off = add the step
+  (`14.228.700`).
+  - **VFO LED, not on a digit**, and **USB encoder** → that VFO's Tuning
+    **Step** (VFO A and VFO B each have their own).
+  - **Panadapter wheel** → Display **Panafall** step.
+  - Wheel **on a digit** always steps that place. Panadapter **click**
+    still uses Display **Exact / 100 Hz**.
 - **USB encoder / HID mouse wheel tunes the VFO** — master enable (off
   until you pick a device).
 - Device list — every attached HID mouse. Pick the knob, not your
@@ -4208,7 +4401,7 @@ transverter). This tab is the pin-level detail.
 |------|-----|----------------------|---------|
 | Gateware Band Volts | **J3** (fan PWM / GPIO04_Fan) | **HL2 Band Volts on J3** checkbox | DeskHPSDR RX → *HL2 Band Volts / Dither Bit*; MI0BOT Thetis *HL2 Band Volts* |
 | Pico analog (stock `n2adr_basic`) | **J4 pin 8** | Always on Protocol 1 — Lyra writes TX Hz over I2C **0x1D** (I2C2) | Thetis / Quisk / SparkSDR (same Pico TX-freq writes; OC is filters only) |
-| N2ADR LPF relays | J16 → I2C **0x20** | **Enable N2ADR / IO board** | DeskHPSDR `filter_board = N2ADR` |
+| N2ADR LPF / J16 OC | P1: J16 → I2C **0x20**. P2: HP **[1401]** (`OC<<1`) | **Enable N2ADR / IO board** | DeskHPSDR `filter_board` / `high_priority[1401]` |
 
 USB-BCD stays off until you pick a cable. Turn N2ADR off if you have no filter board (analog still follows).
 
@@ -4229,20 +4422,40 @@ nearby AM broadcaster, say). Gateware relays those bits over I2C
 on **J4 pin 8** follows **TX frequency** written over I2C **0x1D** — not
 the OC bits. Analog on **J3** is the separate Band Volts checkbox.
 
-- **Enable N2ADR / IO board (OC / LPF relays, not analog)** —
-  turns OC band-switching on (HL2 / HL2+ only; default on). Off = OC
-  idle. Pico TX-Hz analog still runs on Protocol 1. Harmless with no
-  board. **J3** analog is Band Volts, further down.
+- **OC accessory** (Off / N2ADR / Custom) — what J16 is for, **per
+  rig**. Same idea as Thetis **Ext Control** / DeskHPSDR **OC**: the
+  host emits the pin ticks **you** set. It does **not** auto-choose
+  Yaesu BCD for a Brick or ANAN DB9. Hermes Lite defaults to N2ADR;
+  Brick / ANAN default **Off** (onboard filters are Alex).
+  - **Off** — emit 0. Table is kept.
+  - **N2ADR** — stamp the stock HF LPF map. Xvtr rows stay empty.
+    Editing a tick promotes to **Custom**.
+  - **Custom** — emit the grid as you ticked it.
+  **Example Yaesu A–D** is only a starting grid (pins 1–4 = A/B/C/D).
+  Verify against *your* amp and cable (ANAN OC is often inverted;
+  Brick 2 vs Brick 3 DB9 pin order differs). Then edit.
+  Protocol 1 (HL2) sends J16 via I2C **0x20**. Protocol 2 sends the
+  same 7 bits on high-priority **[1401]**. Pico analog is Protocol 1
+  only. **J3** analog is Band Volts, further down.
+- **N2ADR pin example** (on the tab, and as column tips): pin 1 = 160 m,
+  2 = 80 m, 3 = 60/40 m, 4 = 30/20 m, 5 = 17/15 m, 6 = 12/10 m,
+  7 = 3 MHz HPF (RX on 80–10 m). 6 m = all off. Xvtr empty = J16 idle;
+  copy 10 m (RX 6+7, TX 6) if the HL2 LPF must stay on the IF.
 - **Live pins** (top-right) — the seven cells light to show which J16
   pins are being driven **right now**, on the wire. They follow the band
   as you tune and flip to the transmit pattern while you're keyed.
-- **The per-band grid** — one row per band, with a **J16 Receive pins**
-  block (green) and a **J16 Transmit pins** block (red), pins 1–7 each.
-  Tick a pin to drive it on that band for RX and/or TX. Edits apply and
-  save immediately. This is the heart of it: the grid is what tells the
-  board which filter to select on each band.
-- **N2ADR preset** — loads the standard N2ADR filter-board pin map (the
-  default). **Clear all** — blanks every band (start from scratch).
+- **The per-band grid** — one row per amateur band (160 m–6 m), then
+  **named Xvtr chips** under that.
+  Each row has **J16 Receive pins** (green) and **J16 Transmit pins**
+  (red), pins 1–7. Tick a pin to drive it on that band or chip. The live
+  row is highlighted. Edits apply and save immediately.
+- **Xvtr rows default empty (all pins off).** Selecting a Mini / 2 m
+  chip then idles J16 so an **XPA125 on HF** does not stay on the 10 m
+  IF pattern. If the **N2ADR LPF** must follow the radio’s IF, copy the
+  10 m ticks onto that Xvtr row.
+- **Reload N2ADR HF** — same as picking N2ADR in the combo (HF only).
+  **Example Yaesu A–D** — optional starting ticks only; then edit.
+  **Clear all** — blanks HF and Xvtr and switches to Custom.
 - **Allow hot switching** — lets transmit-pin edits take effect while
   you're transmitting. Off (default) is safer — edits apply on the next
   key.
@@ -4266,12 +4479,15 @@ engages, and whether it also gates an external PA:
 **Split pins (per-VFO)** is reserved — it activates with the second
 receiver (RX2).
 
-### USB-BCD (linear-amp band switching)
+### USB-BCD (PC FTDI cable — same as Thetis)
 
-Drives a Yaesu-style **BCD band code** out an FTDI cable so an external
-linear amp's auto-bandswitch follows Lyra's band. Tick **Enable
-USB-BCD**, choose your **BCD cable**, and the **BCD output** readout shows
-the current code. Two bands have no standard BCD code of their own, with an
+Thetis **USB/BCD Cable** is the only place those programs auto-write
+Yaesu band codes, and it is an **FTDI dongle on the PC**, not the radio
+DB9. Lyra matches that. Tick **Enable USB-BCD**, choose the cable, and
+the readout shows the code. For a Brick/ANAN accessory jack, use the
+**OC grid** (tick pins), not this cable.
+
+Two bands have no standard BCD code of their own, with an
 option to borrow the adjacent band's filter:
 
 - **60 m uses the 40 m filter (BCD 3)** — sends the 40 m code on 60 m
@@ -4312,6 +4528,31 @@ Stop and Start the radio after you enable it so the dither bit is
 seeded on the first C&C frame. This is independent of N2ADR OC/LPFs
 and of HL2+ AK4951 serial band-follow (HardRock-50 / AH-4 — no setting
 needed here).
+
+### How to set LYRA_NO_IOBOARD_FCODE
+
+Optional. Use this if a Pico / J4 voltage amp (Xiegu, GPA100, M0AWS)
+stays on the **previous** band on HF hops. Lyra reads the variable
+only when it **starts**.
+
+1. Fully **quit Lyra** (File → Exit or the window X). If **lyra.exe**
+   is still in Task Manager, End task.
+2. Start menu: type **environment** (German Windows: **umgebung**).
+3. Open **Edit environment variables for your account** /
+   **Umgebungsvariablen für dieses Konto bearbeiten**. Use the
+   **user** list, not System variables.
+4. **New…** / **Neu**. Name: `LYRA_NO_IOBOARD_FCODE`  Value: `1`
+   (no spaces, no quotes).
+5. OK, then start Lyra from the Start menu or desktop icon.
+
+There is no new checkbox in Lyra. Registers **13 / 14** are skipped;
+J4 analog and RF1 / Alt are unchanged.
+
+**Remove it afterwards:** quit Lyra, same dialog, select
+`LYRA_NO_IOBOARD_FCODE`, **Delete** / **Löschen**, OK, start Lyra
+again. To confirm in a **new** Command Prompt:
+`echo %LYRA_NO_IOBOARD_FCODE%` should show `1` while it is set, and
+echo the name after delete.
 
 ## Settings → Audio
 
@@ -5489,7 +5730,7 @@ copy of Lyra on the laptop. The
 
 ### Lyra to Lyra
 
-Both computers run this same version of Lyra. This 0.25.24 build is
+Both computers run this same version of Lyra. This 0.25.25 build is
 a beta of that link. The shack PC is the **host** and stays on the
 radio. The laptop is the **desk** and does not open a local radio.
 The host stays **Open**. HPSDR UDP stays on the shack LAN. The shack
@@ -5497,8 +5738,8 @@ panel stays live. Host unkey, TX inhibit, and TX timeout win. The
 host can **Drop desk**.
 
 On the laptop, the header reads **Host rig**, the MagicDNS name, and
-the rig label. Toolbar **Start** stays disabled while this computer
-is attached as the desk. The laptop leaves **Discover** and
+the rig label. Local **Start** is hidden while this computer is
+attached as the desk. The laptop leaves **Discover** and
 **Add-by-IP** alone, and it sends no UDP to the radio.
 
 #### Tailscale
@@ -5567,14 +5808,55 @@ connect.
 
 Receiver audio is a mono tap taken before the shack volume and before
 binaural, so the shack **Vol** and **MUTE** leave the laptop level
-alone. The laptop's own volume sets the laptop level.
+alone. The laptop's own volume sets the laptop level. When the host
+has **SUB** on, the second receiver is its own mono tap, and the
+laptop mixes it with **Vol RX2**.
 
 The spectrum is the host picture, full span. The laptop zooms on its
 own screen. The away desk picture stays at about **60 Hz** so the
 connection can carry the receiver audio, the microphone, keying, and
-the controls. A faster panadapter on that link is not used. A
-second-receiver picture and CW from the desk can come later; a faster
-spectrum on the away desk will not.
+the controls. A faster panadapter on that link is not used.
+
+**Rig → Remote** is listed with the local radios. While this Lyra is
+attached as the desk, Remote is the checked entry. Calibration and
+the local **Start** button are hidden. The panels follow the host
+rig. This computer does not open a radio of its own, and the local
+transmit badges stay dark. Detach before choosing a radio on this
+computer.
+
+When the host has **SUB** on and that radio has its own second
+receiver, the host sends that picture on the same ~60 Hz tick as the
+main picture, and it sends the second receiver's audio. The main
+picture stays at 60 Hz. Neither rate goes up. When SUB is off, no
+second picture is sent. The desk's second panadapter shows the
+host's second receiver, not a copy of the main one. A
+single-converter SUB still sends the second receiver's audio and
+does not send a second picture.
+
+While attached, the desk follows the host mode. The key stays off
+unless the host is in CW. The host sends its CW pitch. The desk
+applies that pitch to the VFO, the marker, and the passband, so both
+show the same carrier.
+
+A straight key, the serial key line, CW chip **Send**, and the CW
+macros tell the host to key. **Start voice** is required first.
+Without it the desk says *Start voice before the key.* Sidetone
+plays on the desk. The password is unchanged, and one desk is the
+transmit owner.
+
+On a Protocol 2 Brick, **Send** holds transmit for the whole message
+and puts a carrier on the air for each element. Power is the
+**Drive** slider. The **Tune** button stays off.
+
+The decoder prints from the host audio the laptop is already playing.
+Focus on the second receiver and it reads that receiver.
+
+While the host is in CW, **Start voice**, the key, **MOX**, **Tune**,
+and **2-tone** stay off at 150 ms or more. Outside CW, voice,
+**MOX**, **Tune**, and **2-tone** stay off at 200 ms or more.
+Listening stays up. The **CW** lamp is under 150 ms. The **Voice**
+lamp is under 200 ms. A lit **Voice** lamp does not allow those
+controls while the host is in CW and the ping is 150 ms or more.
 
 S-meter, forward power, and SWR come from the host.
 
@@ -5599,7 +5881,7 @@ is the laptop microphone level. PureSignal math stays on the shack.
 The laptop **PureSignal** and **Amp View** panels show the shack
 correction. From the desk, **PureSignal ON** and **2-tone** ask the
 host. Start voice before **2-tone**. Voice-cal noise and the coupler
-attestation stay on the shack (**Settings → TX**).
+coupler-disable checkbox stay on the shack (**Settings → TX**).
 
 During transmit, the laptop panadapter is that host transmit picture,
 after the rack and before the **Drive** slider. The **Drive** slider
@@ -5640,11 +5922,14 @@ number that matters is the shack's **upload** and the laptop's
   trip under 100 ms. That holds the 60 Hz picture and the receiver
   audio.
 - **Under 25 Mbps** is not supported. A phone tether sits under
-  that floor. CW transmit wants a round trip under 150 ms. Other
-  transmit wants under 200 ms. Listening continues above that. A
+  that floor. While the host is in CW, **Start voice**, the key,
+  **MOX**, **Tune**, and **2-tone** stay off at 150 ms or more.
+  Outside CW, voice, **MOX**, **Tune**, and **2-tone** stay off at
+  200 ms or more. Listening continues above that. A
   silent link unkeys in about 300 ms. The desk shows a short
   peak-held ping and **RX**, **CW**, and **Voice** lamps for the
-  latest ping.
+  latest ping. The **CW** lamp is under 150 ms. The **Voice** lamp
+  is under 200 ms.
 
 Lyra watches the round trip and whether the picture is arriving
 whole.
@@ -5978,10 +6263,29 @@ look. **0 % = Off**; **20 %** is the default. Raise for a stronger sheen.
 
 ### Tooltips
 
-**Show tooltips** (default on) toggles the hover-help bubbles on controls
-across the **whole app** — the front panels *and* the Settings dialog. Turn
-it off for a quieter, no-popup UI once you know your way around. It's a
-single global switch (Settings → Visuals → Tooltips).
+**Show tooltips** (default on) is the global hover-help switch
+(**Settings → Visuals**). On the operating docks it does **not** glue a
+bubble to the chip you are about to click (that covered Drive, TUN, MOX,
+and the neighbor Ham chips). Instead:
+
+1. Hover a control (Drive, a band chip, SPLIT, Zoom, a profile, …).
+2. After a short pause a **glass speech balloon** appears — title plus
+   wrapped text.
+3. **Drag** that balloon anywhere on the main window. Typical parks: the
+   **left of the spectrum**, or the **lower-left of the waterfall**. Lyra
+   remembers the spot.
+4. Leave the control and the balloon **clears after about two seconds**.
+   Hover again to bring it back.
+
+The balloon is translucent with white text so the waterfall still shows
+through. Packed lamps (TUN / MOX / VOX / ATT / PROT, Ham chips, SPLIT /
+SUB) all feed **this** balloon, so a tip never sits on the button.
+
+**Solar / Propagation** is the exception: SFI / A / K and the heat-map
+chips still use a small tip **right under the chip**, as they always
+did. Settings dialogs still use ordinary widget tips.
+
+Turn **Show tooltips** off for a quieter UI once you know the panels.
 
 ### Gridline brightness
 
