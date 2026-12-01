@@ -32,11 +32,51 @@ not programmers — if you can click a menu, you can use this.
 
 ## Current build
 
-**v0.25.47 Jugum** — TCI audio no longer follows the AF slider, VAC
-works with only one device, and this guide has a search box, plus
-everything in v0.25.46. Star name **Jugum** (δ Lyrae). Full installer
-over 0.25.46: **Lyra-cpp** settings stay. **v0.25.46** is the previous
-public build. See [What's new in 0.25.47](#whats-new-in-02547).
+**v0.25.49 Double Double** — Lyra now notices when the radio stops
+talking in the middle of a session (amber warning at 15 s, **Radio
+lost** at a timeout you set), CAT reports a lost radio as switched off
+(`PS0;`), and a Lyra-to-Lyra desk can ask the shack to reconnect the
+radio, plus everything in v0.25.48. Star name **Double Double**
+(ε Lyrae). Full installer over 0.25.48: **Lyra-cpp** settings stay.
+**v0.25.48** is the previous public build. See
+[What's new in 0.25.49](#whats-new-in-02549).
+
+## What's new in 0.25.49
+
+- **Radio not responding / Radio lost.** If the radio stops sending
+  (powered off, network cable pulled, switch or router down) while it is
+  connected, the bottom status bar turns amber after **15 s** — *Radio
+  not responding (N s)…* — and red at the **Radio lost** timeout —
+  *Radio lost — press Start to reconnect*. At that point Lyra closes the
+  session and drops any transmission. The timeout is on **Settings →
+  Hardware → Radio lost after** (20–60 s, default **30 s**). See
+  [Radio not responding / radio lost](#radio-not-responding--radio-lost).
+- **CAT sees a lost radio as switched off.** The Kenwood CAT servers now
+  answer **`PS;`** on Protocol 1 **and** Protocol 2 radios. While the
+  radio is lost they answer `PS0;` and nothing else, the way a powered-
+  off rig behaves, so an amplifier or logger stops acting on a stale
+  frequency. Auto-information clients get `PS0;` / `PS1;` pushed when it
+  changes. See [Kenwood CAT server](#kenwood-cat-server-two-instances).
+- **Lyra to Lyra: radio status and Reconnect radio.** The desk's status
+  line shows when the shack radio is *not responding*, *lost*, or
+  *stopped*. While it is lost or stopped, the desk shows **↻ Reconnect
+  radio**, which asks the shack PC to press Start. It only starts
+  receive — it never transmits. Both PCs need 0.25.49. See
+  [When the shack radio goes quiet](#when-the-shack-radio-goes-quiet).
+
+## What's new in 0.25.48
+
+- **HamQSL hourly.** The Solar / Propagation strip fetches N0NBH's
+  HamQSL feed when Lyra starts and about every **60 minutes** after that
+  (matching how often HamQSL itself updates). The day/night split still
+  follows your grid square.
+- **PROP 80–10 m.** The heat-map chips are **80 through 10** m. HamQSL
+  has no rating for **160 m** or **6 m**, so those bands stay on the Band
+  panel and are not shown on PROP.
+- **Settings opens without stalling the radio.** The first time you open
+  Settings, Lyra used to build every tab at once (~2.5 s hitch). Tabs
+  are now built on first visit, so the radio keeps running while you
+  open the dialog.
 
 ## What's new in 0.25.47
 
@@ -967,6 +1007,9 @@ Dummy load first.
 
 ## Contents
 
+- [What's new in 0.25.49](#whats-new-in-02549)
+- [What's new in 0.25.48](#whats-new-in-02548)
+- [What's new in 0.25.47](#whats-new-in-02547)
 - [What's new in 0.25.46](#whats-new-in-02546)
 - [What's new in 0.25.45](#whats-new-in-02545)
 - [What's new in 0.25.44](#whats-new-in-02544)
@@ -1021,6 +1064,7 @@ Dummy load first.
 - [Multiple radios & switching rigs](#multiple-radios--switching-rigs)
 - [The header (top toolbar)](#the-header-top-toolbar)
 - [The status bar (bottom — HL2 telemetry)](#the-status-bar-bottom--hl2-telemetry)
+  - [Radio not responding / radio lost](#radio-not-responding--radio-lost)
 - [Getting around the window](#getting-around-the-window)
 - [The panadapter (spectrum display)](#the-panadapter-spectrum-display)
 - [Tuning panel](#tuning-panel)
@@ -1536,6 +1580,28 @@ A persistent `n/a` is a stream / gateware issue worth investigating.
 > the PA is actually biased + drawing current the way it should
 > be for the drive you commanded.
 
+### Radio not responding / radio lost
+
+The connection status on the status bar watches the radio for the whole
+session, on Protocol 1 and Protocol 2 radios alike. A connected radio
+sends packets constantly, so silence means it has gone away — powered
+off, network cable pulled, switch or router down.
+
+- **Amber — *Radio not responding (N s)…*** after **15 s** with nothing
+  from the radio. Nothing is closed yet; if the radio comes back, the
+  status returns to normal on its own.
+- **Red — *Radio lost — press Start to reconnect*** at the **Radio lost
+  after** limit (Settings → Hardware, 20–60 s, default **30 s**). Lyra
+  closes the session, so any transmission is dropped and the external
+  TR line releases. CAT clients see the radio as off (`PS0;`) and an
+  attached Lyra-to-Lyra desk is told.
+
+Fix the cause, then press **▶ Start** to reconnect. The red status stays
+until you do, so you can see it happened even if you were away.
+
+A busy or slow network can give a false amber now and then; if it ever
+reaches **lost** when the radio was fine, raise **Radio lost after**.
+
 ---
 
 ## Getting around the window
@@ -1618,7 +1684,9 @@ travels: no settings, no radio address, and no window size, so a shared
 layout drops cleanly onto any screen. (Importing applies it live; use
 **Save current layout to** a slot afterward if you want to keep it.)
 
-**Opening Settings:** **File → Settings…**, or press **Ctrl+,**.
+**Opening Settings:** **File → Settings…**, or press **Ctrl+,**. The
+dialog shell opens at once; each tab is built the first time you visit
+it, so the first open no longer stalls the radio for a couple of seconds.
 
 ---
 
@@ -4322,24 +4390,26 @@ A compact strip showing current **HF propagation** conditions from
   **A**, or **K** box for the full picture — sunspot number, X-ray level,
   solar wind, and when HamQSL last updated. That tip pops **just under
   the box**, not in the parked Help balloon.
-- **A 10-band heat-map** — `160` through `6` m, each tinted **green
-  (Good)**, **amber (Fair)**, **red (Poor)**, or **gray (no prediction)**.
+- **An 8-band heat-map** — `80` through `10` m, each tinted **green
+  (Good)**, **amber (Fair)**, or **red (Poor)**.
   Hover a band and the rating pops **just under that chip** (Good / Fair /
   Poor, day or night). **Click a chip** to tune **VFO A** to
   that band's current stored frequency (the slot the Band panel would
-  land on). It does not step the 1 / 2 / 3 stack.
+  land on). It does not step the 1 / 2 / 3 stack. **160 m** and **6 m**
+  stay on the Band panel; HamQSL has no prediction for them, so they
+  are not shown here.
 
 The ratings are shown for **your current day or night** — Lyra works out
 whether it's daylight at your location and picks HamQSL's day or night
 figures accordingly. For that to be right, set your **grid square** (or
 manual lat/lon) in
 [Settings → Hardware → Operator / Station](#operator--station); without a
-location it assumes daytime. HamQSL doesn't predict **160 m** or **6 m**,
-so those two always show gray.
+location it assumes daytime.
 
-The data is fetched when Lyra starts and refreshed about every 15 minutes
-(the day/night split updates on its own as the sun rises and sets). It's
-read-only and needs no account or key — just an internet connection. If
+The data is fetched when Lyra starts and refreshed about every 60 minutes
+(hourly, matching HamQSL). The day/night split updates on its own as the
+sun rises and sets. It's read-only and needs no account or key — just an
+internet connection. If
 the feed can't be reached, the last-known figures stay on screen and the
 SFI tooltip notes the error.
 
@@ -4728,6 +4798,14 @@ audio path, band memory, calibration…) use the **Rig** menu — see
   count if it answers; either way the entry is added so you can **Open** it.
 - **Discover** now broadcasts two ways (the limited and the subnet-directed
   broadcast), so it finds radios on networks where one form is blocked.
+
+- **Radio lost after** (20–60 s, default **30 s**) — how long a connected
+  radio may send nothing before Lyra declares it lost: closes the session,
+  drops any transmission, tells CAT clients the radio is off (`PS0;`) and
+  tells a Lyra-to-Lyra desk. The status bar warns in amber after 15 s
+  first. Raise it if a busy or slow network gives false alarms. See
+  [Radio not responding / radio lost](#radio-not-responding--radio-lost).
+  This setting sits in the right-hand column, just below the Radio box.
 
 - **Auto-start radio on launch** (checkbox, default **ON**) — when on,
   Lyra connects to the last radio automatically at startup (the historical
@@ -6634,6 +6712,31 @@ controls while the host is in CW and the ping is 150 ms or more.
 
 S-meter, forward power, and SWR come from the host.
 
+#### When the shack radio goes quiet
+
+The shack tells the desk how its radio is doing, and the desk's status
+line shows it:
+
+- *Host rig · shack · radio not responding…* (amber) — the shack has
+  heard nothing from its radio for 15 s.
+- *Host rig · shack · radio lost (not responding)* (red) — the shack
+  reached its **Radio lost after** limit and closed the radio.
+- *Host rig · shack · radio stopped* — no radio is running at the shack.
+
+While the shack radio is **lost** or **stopped**, the desk shows
+**↻ Reconnect radio** where Start normally is. It asks the shack PC to
+press Start for you; the shack status bar notes that the desk asked. It
+starts **receive only** — it never keys the transmitter. The shack ignores
+the request while a radio is already running or a connect is already in
+progress. It can only bring back a radio that is still powered and
+reachable on the network; Lyra cannot power a radio on.
+
+A TCI program's `start;` on the desk does **not** send this request —
+only the button does.
+
+Both PCs need **0.25.49 or later**. With an older shack, the desk shows
+the button but nothing happens.
+
 #### From the laptop, while you listen
 
 While attached, these follow the laptop onto the host: band,
@@ -6871,6 +6974,17 @@ logger on one and a digital app on another, each on its own port:
 The app can then read and set **VFO frequency** and **mode**, and key TX
 (`RX;` / `TX;`).  Data modes map the standard way: **USB-D → DIGU (MD9)**,
 **LSB-D → DIGL (MD6)**.
+
+**Power status (`PS`).** `PS;` answers `PS1;` while the radio is connected
+and `PS0;` when it is not, on Protocol 1 and Protocol 2 radios. `PS1;` and
+`PS0;` from the app start and stop the radio. If the radio goes quiet and
+Lyra declares it **lost** (see
+[Radio not responding / radio lost](#radio-not-responding--radio-lost)),
+the server answers `PS0;` and **nothing else** — the way a switched-off
+rig behaves — so an amplifier or logger does not keep acting on a stale
+frequency or mode. Apps using auto-information (`AI1;` / `AI2;`) get
+`PS0;` / `PS1;` sent to them when it changes. Normal answers return as
+soon as the radio is running again.
 
 > **Tip — fastest digital turnaround.** For modes like VarAC/VARA that flip
 > RX↔TX rapidly, keying via **CAT** (set the app's PTT method to *CAT*) is
